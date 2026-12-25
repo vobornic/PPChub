@@ -1,0 +1,24 @@
+name: Kontrola odkazů
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  odkazy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: perl scripts/odkazy.pl > nefunkcni.md
+      - name: Zapsat výsledek do Issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'Nefunkční odkazy in:title' --json number --jq '.[0].number // empty')
+          if [ -s nefunkcni.md ]; then
+            { echo 'Tyhle odkazy v data.js už nefungují:'; echo; cat nefunkcni.md; } > zprava.md
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file zprava.md; else gh issue create --title 'Nefunkční odkazy' --body-file zprava.md; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment 'Všechny odkazy zase fungují.'; fi

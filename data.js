@@ -98,6 +98,33 @@ const VIDEOS = [
   ['pz2OpRD6X8c', 'The New Era of Meta (Andromeda 2.0)', 'Chase Chappell', 'en', '12 min', 2026, 'reklamy meta', 'P'],
   ['8m2IocWs__Y', "Meta Ads: The Complete Beginner's Guide", 'closefaster', 'en', '12 min', 2026, 'start meta', 'ZP'],
   ['Ct2LJcOjzV0', 'Facebook Ads Guide For 2026', 'Austin Rabin', 'en', '27 min', 2026, 'praxe meta', 'P'],
+  ['quAt0N0EX8s', 'Google Ads: 4 oblasti, které rozhodují o růstu e-shopu', 'Štěpán Míček', 'cs', '16 min', 2026, 'praxe shopping google', 'P'],
+  ['SmyEELsUIFI', 'Proč vaše reklamy zákazníky nepřesvědčí k nákupu?', 'Štěpán Míček', 'cs', '15 min', 2026, 'reklamy', 'ZP'],
+  ['lCuBVLo2FXs', 'Agentura po vás chce nové reklamy. Co má smysl natočit?', 'Štěpán Míček', 'cs', '13 min', 2026, 'reklamy meta', 'P'],
+  ['1MkMwNVe14k', 'Google Rok ve vyhledávání, AI Mode a data z Black Friday', 'Markéta Kabátová, uLab', 'cs', '17 min', 2026, 'rust google', 'D'],
+  ['IY07_mqOkuc', 'PPC prahistorie s Větrovkou a jak to vidí dnes', 'uLab: PPC Brainfood', 'cs', '1 h 47 min', 2026, 'rust', ''],
+  ['Q2WvSbzx6OA', 'Google Ads & eCom for 2027: Full Step by Step Tutorial', 'Aaron Young', 'en', '1 h 10 min', 2026, 'shopping search google', 'P'],
+  ['Ace9aGe21EU', 'Why Turning Off "Bad" Google Ads Campaigns Kills Your Revenue', 'Aaron Young', 'en', '14 min', 2026, 'praxe mereni google', 'P'],
+  ['0FuMnrnsCnU', 'Google Ads Pre-Launch Checklist', 'Igor Ivitskiy', 'en', '23 min', 2026, 'start praxe google', 'ZP'],
+  ['h8d8FHhNzu4', 'Why Google Ads Conversions Do Not Match Your Real Sales', 'Igor Ivitskiy', 'en', '6 min', 2026, 'mereni google', 'P'],
+  ['iqgEWjHaJ6A', 'I Ranked Every Google Ads Bidding Strategy', 'Andrew Lolk, SavvyRevenue', 'en', '13 min', 2026, 'bidding google', 'P'],
+  ['sNZ9SpapS_M', 'The New Rules of Smart Bidding (and What Stays the Same)', 'Andrew Lolk, SavvyRevenue', 'en', '15 min', 2026, 'bidding google', 'P'],
+  ['ZQMljM_S1-E', 'How to Switch from ROAS to POAS in Google Ads', 'Andrew Lolk, SavvyRevenue', 'en', '13 min', 2026, 'bidding shopping google', 'P'],
+  ['gz4QNowUzgQ', '6 Google Ads Tactics That Change as Your Account Grows', 'Andrew Lolk, SavvyRevenue', 'en', '14 min', 2026, 'praxe google', 'P'],
+  ['wIqCgVh11Ac', "A Beginner's Guide to Google Ads MCP Options", 'Andrew Lolk, SavvyRevenue', 'en', '17 min', 2026, 'praxe rust google', 'P'],
+  ['1mTKp8qdEpA', 'A/B testing in Google Ads: How to prove what works', 'Google Ads', 'en', '48 min', 2026, 'mereni praxe google', 'PD'],
+  ['km8N-6HbnL0', 'How to improve Google Ads lead quality without losing volume', 'Google Ads', 'en', '32 min', 2026, 'mereni praxe google', 'P'],
+  ['oTzASMZCA4Y', 'Channel performance reporting in Performance Max', 'Google Ads', 'en', '6 min', 2025, 'shopping google', 'PD'],
+  ['vvXdA2c-MGM', 'Google Just Changed How Smart Bidding Learns', 'Grow My Ads', 'en', '9 min', 2026, 'bidding mereni google', 'P'],
+  ['PXLF338WLRE', 'Are Negative Keywords Actually Hurting Your Google Ads?', 'Jyll Saskin Gales', 'en', '9 min', 2026, 'search google', 'P'],
+  ['SsYcZjGr2Jc', 'Google Ads in 2027: What Actually Matters Now', 'Jyll Saskin Gales', 'en', '35 min', 2026, 'praxe rust google', 'ZP'],
+  ['gVRHTpndeD0', 'Google Analytics 4 Tutorial for Beginners (Free Demo Account)', 'Loves Data', 'en', '18 min', 2026, 'mereni start', 'ZP'],
+  ['gEShSlsNfS8', 'How to Set Up GA4 with Google Tag Manager', 'Loves Data', 'en', '8 min', 2026, 'mereni', 'ZP'],
+  ['c9uwoSYpMBE', 'Free Cookie Banner with GTM: Consent Mode v2 Setup', 'Loves Data', 'en', '14 min', 2026, 'mereni', 'P'],
+  ['SNuCdmJ-fWk', 'What is a Conversions API?', 'Analytics Mania', 'en', '6 min', 2026, 'mereni meta', 'Z'],
+  ['ajaR78bFvSs', 'Facebook Ads Targeting Just Changed Forever!', 'Ben Heath', 'en', '11 min', 2026, 'praxe meta', 'P'],
+  ['QF5QI3llQzY', 'The BEST Meta Ads Conversion Event', 'Ben Heath', 'en', '8 min', 2026, 'mereni bidding meta', 'ZP'],
+  ['HVNGcGEbQnc', "Why Your Facebook Ads Don't Convert: Landing Pages and Message Match", 'Motion', 'en', '29 min', 2026, 'reklamy praxe meta', 'P'],
 ];
 
 // OSTATNÍ ZDROJE: skupina, název, adresa, autor, jazyk, popis, témata
@@ -314,6 +341,29 @@ const LINKS = [
   ['Nástroj', 'Hotové skripty od Googlu', 'https://developers.google.com/google-ads/scripts/docs/solutions', 'Google', 'en', 'Reporty a kontroly, které zkopíruješ do účtu. Nejdřív je pusť v náhledu.', 'praxe google', 'P'],
   ['Nástroj', 'Skript pro Performance Max', 'https://github.com/agencysavvy/pmax', 'Agency Savvy', 'en', 'Ukáže, kam v Performance Max odchází rozpočet. Pokročilejší.', 'shopping google', 'P'],
   ['Nástroj', 'Dokumentace Sklik API', 'https://api.sklik.cz/', 'Seznam', 'en', 'Pro chvíli, kdy chceš data ze Skliku tahat automaticky. Pokročilejší.', 'mereni sklik', 'P'],
+  ['Článek', 'Sklik: podrobný návod krok za krokem', 'https://www.digiamo.cz/blog/sklik-podrobny-navod-jak-na-seznam-propagaci-v-roce-2026/', 'Digiamo, 2026', 'cs', 'Založení účtu, typy kampaní, formáty reklam i retargeting na Seznamu.', 'start sklik', 'ZP'],
+  ['Článek', 'Sklik pro e-shop a firmu: struktura, rozpočet a optimalizace', 'https://kodo.cz/blog/sklik-kampane-struktura-rozpocet-optimalizace', 'Kodo, 2026', 'cs', 'Typy kampaní, měření objednávek a nejčastější chyby. Psané pro majitele firem.', 'praxe shopping sklik', 'ZP'],
+  ['Článek', 'Správné publikum pro každou kampaň', 'https://blog.seznam.cz/2026/12/spravne-publikum-pro-kazdou-kampan-objevte-nove-moznosti-cileni-od-seznamu/', 'Seznam, 2026', 'cs', 'Místo skládání segmentů nabízí Seznam připravená publika podle cíle kampaně.', 'praxe sklik', 'P'],
+  ['Článek', 'Zákaznická data ve Skliku: návratnost vyšší o 21 %', 'https://blog.seznam.cz/2026/12/jak-diky-propojeni-zakaznickych-dat-s-sklikem-zvysit-navratnost-investice-do-reklamy-o-21/', 'Seznam, 2026', 'cs', 'Případovka e-shopu s krmivem. Čti s vědomím, že ji vydal provozovatel systému.', 'mereni praxe sklik', 'D'],
+  ['Článek', 'Jak se připravit na nákupní špičku', 'https://blog.seznam.cz/2026/11/jak-se-pripravit-na-nakupni-spicku-5-tipu-pro-lepsi-kampane/', 'Seznam, 2026', 'cs', 'Pět tipů na přípravu, měření a reakci v hlavní sezóně.', 'praxe sklik', 'ZP'],
+  ['Článek', 'Analýza recenzí konkurence', U + 'analyza-recenzi-konkurence/', 'uLab, 2026', 'cs', 'Co lidé na konkurenci chválí a na co nadávají. Podklad pro lepší reklamy.', 'reklamy praxe', 'ZP'],
+  ['Článek', 'Udělej si analýzu komentářů u reklam', U + 'analyza-komentaru-reklam/', 'uLab, 2026', 'cs', 'V komentářích najdeš věty, které jdou rovnou použít v reklamě.', 'reklamy meta', 'ZP'],
+  ['Článek', 'Srovnej si růst e-shopu s růstem trhu', U + 'rust-e-shopu/', 'uLab, 2026', 'cs', 'Růst o 10 % může být špatný výsledek, když trh roste o 20 %.', 'mereni praxe', 'P'],
+  ['Článek', 'Zkontroluj konverzní poměr napříč zařízeními', U + 'mobilni-verze-webu/', 'uLab, 2026', 'cs', 'Jak poznat, že nákupy brzdí mobilní verze webu.', 'mereni google', 'ZP'],
+  ['Článek', 'AI agent v Mergadu: úklid produktového feedu', D + 'ai-agent-v-mergadu', 'Digichef, 2026', 'cs', 'Co s feedem o desítkách tisíc produktů zvládne AI a kde musí rozhodnout člověk.', 'shopping praxe', 'PD'],
+  ['Článek', 'Segmenting PMax Campaigns by Conversion Rate', 'https://www.6clickz.com/case-study-segmenting-pmax-campaigns-conversion-rate/', '6clickz, 2026', 'en', 'Test s kontrolním trhem: dělit produkty podle počtu konverzí, nebo podle konverzního poměru?', 'shopping google', 'PD'],
+  ['Článek', '47 Meta Ads Creative Enhancements', 'https://www.jonloomer.com/meta-ads-creative-enhancements/', 'Jon Loomer, 2026', 'en', 'Co Meta s tvou reklamou sama udělá a co z toho se vyplatí vypnout.', 'reklamy meta', 'P'],
+  ['Článek', 'Meta Incremental Attribution: A Practical Test', 'https://marketingql.com/blog/meta-ads-incremental-attribution/', 'MarketingQL, 2026', 'en', 'Čím se liší od běžné atribuce a jak si ověřit skutečný přínos.', 'mereni meta', 'PD'],
+  ['Článek', 'Meta Incremental Attribution: How to Measure', 'https://adsuploader.com/blog/meta-incremental-attribution', 'Ads Uploader, 2026', 'en', 'Podrobný průvodce nastavením a čtením přírůstkových konverzí.', 'mereni meta', 'P'],
+  ['Komunita', 'Komunita Google Ads', 'https://support.google.com/google-ads/community?hl=cs', 'Google', 'cs', 'Oficiální fórum. Nejdřív hledej, většinu potíží už někdo řešil.', 'start praxe google', 'AZP'],
+  ['Komunita', 'Google Advertising and Measurement Community', 'https://developers.google.com/ads/blog/posts/2025/07/join-our-google-advertising-and', 'Google, Discord', 'en', 'Discord Googlu k Google Ads a Analytics, hlavně o technických věcech a API. Pozvánka je v článku.', 'mereni praxe google', 'A'],
+  ['Komunita', 'Paid Search Association', 'https://www.paidsearch.org/', 'Paid Search Association', 'en', 'Mezinárodní sdružení PPC specialistů: Slack zdarma, webináře a konference.', 'rust praxe', 'AP'],
+  ['Komunita', 'r/PPC', 'https://www.reddit.com/r/PPC/', 'Reddit', 'en', 'Veřejná diskuse o PPC. Rady si vždy ověř, radit může kdokoli.', 'praxe rust', 'AP'],
+  ['Komunita', 'PPC Mastery', 'https://www.ppcmastery.com/', 'Miles McNair, Bob Meijer', 'en', 'Školení a komunita kolem Google Ads. Něco je zdarma, plný přístup je placený.', 'rust praxe google', 'AP$'],
+  ['Blog', 'Zaklik: Klikařův průvodce PPC reklamou', 'https://www.zaklik.cz/', 'Petra Větrovská', 'cs', 'Český průvodce od úplných začátků. Je starší, takže čti hlavně principy a nastavení si ověř.', 'start', 'Z'],
+  ['Blog', 'Jon Loomer: blog', 'https://www.jonloomer.com/blog/', 'Jon Loomer', 'en', 'Reklama na Metě do detailu, hlavně pro zkušenější.', 'praxe reklamy meta', 'AP'],
+  ['Blog', 'PPC News Feed', 'https://ppcnewsfeed.com/', 'Hana Kobzová', 'en', 'Krátké zprávy o každé změně v Google Ads, skoro denně.', 'rust google', 'A'],
+  ['Blog', 'PPC Hero', 'https://www.ppchero.com/', 'PPC Hero', 'en', 'Návody a názory na placenou reklamu od více autorů.', 'praxe google', 'AP'],
 ];
 
 const yt = id => 'https://www.youtube.com/watch?v=' + id;
@@ -429,6 +479,9 @@ const PODCASTS = [
   ['2ReJKUbDtcom5U0GgpOlAz', 'The Analytics Power Hour', 'Michael Helbling, Tim Wilson a další', 'en', 'Práce s daty a jejich vyhodnocování. Pro chvíli, kdy ti přestane stačit report z kampaní.', 'mereni', 'prosinec 2026', 'ab67656300005f1f5269a259a4ef259d0211ecd1', 'A'],
   ['0RIHyy8HgZ3R91W4aGbyGi', 'Socials Podcast', 'Daniel Bauer, Otakar Lucák', 'cs', 'Agentura o výkonnostní reklamě, práci s klienty a získávání poptávek.', 'praxe meta', 'prosinec 2026', 'ab6772ab000015bed09b8c8a2dbe7cf72dd8817c', 'AZ'],
   ['0yMCBqyg6F2ntfIItvc3nI', 'WebTop100', 'WebTop100', 'cs', 'Rozhovory s lidmi z českého digitálu, například ze Seznamu a Heureky.', 'rust', 'prosinec 2026', 'ab6772ab000015be528816f21fda243b1595aef4', 'A'],
+  ['0Oqz3VJTYOVHjlp7pqV0IB', 'Ecommerce Playbook', 'Common Thread Collective', 'en', 'Rozpočty, zisk a růst e-shopů v číslech, často nad reklamou na Metě.', 'meta shopping mereni', 'prosinec 2026', 'ab67656300005f1f2ca4d44464acb3e39ae2cad1', 'AD'],
+  ['23IMg6aJK1RcGOMeTA7VE4', 'Marketing Operators', 'Marketing Operators', 'en', 'Marketéři velkých e-shopů o Metě, kreativě a rozdělení rozpočtu.', 'meta reklamy praxe', 'prosinec 2026', 'ab6772ab000015beb9925f8506b361813a37c2b4', 'A'],
+  ['3QCxBmq5fg8y6oKzey192s', 'The DTC Podcast', 'Eric Dyck, Pilothouse', 'en', 'Rozhovory o reklamě a růstu značek, které prodávají přímo zákazníkům.', 'meta reklamy shopping', 'prosinec 2026', 'ab6772ab000015beabda63faebc6ee9c3145a199', 'A'],
 ];
 
 // VÝZKUM: název, adresa, autoři a časopis, rok, co z toho plyne, témata, kódy
@@ -576,7 +629,7 @@ const LEVELS = { junior: 'Junior', lehce: 'Lehce pokročilý', pokrocily: 'Pokro
 const LEVEL_KEYS = {
   junior: ['RYVng3-jaI0', 'grow.google/intl/cz'],
   lehce: ['JDn07GqpD7s', 'QG-95-sWpsE', 'nHNUzkCREvc', 'rubXPv05ELA', 'eyfX6B-Oy6Q', 'q0C3wIxbVAA', 'co-je-to-t-roas/', 'google-shoppingu-eva-cieslarova/', '3-chyby-vyhodnocovani-facebook-reklamy/', 'audit-ppc-kampani', 'cekat-vs-jednat/', 'klicovymi-slovy-v-dobe-ai', 'to-nemusi-byt-nejlepsi-strategie/', 'nizky-konverzni-pomer/', 'inzerce-nakupy/', 'obsah/~/5/', '10724817?hl=cs'],
-  pokrocily: ['Z5vXxWbuC4Y', 'SHBAtTGPHPU', 'nElBy2AbNQY', 'O22Jqzyr7ik', 'HmGFNQdJlj0', 'VAQHRqnaeb4', 'zQZxPpzN5Vc', 'TX3IO2HnYfM', 'AgOS2yvc7u0', '2XirIXVPeOQ', 'wJtoU4bXAao', 'pz2OpRD6X8c', 'L_hlecR4-zY', 'obKGqCeB3Vs',
+  pokrocily: ['ZQMljM_S1-E', 'wIqCgVh11Ac', '1mTKp8qdEpA', 'segmenting-pmax-campaigns-conversion-rate/', 'meta-ads-incremental-attribution/', 'blog/meta-incremental-attribution', 'zakaznickych-dat-s-sklikem', 'jonloomer.com/blog/', 'join-our-google-advertising-and', '0Oqz3VJTYOVHjlp7pqV0IB', '23IMg6aJK1RcGOMeTA7VE4', 'Z5vXxWbuC4Y', 'SHBAtTGPHPU', 'nElBy2AbNQY', 'O22Jqzyr7ik', 'HmGFNQdJlj0', 'VAQHRqnaeb4', 'zQZxPpzN5Vc', 'TX3IO2HnYfM', 'AgOS2yvc7u0', '2XirIXVPeOQ', 'wJtoU4bXAao', 'pz2OpRD6X8c', 'L_hlecR4-zY', 'obKGqCeB3Vs',
     'akvizici-a-retenci-v-ppc-kampanich', 'delame-analyzu-akvizice-a-retence/', 'skalovat-kampane-ppc-brainfood/', 'zefektivnili-o-21-procent', 'bo-roas-pro-vyhodnocovani-kampani/', 'target-roas-in-a-brand-campaign/', 'meli-pouzivat-ppc-brainfood/', 'title-product-id/', 'demand-gen-richard-herzog/', 'pmax-zacilit-na-nove-zakazniky', 'pomoci-udaju-o-kosiku', 'complete-pmax-guide/', 'alongside-search-campaigns/', 'brand-z-pmaxky-ppc-brainfood/', 'jak-merit-uspesnost-kampani', 'zapisky-z-18-ppc-campu/', 'hybe-vykonem-reklam-na-mete/', 'august-17-bidding-impact-study/', 'scaling-google-shopping-ads/', '17061251?hl=cs',
     'scripts/docs/start', 'scripts/docs/solutions', 'agencysavvy/pmax', 'custom-templates/', 'omnibug.io', 'ga4/event-builder/', 'ab-testing/sample-size.html', 'ppc.io/free-tools', 'api.sklik.cz', 'teamsimmer.com', 'analyticsmania.com/courses/', 'optmyzr.com/blog/', 'savvyrevenue.com/blog/',
     '4TFu3yXljvnFa3UKKPA9fW', '4hUSndwmcghfdzHk9S4mqN', '59lhtIWHw1XXsRmT5HBAuK', '2ReJKUbDtcom5U0GgpOlAz'],
@@ -624,6 +677,7 @@ const PATHS = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-25', '53 nových zdrojů: videa, články, podcasty a <a href="knihovna.html?typ=Komunita">komunity</a>, kde se dá zeptat. Celá hlavička teď zůstává nahoře.'],
   ['2026-12-25', 'Novinky ze světa PPC, které se každý den načítají samy, <a href="cesta.html">cesta podle úrovně</a> a záloha <a href="moje.html">Mojí knihovny</a>.'],
   ['2026-12-25', 'Úrovně u všech zdrojů, zdroj pod ikonkou zeměkoule, deset podcastů, <a href="eventy.html">eventy</a> a <a href="nastroje.html">nástroje</a>.'],
 ];

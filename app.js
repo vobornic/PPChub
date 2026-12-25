@@ -11,6 +11,9 @@ const LOGO = '<a class="logo" href="index.html" aria-label="PPChub, úvod"><b>PP
 $('top').innerHTML = `<div class="bar1">${LOGO}
   <form class="find" action="knihovna.html" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="find" type="search" name="q" aria-label="Hledat v PPChubu" placeholder="Hledej články, videa, podcasty" value="${esc(params.get('q') || '')}"></form>
   <a class="mine" href="moje.html"${page === 'moje' ? ' aria-current="page"' : ''}>♥ <span>Moje knihovna</span></a></div>`;
+// Výška žluté části, aby pod ní modrá lišta přesně navázala
+const setTop = () => document.documentElement.style.setProperty("--top", $("top").offsetHeight + "px");
+setTop(); new ResizeObserver(setTop).observe($("top"));
 // Hlavní menu: nejdřív typy obsahu, pak rozbalovací skupiny. Na mobilu se vše kromě typů schová pod Menu.
 const MAIN = [['Video', 'Videa'], ['Článek', 'Články'], ['Podcast', 'Podcasty']];
 const group = (id, name, items) => `<div class="group"><button type="button" class="drop" aria-expanded="false" aria-controls="${id}">${name}</button><p class="gname">${name}</p><div class="sub" id="${id}">${items.join('')}</div></div>`;
@@ -18,7 +21,7 @@ $('tabs').innerHTML = `<div class="main">${MAIN.map(([t, n]) => `<a href="knihov
   <button type="button" class="drop menu" aria-expanded="false" aria-controls="rest">Menu</button>
   <div class="rest" id="rest">${group('g-sys', 'Google, Sklik, Meta', Object.entries(SYSTEMS).map(([k, v]) => link(FILES[k], k, v)))}
   ${group('g-tema', 'Témata', Object.entries(TOPICS).map(([k, v]) => `<a href="knihovna.html?tema=${k}" data-tema="${k}">${v}</a>`))}
-  ${group('g-start', 'Začínám', [['cesta', 'Cesta podle úrovně'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)))}
+  ${group('g-start', 'Začínám', [...[['cesta', 'Cesta podle úrovně'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)), '<a href="knihovna.html?typ=Komunita" data-typ="Komunita">Kde se zeptat</a>'])}
   <div class="solo">${link('novinky.html', 'novinky', 'Novinky')}${link('nastroje.html', 'nastroje', 'Nástroje')}${link('kurzy.html', 'kurzy', 'Kurzy')}${link('eventy.html', 'eventy', 'Eventy')}<a href="knihovna.html" data-all>Všechny zdroje</a></div></div>`;
 const markTabs = (typ = '', tema = '', any = false) => {
   for (const a of $('tabs').querySelectorAll('[data-typ],[data-tema],[data-all]')) a.toggleAttribute('data-on', a.dataset.typ ? a.dataset.typ === typ : a.dataset.tema ? a.dataset.tema === tema : any);
@@ -49,7 +52,7 @@ const ITEMS = [
   ...PODCASTS.map(([id, t, by, l, d, tp, last, img, c]) => mk('Podcast', 'p:' + id, t, 'https://open.spotify.com/show/' + id, by, l, d, tp, c, 0, { last, img: 'https://i.scdn.co/image/' + img })),
   ...STUDIES.map(([t, u, by, y, d, tp, c]) => mk('Studie', 's:' + u, t, u, by, 'en', d, tp, c, y)),
 ];
-const TYPES = ['Video', 'Článek', 'Podcast', 'Studie', 'Kurz', 'Nápověda', 'Nástroj', 'Blog'];
+const TYPES = ['Video', 'Článek', 'Podcast', 'Studie', 'Kurz', 'Nápověda', 'Nástroj', 'Blog', 'Komunita'];
 
 /* Hvězdičky */
 const mine = store.get('ppchub-stars') || {};

@@ -377,3 +377,10 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .backup .up{position:relative}.backup .up input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .backup .up:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:600px){.news li,.changes li{grid-template-columns:minmax(0,1fr)}}
+/* Celá hlavička zůstává nahoře. Na mobilu a nízké obrazovce jen modrá lišta, ať zbyde místo na obsah. */
+@media(min-width:700px) and (min-height:600px){
+  #top{position:sticky;top:0;z-index:6;padding-block:10px}
+  #tabs{top:var(--top,76px)}
+  html{scroll-padding-top:calc(var(--top,76px) + 72px)}
+  .rest{max-height:calc(100dvh - var(--top,76px) - 56px)}
+}
