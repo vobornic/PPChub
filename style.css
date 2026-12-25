@@ -425,7 +425,11 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .clist label{font-size:19px;line-height:1.35;cursor:pointer;display:block}
 .clist :checked~div label{color:var(--soft);text-decoration:line-through}
 .clist summary{color:var(--link);cursor:pointer;padding:6px 0;width:fit-content}
-.clist details p{max-width:62ch;margin-bottom:6px}
+.clist details p{max-width:62ch;margin-bottom:10px}
+.how-to{list-style:decimal;padding-left:22px;margin:4px 0 12px}.clist .how-to li{display:list-item;border:0;padding:3px 0 3px 4px;max-width:60ch}
+.clist .okay{border-left:4px solid #2e9e5b;padding-left:12px}.clist .note2{border-left:4px solid #ffcf24;padding-left:12px}
+.sym:not(:empty){margin-top:36px;background:var(--grey);border-radius:12px;padding:24px}.sym h2{font-size:24px;margin-bottom:4px}
+.sym dl{margin:12px 0}.sym dl div{padding:12px 0;border-bottom:1px solid var(--line)}.sym dt{font-weight:700}
 .ctools{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .ctools button:not(.btn){border:1px solid #85868b;background:var(--paper);border-radius:8px;min-height:44px;padding:0 14px}
 .ctools .btn{border:0;min-height:44px;padding-block:0}
@@ -449,4 +453,6 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
   .clist>li{padding:12px 0 0}.clist h2{font-size:14pt;margin:0;break-after:avoid}
   .clist ul li{padding:4px 0;break-inside:avoid}.clist label{font-size:11.5pt;font-weight:700}.clist details p{font-size:10pt;margin:2px 0 0;max-width:none}.clist .by{display:none}
   .clist input{width:14px;height:14px}
+  .how-to,.clist .where,.clist .note2{display:none}.clist .okay{border:0;padding:0}
+  .sym:not(:empty){margin-top:12px;padding:0;background:none;break-inside:avoid;font-size:10pt}.sym h2{font-size:14pt}.sym dl{margin:4px 0}.sym dl div{padding:4px 0}.sym .by{display:none}
 }

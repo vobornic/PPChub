@@ -2,6 +2,7 @@
 const NEWS_AT = '2026-12-25';
 const NEWS = [
   {"d":"2026-12-25","l":"en","s":"google","t":"GMC Expands Advanced Cost Table Size","u":"https://ppcnewsfeed.com/ppc-news/2026-12/gmc-expands-advanced-cost-table-size/","w":"PPC News Feed"},
+  {"d":"2026-12-25","l":"en","s":"google","t":"Google AI Overviews Now Show Ads With Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ai-overviews-now-show-ads-with-descriptions/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"Google Revises Ad Customizer Limitations in Experiments","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-revises-ad-customizer-limitations-experiments/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"Location of Interest Added to VRC and Video View Campaigns","u":"https://ppcnewsfeed.com/ppc-news/2026-12/location-of-interest-added-to-vrc-and-video-view-campaigns/","w":"PPC News Feed"},
   {"d":"2026-12-24","l":"en","s":"google","t":"AI Labels Now Apply to Ads in T\u00fcrkiye and Pennsylvania","u":"https://ppcnewsfeed.com/ppc-news/2026-12/ai-labels-now-apply-ads-turkiye-pennsylvania/","w":"PPC News Feed"},

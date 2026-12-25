@@ -385,10 +385,11 @@ if (page === 'checklisty') {
   if (!cur) $('pick').innerHTML = CHECKLISTS.map(c => `<li><a href="?list=${c[0]}"><b>${c[1]}</b><span>${count(c) ? `hotovo ${count(c)} z ${ids(c).length}` : `${ids(c).length} úkolů`}</span></a></li>`).join('');
   else {
     $('cname').textContent = cur[1]; $('cwhen').textContent = cur[2];
-    $('clist').innerHTML = cur[3].map(([name, items], i) => `<li><h2>${i + 1}. ${name}</h2><ul>${items.map(([what, how, s], j) => {
+    $('clist').innerHTML = cur[3].map(([name, items], i) => `<li><h2>${i + 1}. ${name}</h2><ul>${items.map(([what, how, ok, where, note, s], j) => {
       const id = `check-${cur[0]}-${i}-${j}`, src = CHECK_SOURCES[s];
-      return `<li><input type="checkbox" id="${id}" ${done.has(id) ? 'checked' : ''}><div><label for="${id}">${what}</label><details><summary>Jak a proč<span class="sr">: ${what}</span></summary><p>${how}</p><p class="by">${src ? `Zdroj: <a href="${src[1]}">${src[0]}</a>` : 'Vlastní rada PPChubu'}</p></details></div></li>`;
+      return `<li><input type="checkbox" id="${id}" ${done.has(id) ? 'checked' : ''}><div><label for="${id}">${what}</label><details><summary>Jak na to<span class="sr">: ${what}</span></summary>${where ? `<p class="where"><b>Kde:</b> ${where}</p>` : ''}<ol class="how-to">${how.map(x => `<li>${x}</li>`).join('')}</ol><p class="okay"><b>Hotovo, když</b> ${ok}</p>${note ? `<p class="note2"><b>Pozor:</b> ${note}</p>` : ''}<p class="by">${src ? `Zdroj: <a href="${src[1]}">${src[0]}</a>` : 'Vlastní rada PPChubu'}</p></details></div></li>`;
     }).join('')}</ul></li>`).join('');
+    if (cur[0] === 'tyden') $('sym').innerHTML = `<h2>Když se čísla zhorší</h2><p>Najdi, co se stalo, a začni tímhle.</p><dl>${SYMPTOMS.map(([a, b]) => `<div><dt>${a}</dt><dd>Prověř: ${b[0].toLowerCase() + b.slice(1)}</dd></div>`).join('')}</dl><p class="by">Zdroj: <a href="${CHECK_SOURCES.swydo[1]}">${CHECK_SOURCES.swydo[0]}</a></p>`;
     const draw = () => { const n = count(cur), all = ids(cur).length; $('fill').style.width = n / all * 100 + '%'; $('count').textContent = n === all ? 'Všechno hotovo' : `Hotovo ${n} z ${all}`; $('creset').hidden = !n };
     $('clist').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-check', [...done]); draw() };
     $('creset').onclick = () => { ids(cur).forEach(x => { done.delete(x); $(x).checked = false }); store.set('ppchub-check', [...done]); draw(); $('cprint').focus() };

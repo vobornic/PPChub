@@ -454,109 +454,129 @@ const GLOSS = [
 // CHECKLISTY: zdroj má krátký klíč, podle něj se u každého bodu ukáže odkaz
 const CHECK_SOURCES = {
   rozpocet: ['Google: Průměrný denní rozpočet', 'https://support.google.com/google-ads/answer/6385083?hl=cs'],
+  historie: ['Google: Historie změn', 'https://support.google.com/google-ads/answer/19888?hl=cs'],
   schvaleni: ['Google: Proces schvalování reklam', 'https://support.google.com/google-ads/answer/1722120?hl=cs'],
+  auto: ['Google: Automatické používání doporučení', 'https://support.google.com/google-ads/answer/10279006?hl=cs'],
+  souhlas: ['Google: Režim souhlasu', 'https://support.google.com/google-ads/answer/10000067?hl=cs'],
   lokalita: ['Google: Možnosti pro lokality', 'https://support.google.com/google-ads/answer/1722038?hl=cs'],
   dotazy: ['Google: Přehled vyhledávacích dotazů', 'https://support.google.com/google-ads/answer/2472708?hl=cs'],
   vylucujici: ['Google: Vylučující klíčová slova', 'https://support.google.com/google-ads/answer/2453972?hl=cs'],
   rsa: ['Google: Responzivní reklamy', 'https://support.google.com/google-ads/answer/7684791?hl=cs'],
+  kvalita: ['Google: Skóre kvality', 'https://support.google.com/google-ads/answer/6167118?hl=cs'],
   podklady: ['Google: Podklady', 'https://support.google.com/google-ads/answer/2375499?hl=cs'],
   sklik: ['Seznam: Sklik check list', 'https://napoveda.sklik.cz/checklist/'],
+  uceni: ['Meta: Omezené učení', 'https://en-gb.facebook.com/business/help/269269737396981'],
   uprava: ['Meta: Významná úprava', 'https://www.facebook.com/business/help/942374239243867'],
   loomer: ['Jon Loomer: Beginner’s Checklist for Meta Advertising', 'https://www.jonloomer.com/beginner-checklist-meta-advertising/'],
   proficio: ['Proficio: Audit PPC kampaní v 15 minutách (starší)', 'https://proficio.cz/audit-ppc-kampani'],
   swydo: ['Swydo: Google Ads Optimization Checklist, 2026', 'https://swydo.com/blog/google-ads-optimization-checklist/'],
 };
-// klíč, co zrovna dělám, kdy, kroky: [název, úkoly: [co udělat, jak a proč, zdroj (prázdný = vlastní rada)]]
+// klíč, co zrovna dělám, kdy, kroky: [název, úkoly: [co, jak (postup), hotovo když, kde v systému, pozor, zdroj (prázdný = vlastní rada)]]
 const CHECKLISTS = [
-  ['google', 'Spouštím kampaň v Google Ads', 'Projdi to, než kampaň zapneš.', [
+  ['google', 'Spouštím kampaň v Google Ads', 'Projdi to, než kampaň zapneš. Poslední krok nech na druhý den.', [
     ['Zkontroluj měření', [
-      ['Udělej zkušební objednávku', 'Projdi web jako zákazník až do konce. V Tag Assistantu ověř, že odešla konverze i správná částka.', 'swydo'],
-      ['Ověř, že se objednávka nepočítá dvakrát', 'Stejný nákup nesmí hlásit značka Google Ads a zároveň import z GA4.', 'swydo'],
+      ['Udělej zkušební objednávku', ['Otevři web přes Tag Assistant.', 'Projdi nákup až na děkovací stránku.', 'Zkontroluj, že odešla konverze, správná částka a měna.'], 'konverze přišla jednou a částka sedí s objednávkou.', '', 'Jen otevřít děkovací stránku nestačí. Projdi celý nákup.', 'swydo'],
+      ['Ověř, že se objednávka nepočítá dvakrát', ['Podívej se, které konverze jsou hlavní.', 'Najdi všechny, které znamenají nákup.', 'Jako hlavní nech jen jednu z nich.'], 'hlavní konverze pro nákup je jen jedna.', 'Cíle → Souhrn', 'Typická chyba je značka Google Ads a zároveň import nákupu z GA4.', 'swydo'],
+      ['Zeptej se, jestli web předává souhlas s cookies', ['Zeptej se vývojáře, jestli je nasazený režim souhlasu.', 'V Tag Assistantu zkus cookies povolit i odmítnout.'], 'se měření chová jinak po souhlasu a po odmítnutí.', '', 'Režim souhlasu nenahrazuje cookies lištu. Web potřebuje obojí.', 'souhlas'],
     ]],
     ['Nastav kampaň', [
-      ['Spočítej měsíční útratu', 'Denní rozpočet vynásob 30,4. Tolik může Google za měsíc nejvýš utratit. V jednom dni to může být až dvojnásobek denního rozpočtu.', 'rozpocet'],
-      ['U lokality vyber „přítomnost“', 'Jinak se reklama ukáže i lidem, které místo jen zajímá. Důležité hlavně pro místní firmy.', 'lokalita'],
-      ['Přidej vylučující slova', 'Třeba bazar, zdarma nebo použité, když prodáváš nové zboží. Přidej jednotné i množné číslo, Google je sám nespojí.', 'vylucujici'],
+      ['Spočítej měsíční útratu', ['Vynásob denní rozpočet číslem 30,4.', 'Porovnej výsledek s tím, co schválil klient.'], 'je výsledek stejný nebo nižší než schválený rozpočet.', '', 'V jednom dni může Google utratit až dvojnásobek. Řekni to klientovi předem.', 'rozpocet'],
+      ['U lokality vyber „přítomnost“', ['V nastavení kampaně otevři možnosti pro lokality.', 'Místo „přítomnost nebo zájem“ zvol jen „přítomnost“.'], 'kampaň cílí jen na lidi, kteří v místě jsou nebo tam často jezdí.', '', 'Hotel nebo cestovka může zájem o místo naopak chtít.', 'lokalita'],
+      ['Přidej vylučující slova', ['Začni slovy recenze, bazar, zdarma a použité.', 'Přidej zboží a služby, které firma nenabízí.', 'U každého slova napiš jednotné i množné číslo.'], 'jsou v seznamu všechny tvary, které lidé píšou.', 'Kampaně → Publika, klíčová slova a obsah', 'Vyloučené „květiny“ nezastaví dotaz „červená květina“.', 'vylucujici'],
     ]],
     ['Připrav reklamy', [
-      ['Napiš aspoň dvě reklamy do každé sestavy', 'Nadpisy se skládají náhodně, takže každý musí dávat smysl i sám.', 'rsa'],
-      ['Přidej odkazy na podstránky', 'Reklama je větší a víc vidět.', 'podklady'],
-      ['Proklikni reklamu a zkontroluj stránku', 'Kdo hledá televize LG, má přijít na televize LG, ne na úvodní stránku.', 'proficio'],
+      ['Napiš aspoň dvě reklamy do každé sestavy', ['Napiš různé nadpisy: co prodáváš, výhodu, cenu nebo dopravu, výzvu k akci.', 'Přečti je v náhodném pořadí.', 'Co musí být vidět vždycky, připni.'], 'každá dvojice nadpisů dává smysl a síla reklamy je aspoň dobrá.', 'Kampaně → Kampaně → Reklamy', 'Síla reklamy hodnotí podklady, ne výsledky.', 'rsa'],
+      ['Přidej odkazy na podstránky', ['Vyber stránky, které zákazník opravdu hledá, třeba výprodej, dopravu nebo kategorie.', 'Doplň popisky s výhodami.'], 'každý odkaz vede na jinou fungující stránku.', 'Kampaně → Podklady', 'Neukážou se pokaždé. To není chyba.', 'podklady'],
+      ['Proklikni reklamu a zkontroluj stránku', ['Otevři cílovou adresu na mobilu i na počítači.', 'Porovnej slib v reklamě s tím, co na stránce vidíš.'], 'stránka hned ukazuje to, co reklama slibuje.', '', 'Kdo hledá televize LG, má přijít na televize LG, ne na úvodní stránku.', 'proficio'],
     ]],
     ['Druhý den se vrať', [
-      ['Podívej se, jestli není reklama zamítnutá', 'Většina kontrol trvá do jednoho pracovního dne. Důvod zamítnutí najdeš u stavu reklamy.', 'schvaleni'],
-      ['Projdi, na jaké dotazy se reklama ukázala', 'Nesmyslné rovnou vyluč.', 'dotazy'],
+      ['Podívej se, jestli není reklama zamítnutá', ['Projdi stav každé reklamy.', 'U zamítnuté si přečti důvod a oprav ho.'], 'mají reklamy stav Aktivní.', 'Kampaně → Kampaně → Reklamy', 'Úprava během kontroly ji spustí od začátku. Když trvá déle než dva pracovní dny, zkontroluj stav.', 'schvaleni'],
+      ['Projdi, na jaké dotazy se reklama ukázala', ['Seřaď dotazy podle útraty.', 'Nesmysly přidej do vylučujících slov.'], 'víš u každého dražšího dotazu, proč tam je.', 'Kampaně → Statistiky a přehledy → Vyhledávací dotazy', 'Dotazy s malou hledaností v přehledu chybí, takže součty nesedí přesně.', 'dotazy'],
     ]],
   ]],
-  ['sklik', 'Spouštím kampaň ve Skliku', 'Od přípravy po první měsíc.', [
+  ['sklik', 'Spouštím kampaň ve Skliku', 'Od přípravy po první měsíc. Vychází z oficiálního check listu Seznamu.', [
     ['Než ji zapneš', [
-      ['Ověř měření konverzí i jejich hodnoty', 'Bez hodnoty objednávky nespočítáš PNO.', 'sklik'],
-      ['Nech na web nasadit retargetingový kód', 'Publikum se sbírá postupně, proto ho nasaď hned.', 'sklik'],
-      ['Odděl vyhledávání od obsahové sítě', 'Každá se chová jinak a společný průměr by to schoval.', 'sklik'],
-      ['Napiš 2 až 4 reklamy do každé sestavy', 'Klíčové slovo dej do titulku i do textu.', 'sklik'],
+      ['Ověř měření konverzí i jejich hodnoty', ['Nech nasadit konverzní kód na děkovací stránku.', 'Udělej zkušební objednávku.', 'Zkontroluj, že se propsala i částka.'], 've Skliku vidíš konverzi i její hodnotu.', '', 'Bez hodnoty objednávky nespočítáš PNO.', 'sklik'],
+      ['Nech nasadit retargetingový kód', ['Kód patří na celý web, ne jen do košíku.', 'Rozděl publika podle počtu dní od návštěvy.'], 'publikum začalo růst.', '', 'Sbírá se postupně a zpětně to nejde. Nasaď ho, i když retargeting zatím nechceš.', 'sklik'],
+      ['Odděl vyhledávání od obsahové sítě', ['Na každou síť založ vlastní kampaň.', 'Dej jí vlastní rozpočet i cíl.'], 'má každá kampaň jen jednu síť.', '', 'Společný průměr schová, která síť vydělává.', 'sklik'],
+      ['Dej kampani dost velký rozpočet', ['Ve vyhledávání počítej aspoň stonásobek ceny za proklik.', 'V obsahové síti placené za zobrazení stačí dvacetinásobek CPT.'], 'při ceně 5 Kč za proklik má kampaň aspoň 500 Kč.', '', '', 'sklik'],
+      ['Napiš 2 až 4 reklamy do každé sestavy', ['Klíčové slovo dej do titulku i do textu.', 'Přidej výhodu proti konkurenci a výzvu k akci.', 'Doplň až 6 odkazů na podstránky a 4 popisky.'], 'reklama říká, co prodáváš a proč koupit tady.', '', 'Střídání reklam nastav podle CPA nebo PNO. Když konverze neměříš, podle CTR.', 'sklik'],
     ]],
     ['Do týdne', [
-      ['Vyluč nevhodné vyhledávací dotazy', 'Dobré dotazy naopak přidej jako klíčová slova.', 'sklik'],
-      ['Zkontroluj, jestli nestačí rozpočet', 'Když systém hlásí omezený rozpočet, domluv se na navýšení, nebo kampaň zúži.', 'sklik'],
-      ['Oprav zamítnuté reklamy', 'A u slabých zkus jiný text.', 'sklik'],
+      ['Vyluč nevhodné vyhledávací dotazy', ['Projdi, co lidé opravdu hledali.', 'Nesmysly vyluč, dobré dotazy přidej jako klíčová slova.'], 'nezbývá žádný drahý dotaz, který s firmou nesouvisí.', '', '', 'sklik'],
+      ['Zkontroluj, jestli nestačí rozpočet', ['Podívej se, jestli systém nehlásí omezený rozpočet.', 'Když ano, domluv se na navýšení, nebo kampaň zúži.'], 'kampaň běží celý den.', '', '', 'sklik'],
+      ['Oprav zamítnuté reklamy', ['Přečti si důvod zamítnutí.', 'Oprav text a reklamu pošli znovu.'], 'není zamítnutá žádná reklama.', '', 'Po pár desítkách zobrazení ještě nic neměň, to jsou náhodná čísla.', 'sklik'],
     ]],
     ['Do měsíce', [
-      ['Najdi slova, která se ukazují, ale nikdo na ně nekliká', 'Pomůže lepší text reklamy nebo další vylučující slova.', 'sklik'],
-      ['Zkontroluj, že odkazy vedou na fungující stránky', 'Hledej chybu 404 a přesměrování.', 'sklik'],
-      ['Napiš měsíční report', 'Přidej vlastními slovy, co z čísel plyne.', 'sklik'],
+      ['Najdi slova, která se ukazují, ale nikdo na ně nekliká', ['Seřaď klíčová slova podle zobrazení.', 'U těch s nízkým CTR zkus jiný text nebo vylučující slova.', 'Podívej se i na slova bez jediného zobrazení.'], 'víš, proč každé takové slovo v kampani zůstává.', '', 'Testuj jednu změnu naráz, ať poznáš, co pomohlo.', 'sklik'],
+      ['Zkontroluj odkazy a texty', ['Otevři cílové adresy a hledej chybu 404 nebo přesměrování.', 'Projdi ceny, slevy a termíny v textech.'], 'všechny odkazy fungují a žádná sleva není prošlá.', '', 'Přesměrování brzdí i dynamický retargeting.', 'sklik'],
+      ['Zkontroluj frekvenci v obsahové síti', ['U retargetingu má být 8 až 15.', 'U nových zákazníků 3 až 7.'], 'jsou čísla v těchhle mezích.', '', 'Moc vysoká frekvence lidi otráví a utrácí zbytečně.', 'sklik'],
+      ['Napiš měsíční report', ['Porovnej výsledek s cílem.', 'Přidej zařízení, reklamy, klíčová slova a dotazy.', 'Napiš, co uděláš příští měsíc.'], 'mu klient rozumí bez tvého vysvětlování.', '', 'Tabulka bez komentáře není report.', 'sklik'],
     ]],
   ]],
   ['meta', 'Spouštím kampaň v Meta Ads', 'Jednoduchá první kampaň na Facebook a Instagram.', [
     ['Zkontroluj měření', [
-      ['Ověř, že je na webu Meta Pixel', 'Většina e-shopových řešení má hotové propojení.', 'loomer'],
-      ['Udělej zkušební objednávku', 'Po nákupu se má odeslat událost Purchase, po odeslání formuláře Lead.', 'loomer'],
+      ['Ověř, že je na webu Meta Pixel', ['Podívej se, jestli má e-shop hotové propojení s Metou.', 'Když ne, použij Event Setup Tool, ten nepotřebuje programátora.'], 'Meta vidí události z webu.', '', 'Conversions API je další krok. Na první kampaň ji nepotřebuješ.', 'loomer'],
+      ['Udělej zkušební objednávku', ['Projdi nákup až do konce.', 'Zkontroluj, že odešla událost Purchase. U formuláře má odejít Lead.'], 'událost dorazila se správnou částkou.', '', '', 'loomer'],
     ]],
     ['Nastav kampaň', [
-      ['Vyber cíl Prodej nebo Potenciální zákazníci', 'Kampaň na prokliky přivede lidi, kteří klikají, ne nakupují.', 'loomer'],
-      ['Začni jednou kampaní s jednou sadou reklam', 'Víc sad rozdělí rozpočet a Meta se učí pomaleji.', 'loomer'],
-      ['Nastav lokalitu a zbytek nech na systému', 'Věk i zájmy bere Meta většinou jen jako návrh. Umístění nech taky automatické.', 'loomer'],
+      ['Vyber cíl Prodej nebo Potenciální zákazníci', ['Pro e-shop zvol Prodej, pro poptávky Potenciální zákazníky.', 'V sadě nastav maximalizaci počtu konverzí.', 'Vyber událost, kterou už Meta z webu dostává.'], 'kampaň optimalizuje na nákup nebo poptávku.', '', 'Optimalizace na prokliky přivede lidi, kteří klikají, ne nakupují.', 'loomer'],
+      ['Začni jednou kampaní s jednou sadou reklam', ['Vyber jeden cíl.', 'Všechny reklamy dej do jedné sady.'], 'máš jednu kampaň a jednu sadu.', '', 'Každá další sada rozdělí rozpočet na menší kousky.', 'loomer'],
+      ['Spočítej, jestli rozpočet stačí na učení', ['Odhadni cenu za jednu konverzi a vynásob ji 50.', 'Tolik by sada měla utratit zhruba za týden.', 'Když je to moc, zvol častější událost, třeba přidání do košíku.'], 'sada má šanci na asi 50 konverzí týdně.', '', 'Při ceně 100 Kč za konverzi to je 5 000 Kč týdně.', 'uceni'],
+      ['Nastav lokalitu a zbytek nech na systému', ['Vyber zemi nebo region.', 'Umístění nech automatická.', 'Zájmy vyplňuj jen jako nápovědu.'], 'je pevně daná jen lokalita.', '', 'Ruční vypínání umístění většinou jen zdraží zobrazení.', 'loomer'],
     ]],
     ['Připrav reklamy', [
-      ['Nahraj aspoň dvě různé reklamy', 'Jednu s videem a jednu s obrázkem.', 'loomer'],
-      ['Připrav formát na výšku i do feedu', 'Na Stories a Reels 9:16, do feedu 4:5 nebo čtverec.', 'loomer'],
+      ['Nahraj aspoň dvě různé reklamy', ['Jednu udělej s videem, druhou s obrázkem.', 'Ke každé napiš až pět textů a pět nadpisů.', 'V každém textu použij jiný důvod ke koupi.'], 'se reklamy liší nápadem, ne jen barvou.', '', 'Texty navržené od AI si před spuštěním přečti.', 'loomer'],
+      ['Připrav formát na výšku i do feedu', ['Na Stories a Reels 9:16.', 'Do feedu 4:5 nebo čtverec.', 'Do pravého sloupce a vyhledávání 1:1.'], 'v náhledu není nikde uříznutý text ani produkt.', '', '', 'loomer'],
     ]],
     ['Po spuštění', [
-      ['Pár dní nic neměň', 'Větší úprava spustí učení znovu.', 'uprava'],
-      ['Hodnoť počet výsledků a cenu za výsledek', 'Dívej se na celou sadu. Prokliky jsou až vedlejší.', 'loomer'],
+      ['Pár dní nic neměň', ['Zkontroluj jen to, že reklama běží a měří.', 'Nápady na úpravy si zatím zapisuj.'], 'sada skončila fázi učení, nebo víš, proč ne.', '', 'Změna publika, reklamy nebo události spustí učení znovu.', 'uprava'],
+      ['Hodnoť počet výsledků a cenu za výsledek', ['Dívej se na celou sadu, ne na jednotlivé reklamy.', 'Porovnej cenu za výsledek s tím, co si firma může dovolit.'], 'umíš jednou větou říct, jestli se kampaň vyplácí.', '', 'Když ne, uprav nejdřív reklamu a nabídku, pak web. Nastavení až nakonec.', 'loomer'],
     ]],
   ]],
-  ['tyden', 'Dělám týdenní kontrolu', 'Jednou týdně, nejlépe ve stejný den.', [
+  ['tyden', 'Dělám týdenní kontrolu', 'Jednou týdně, nejlépe ve stejný den. Kontrolovat často neznamená pokaždé něco měnit.', [
     ['Funguje všechno?', [
-      ['Porovnej konverze s objednávkami v e-shopu', 'Když nesedí, oprav nejdřív měření.', 'swydo'],
-      ['Najdi zamítnuté reklamy a produkty', 'U e-shopu se podívej i do Merchant Centra.', 'swydo'],
+      ['Porovnej konverze s objednávkami v e-shopu', ['Vezmi stejné období v reklamách i v e-shopu.', 'Hledej náhlou změnu rozdílu, ne přesnou shodu.'], 'je rozdíl podobný jako minulý týden.', '', 'Čísla se nikdy neshodnou úplně. Když se rozdíl skokem změní, oprav nejdřív měření.', 'swydo'],
+      ['Najdi zamítnuté reklamy a produkty', ['Projdi stav reklam.', 'U e-shopu otevři i Merchant Center.'], 'není nic zamítnuté, nebo víš, kdo to opraví.', '', 'U produktů často nesedí cena nebo dostupnost.', 'swydo'],
+      ['Podívej se, kdo co v účtu změnil', ['Vyber období od poslední kontroly.', 'Hledej změny, které nejsou od tebe.'], 'znáš důvod každé větší změny.', 'Kampaně → Historie změn', 'Některé změny dělá Google sám podle doporučení.', 'historie'],
     ]],
     ['Sedí peníze?', [
-      ['Porovnej útratu s plánem', 'Měsíční rozpočet × uplynulé dny ÷ počet dní v měsíci. Tolik mělo být zhruba utraceno.', 'swydo'],
+      ['Porovnej útratu s plánem', ['Měsíční rozpočet vynásob uplynulými dny a vyděl počtem dní v měsíci.', 'Výsledek porovnej se skutečnou útratou.'], 'je útrata blízko plánu, nebo víš, proč není.', '', 'Příklad: 30 000 Kč, desátý den ze třiceti. Utraceno má být asi 10 000 Kč.', 'swydo'],
     ]],
     ['Co zlepšit?', [
-      ['Projdi vyhledávací dotazy od nejdražších', 'Nesmysly vyluč, dobré přidej jako klíčová slova.', 'swydo'],
-      ['Změň jen to, k čemu máš důvod', 'Poslední dny vypadají vždycky hůř, protože část nákupů teprve přijde.', 'swydo'],
-      ['Zapiš si, co a proč měníš', 'Stačí tři věty. Příště budeš vědět, co pomohlo.', ''],
+      ['Projdi vyhledávací dotazy od nejdražších', ['Nesmysly vyluč.', 'Dobré přidej jako klíčová slova.', 'Zkontroluj, že vylučující slova neblokují dobré dotazy.'], 'máš projité dotazy, které dělají většinu útraty.', 'Kampaně → Statistiky a přehledy → Vyhledávací dotazy', '', 'swydo'],
+      ['Změň jen to, k čemu máš důvod', ['Porovnej dvě stejně dlouhá období.', 'Poslední dny vynech, část nákupů teprve přijde.', 'Měň jednu věc naráz.'], 'umíš říct, co od změny čekáš.', '', '', 'swydo'],
+      ['Zapiš si, co a proč měníš', ['Napiš, co se změnilo.', 'Napiš proč.', 'Napiš, kdy to vyhodnotíš.'], 'tomu za měsíc porozumíš i ty.', '', '', ''],
     ]],
   ]],
   ['audit', 'Přebírám cizí účet', 'Zatím jen zapisuj, co najdeš. Nic neměň, dokud to neprojdeš se seniorem.', [
     ['Zjisti, co se měří', [
-      ['Zeptej se klienta, co je pro něj úspěch', 'Pak se podívej, jestli účet měří právě to.', 'swydo'],
-      ['Ověř, že se konverze nepočítají dvakrát', 'Hledej dva zdroje stejné objednávky.', 'swydo'],
+      ['Zeptej se klienta, co je pro něj úspěch', ['Zeptej se na cíl, marži a nejdůležitější produkty.', 'Pak se podívej, jestli účet měří právě to.'], 'znáš cíl v číslech, třeba PNO do 20 %.', '', 'Odeslaný formulář ještě není zákazník. Zeptej se, kolik z nich nakoupí.', 'swydo'],
+      ['Ověř, že se konverze nepočítají dvakrát', ['Projdi hlavní konverze.', 'Porovnej jejich počet s objednávkami za stejný měsíc.'], 'konverzí není výrazně víc než objednávek.', 'Cíle → Souhrn', 'Když je jich zhruba dvakrát tolik, hledej dva zdroje stejného nákupu.', 'swydo'],
     ]],
     ['Zjisti, kam jdou peníze', [
-      ['Seřaď kampaně podle útraty', 'Začni u prvních tří.', ''],
-      ['Zkontroluj, jestli je značka zvlášť', 'Hledání názvu firmy mívá nejlepší čísla a vylepší průměr celému účtu.', 'swydo'],
-      ['Vypiš drahé dotazy, které s firmou nesouvisí', 'I s částkou. Tomu klient rozumí nejlíp.', 'swydo'],
+      ['Seřaď kampaně podle útraty', ['Vezmi poslední tři měsíce.', 'Začni u prvních tří kampaní.', 'Ke každé napiš, jaký má úkol.'], 'víš, kam jde většina rozpočtu.', '', '', ''],
+      ['Zkontroluj, jestli je značka zvlášť', ['Najdi dotazy s názvem firmy.', 'Podívej se, ve kterých kampaních jsou.', 'Spočítej PNO se značkou a bez ní.'], 'znáš výsledek účtu i bez značky.', '', 'Hledání názvu firmy mívá nejlepší čísla a vylepší průměr celému účtu.', 'swydo'],
+      ['Vypiš drahé dotazy, které s firmou nesouvisí', ['Seřaď dotazy za delší období podle útraty.', 'Sečti, kolik stály ty zbytečné.'], 'máš seznam s částkou.', 'Kampaně → Statistiky a přehledy → Vyhledávací dotazy', 'Částka přesvědčí klienta líp než procenta.', 'swydo'],
+      ['Zjisti, co Google mění sám', ['Podívej se, která doporučení se používají automaticky.', 'Projdi je i v historii změn.'], 'víš, která jsou zapnutá a proč.', 'Doporučení, horní lišta', 'Skóre optimalizace 100 % není cíl. Je to odhad, ne zisk.', 'auto'],
     ]],
     ['Podívej se očima zákazníka', [
-      ['Vyzkoušej 10 důležitých hledání', 'Ukazuje se správná reklama a vede na správnou stránku?', 'proficio'],
-      ['Přečti si texty reklam', 'Jsou aktuální, bez chyb a říkají, proč nakoupit zrovna tady?', 'proficio'],
+      ['Vyzkoušej 10 důležitých hledání', ['Vyber 10 slov, na kterých firma vydělává.', 'Podívej se, jestli se ukáže správná reklama.', 'Proklikni ji a zkontroluj stránku.'], 'máš u každého slova poznámku, co je dobře a co ne.', '', 'Nedělej to každý den, zbytečně přidáváš zobrazení a prokliky.', 'proficio'],
+      ['Přečti si texty reklam', ['Hledej výhodu, výzvu k akci a hledané slovo.', 'Kontroluj chyby a prošlé akce.', 'Porovnej je s konkurencí.'], 'víš, které texty přepsat jako první.', '', '', 'proficio'],
+      ['Zkontroluj skóre kvality hlavních slov', ['Přidej si sloupce skóre kvality.', 'Najdi, co ho sráží: CTR, relevance reklamy, nebo stránka.'], 'víš, jestli opravit reklamu, nebo web.', 'Kampaně → Klíčová slova → ikona sloupců', 'Nízké skóre samo není důvod slovo vypnout.', 'kvalita'],
     ]],
     ['Shrň to', [
-      ['Vyber tři největší problémy', 'Ke každému napiš, kolik přibližně stojí a co navrhuješ.', ''],
+      ['Vyber tři největší problémy', ['Ke každému napiš, kolik přibližně stojí.', 'Navrhni řešení a kdo ho udělá.', 'Projdi to se seniorem, až pak s klientem.'], 'se vejdeš na jednu stránku.', '', 'Třicet drobností nikdo číst nebude.', ''],
     ]],
   ]],
+];
+// Týdenní kontrola: co prověřit, když se čísla zhorší (podle tabulky Swydo)
+const SYMPTOMS = [
+  ['Útrata roste, konverzí ubývá', 'Měření, zpoždění konverzí, historii změn a pak dotazy.'],
+  ['CTR klesá a CPC roste', 'Konkurenci ve Statistikách aukcí a jestli texty reklam sedí k dotazům.'],
+  ['Prokliků je stejně, ale míň lidí nakoupí', 'Chyby na webu, změnu ceny nebo nabídky a podíl mobilů.'],
+  ['Tržby rostou, ale ROAS klesá', 'Náklady, marži a které produkty se prodávají.'],
+  ['Konverzí přibývá, ale prodejů ne', 'Jestli se konverze nepočítají dvakrát a jestli jsou poptávky k něčemu.'],
 ];
 
 const TIPS = [
