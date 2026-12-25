@@ -56,4 +56,8 @@ Na Vercelu importuj tento repozitář, jako Framework Preset nech „Other“ a 
 
 ## Aplikace
 
-Web se dá nainstalovat (`manifest.webmanifest`, `icons/`) a funguje offline přes `sw.js`. Ten bere vždycky nejdřív verzi ze sítě. Když přibude stránka, doplň ji do seznamu v `sw.js` a zvyš číslo v `CACHE`.
+Web se dá nainstalovat (`manifest.webmanifest`, `icons/`) a funguje offline přes `sw.js`. Ten bere nejdřív verzi ze sítě. Když neodpoví do 3 sekund nebo chybí internet, použije uloženou. **Při každé změně stránek, stylů nebo skriptů zvyš číslo v `CACHE`.** Když přibude stránka, doplň ji do seznamu v `sw.js`, do `sitemap.xml` a do patičky ostatních stránek.
+
+## Ukládání postupu
+
+Odškrtnuté úkoly se poznají podle textu úkolu, ne podle pořadí. Úkoly tak můžeš přidávat a přesouvat. Když změníš znění úkolu, bude se brát jako nový a nesplněný.

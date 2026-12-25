@@ -445,6 +445,15 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .term .ex{margin:8px 0;padding:10px 14px;background:var(--grey);border-radius:8px;overflow-wrap:anywhere}
 @media(max-width:800px){.terms{grid-template-columns:minmax(0,1fr)}}
 
+/* Vlastní obsah webu ve výsledcích hledání */
+.ours{border:2px solid var(--ink);border-radius:12px;padding:20px 22px 8px;margin-bottom:28px}
+.ours h2{font-size:22px;margin-bottom:6px}
+.ours li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--line);padding:12px 0}.ours li:first-child{border:0}
+.ours li>b{color:var(--green);font-weight:500}.ours .title{font-weight:700;font-size:18px}.ours li p{margin:2px 0 0}
+@media(max-width:600px){.ours li{grid-template-columns:minmax(0,1fr)}}
+.libhead .acts{margin-top:20px}.libhead .btn{display:inline-block;font-size:17px}
+.tracks li.none{display:block}
+
 /* Aplikace */
 a.mode{text-decoration:none}
 @media(display-mode:standalone){.get{display:none!important}}

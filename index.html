@@ -9,6 +9,12 @@
 <meta property="og:description" content="Podklady pro PPC juniory podle témat: ohodnocené články, videa, podcasty a studie, plán na 90 dní, kalkulačka a tipy z praxe.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://ppchub.vercel.app/">
+<meta property="og:image" content="https://ppchub.vercel.app/icons/sdileni.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ppchub.vercel.app/">
 <meta name="theme-color" content="#ffcf24">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,7 +32,7 @@
   <div class="intro">
     <h1>Nauč se PPC od nuly</h1>
     <p>Google Ads, Sklik a Meta Ads zvlášť, krok za krokem. S videi, články a podcasty ohodnocenými pro juniory.</p>
-    <p class="acts"><a class="btn" href="vyzva.html">Přijmout první výzvu</a> <a href="knihovna.html">Projít knihovnu</a></p>
+    <p class="acts"><a class="btn" href="cesta.html?uroven=junior">Začínám od nuly</a> <a href="vyzva.html">Zkusit první výzvu</a></p>
   </div>
   <div class="serp">
     <p class="lead" id="qlabel">Kdy se spustí reklama na slovo <strong>běžecké boty</strong>? Vyber, co člověk hledá:</p>
@@ -35,12 +41,6 @@
     <label class="check"><input type="checkbox" id="neg"> Přidat vylučující slovo <strong>vyčistit</strong></label>
     <p class="why" id="why" aria-live="polite"></p>
     <p class="note">Zjednodušený model. U skutečné kampaně rozhoduje i význam dotazu, historie a kontext.</p>
-  </div>
-</section>
-<section class="band" id="week">
-  <div class="week">
-    <div><h2>Tento týden v PPC</h2><p class="how" id="weekat"></p><a class="btn" href="novinky.html">Všechny novinky</a></div>
-    <ol id="weekly"></ol>
   </div>
 </section>
 <section class="band levelband">
@@ -54,6 +54,12 @@
 <section class="band grey">
   <div class="shelf"><h2>Články, kterými začít</h2><a href="knihovna.html?typ=%C4%8Cl%C3%A1nek">Všechny články</a></div>
   <ul class="reads" id="reads"></ul>
+</section>
+<section class="band" id="week">
+  <div class="week">
+    <div><h2>Tento týden v PPC</h2><p class="how" id="weekat"></p><a class="btn" href="novinky.html">Všechny novinky</a></div>
+    <ol id="weekly"></ol>
+  </div>
 </section>
 <section class="band yellow">
   <div class="shelf"><h2>Podcasty na cestu do práce</h2><a href="knihovna.html?typ=Podcast">Všechny podcasty</a></div>
@@ -78,7 +84,7 @@
   </ul>
 </section>
 </main>
-<footer class="band foot" id="foot"></footer>
+<footer class="band foot" id="foot"><noscript><p>Seznamy a hledání potřebují zapnutý JavaScript.</p></noscript><nav aria-label="Všechny stránky"><a href="index.html">Úvod</a> <a href="cesta.html">Cesta podle úrovně</a> <a href="vyzva.html">První výzva</a> <a href="plan.html">Prvních 90 dní</a> <a href="checklisty.html">Checklisty</a> <a href="slovnicek.html">Slovníček</a> <a href="zaklady.html">Základy</a> <a href="tipy.html">Tipy a růst</a> <a href="google-ads.html">Google Ads</a> <a href="sklik.html">Sklik</a> <a href="meta-ads.html">Meta Ads</a> <a href="knihovna.html">Knihovna</a> <a href="novinky.html">Novinky</a> <a href="nastroje.html">Nástroje</a> <a href="kurzy.html">Kurzy</a> <a href="eventy.html">Eventy</a> <a href="apka.html">Stáhnout aplikaci</a> <a href="o-webu.html">O webu a soukromí</a></nav></footer>
 <script src="data.js"></script>
 <script src="news.js"></script>
 <script src="app.js"></script>

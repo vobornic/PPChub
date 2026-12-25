@@ -9,7 +9,7 @@ const link = (href, key, text) => `<a href="${href}"${page === key ? ' aria-curr
 const FILES = { google: 'google-ads.html', sklik: 'sklik.html', meta: 'meta-ads.html' };
 const LOGO = '<a class="logo" href="index.html" aria-label="PPChub, úvod"><b>PPC</b>hub</a>';
 $('top').innerHTML = `<div class="bar1">${LOGO}
-  <form class="find" action="knihovna.html" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="find" type="search" name="q" aria-label="Hledat v PPChubu" placeholder="Hledej články, videa, podcasty" value="${esc(params.get('q') || '')}"></form>
+  <form class="find" action="knihovna.html" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="find" type="search" name="q" aria-label="Hledat v PPChubu" placeholder="Hledej videa, články i pojmy" value="${esc(params.get('q') || '')}"></form>
   <div class="right"><a class="mode get" href="apka.html" aria-label="Stáhnout aplikaci" title="Stáhnout aplikaci"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></a><button type="button" class="mode" id="mode"></button><a class="mine" href="moje.html"${page === 'moje' ? ' aria-current="page"' : ''}>♥ <span>Moje knihovna</span></a></div></div>`;
 // Přepínač tmavého a světlého režimu, první nastavení dělá theme.js
 const drawMode = () => {
@@ -54,6 +54,25 @@ if (page === 'apka') {
   addEventListener('appinstalled', () => { $('install').hidden = true; $('imsg').textContent = 'Hotovo, PPChub najdeš mezi aplikacemi.' });
 }
 
+/* Postup v učení. Úkol poznáme podle jeho textu, ne podle pořadí, takže přidání nebo přesun úkolů nic nerozhodí. */
+const tid = (prefix, text) => { let h = 5381; for (const c of text.replace(/<[^>]*>/g, '')) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return `${prefix}-${h.toString(36)}` };
+const checkIds = c => c[3].flatMap(([, items]) => items.map(x => tid('check-' + c[0], x[0])));
+const planIds = PLAN.map(p => p.steps.map(([s]) => tid('s', s)));
+const taskIds = CHALLENGE.map(s => s.tasks.map(t => tid('c', s.name + t)));
+const stepIds = (k, steps) => steps.map(s => tid(k, s[0]));
+// Převod značek uložených postaru podle pořadí, jednou při načtení (i po nahrání staré zálohy)
+const moveOld = (key, pairs) => { const had = store.get(key), map = new Map(pairs); if (Array.isArray(had) && had.some(x => map.has(x))) store.set(key, [...new Set(had.map(x => map.get(x) || x))]) };
+moveOld('ppchub-check', CHECKLISTS.flatMap(c => { const n = checkIds(c); let k = 0; return c[3].flatMap(([, items], i) => items.map((_, j) => [`check-${c[0]}-${i}-${j}`, n[k++]])) }));
+moveOld('ppchub-plan', planIds.flatMap((p, i) => p.map((x, j) => [`s${i}-${j}`, x])));
+moveOld('ppchub-challenge', taskIds.flatMap((p, i) => p.map((x, j) => [`c${i}-${j}`, x])));
+moveOld('ppchub-course', Object.entries(COURSES).flatMap(([k, c]) => stepIds(k, c.steps).map((x, i) => [`${k}-${i}`, x])));
+moveOld('ppchub-path', Object.entries(PATHS).flatMap(([k, c]) => stepIds(k, c.steps).map((x, i) => [`${k}-${i}`, x])));
+// Uložení jedné položky: nejdřív načte aktuální stav, aby se nepřepsalo, co mezitím uložila jiná záložka
+const flip = (key, set, id, on) => {
+  const now = new Set(store.get(key) || set); on ? now.add(id) : now.delete(id);
+  set.clear(); now.forEach(x => set.add(x)); store.set(key, [...now]);
+};
+
 /* Všechny zdroje na jedné hromadě */
 const levelOf = (id, type, codes) => Object.keys(LEVEL_KEYS).find(k => LEVEL_KEYS[k].some(s => id.includes(s))) || (type === 'Studie' ? 'pokrocily' : codes.has('Z') ? 'junior' : 'lehce');
 const mk = (type, id, t, url, by, l, d, tp, code, year, extra) => {
@@ -97,8 +116,8 @@ const row = x => `<li class="item" data-id="${esc(x.id)}"><a class="media ${x.ty
 const bindList = (ul, after = () => {}) => ul.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const li = b.closest('.item'), x = ITEMS.find(i => i.id === li.dataset.id), m = b.dataset.m;
-  if (m) { marks[m].has(x.id) ? marks[m].delete(x.id) : marks[m].add(x.id); store.set('ppchub-' + m, [...marks[m]]); b.setAttribute('aria-pressed', marks[m].has(x.id)) }
-  else { const n = +b.dataset.n; mine[x.id] === n ? delete mine[x.id] : mine[x.id] = n; store.set('ppchub-stars', mine); b.parentNode.outerHTML = myStars(x); li.querySelector(`.my [data-n="${n}"]`).focus() }
+  if (m) { flip('ppchub-' + m, marks[m], x.id, b.getAttribute('aria-pressed') !== 'true'); b.setAttribute('aria-pressed', marks[m].has(x.id)) }
+  else { const n = +b.dataset.n, same = b.getAttribute('aria-pressed') === 'true'; Object.assign(mine, store.get('ppchub-stars')); same ? delete mine[x.id] : mine[x.id] = n; store.set('ppchub-stars', mine); b.parentNode.outerHTML = myStars(x); li.querySelector(`.my [data-n="${n}"]`).focus() }
   after();
 };
 const card = x => `<li><a href="${esc(x.url)}"><span class="thumb ${x.type === 'Podcast' ? 'square' : ''}">${media(x)}</span>${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`;
@@ -131,23 +150,25 @@ if (page === 'home') {
   const count = k => ITEMS.filter(x => x.level === k).length;
   $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ pevné základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš experimenty, skripty, marži a měření přínosu.' }).map(([k, d]) => `<li><a class="title" href="cesta.html?uroven=${k}">${LEVELS[k]}</a><p>${d}</p><p class="by">Cesta o ${PATHS[k].steps.length} krocích, <a href="knihovna.html?uroven=${k}">všech ${count(k)} zdrojů</a></p></li>`).join('');
   for (const a of document.querySelectorAll('.science a')) a.insertAdjacentHTML('afterend', ' ' + source(ITEMS.find(x => x.url === a.href)));
-  // Články do začátku: česky, pro začátečníky, nejvýš hodnocené
-  $("reads").innerHTML = ITEMS.filter(x => x.type === "Článek" && x.l === "cs" && x.codes.has("Z")).sort(best).slice(0, 6).map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join("");
+  // Články do začátku, vybrané ručně v tomhle pořadí
+  const FIRST = ['marketing/ppc-reklama', 'jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'aedu.cz/sklik-vs-google-ads/', 'poznejte-reklamu-ve-vyhledavani', 'jak-na-seznam-propagaci-v-roce-2026/', 'blog/meta-zacatky/'];
+  $("reads").innerHTML = FIRST.map(k => ITEMS.find(x => x.id.endsWith(k))).filter(Boolean).map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join("");
 }
 
 /* Kroky doučení: stejné pro systémy i pro cesty podle úrovně */
 const src = key => ITEMS.find(x => x.id.endsWith(key));
-const stepList = (steps, prefix, done) => steps.map(([name, text, keys, task], i) => `<li><div class="what"><h2>${name}</h2><p>${text}</p></div>
+const stepList = (steps, prefix, done) => steps.map(([name, text, keys, task]) => `<li><div class="what"><h2>${name}</h2><p>${text}</p></div>
     <div><ul class="picks">${keys.map(src).map(x => `<li><a href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${x.type}${x.len ? ', ' + x.len : ''}${x.l === 'en' ? ', anglicky' : ''}, ${LEVELS[x.level].toLowerCase()} ${source(x)}</div>${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join('')}</ul>
-    <p class="task"><b>Zkus si:</b> ${task}</p><label class="check"><input type="checkbox" id="${prefix}-${i}" ${done.has(`${prefix}-${i}`) ? 'checked' : ''}> Mám hotovo</label></div></li>`).join('');
+    <p class="task"><b>Zkus si:</b> ${task}</p><label class="check"><input type="checkbox" id="${tid(prefix, name)}" ${done.has(tid(prefix, name)) ? 'checked' : ''}> Mám hotovo</label></div></li>`).join('');
 
 /* Doučení jednoho systému */
 if (COURSES[page]) {
   const c = COURSES[page], done = new Set(store.get('ppchub-course') || []);
   $('intro').textContent = c.intro;
+  $('intro').insertAdjacentHTML('afterend', `<p class="acts"><a class="btn" href="checklisty.html?list=${page}">Spouštíš kampaň? Otevři checklist</a></p>`);
   $('steps').innerHTML = stepList(c.steps, page, done);
   const draw = () => { const n = $('steps').querySelectorAll('input:checked').length; $('fill').style.width = n / c.steps.length * 100 + '%'; $('count').textContent = `Hotovo ${n} z ${c.steps.length}` };
-  $('steps').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-course', [...done]); draw() };
+  $('steps').onchange = e => { flip('ppchub-course', done, e.target.id, e.target.checked); draw() };
   draw();
   const used = new Set(c.steps.flatMap(s => s[2]).map(k => src(k).id));
   $('extra').innerHTML = ITEMS.filter(x => x.systems.includes(page) && x.img && !used.has(x.id)).sort(best).slice(0, 4).map(card).join('');
@@ -169,7 +190,7 @@ if (page === 'cesta') {
     count();
   };
   $('which').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; draw(); $('which').querySelector(`[data-k="${cur}"]`).focus(); try { history.replaceState(null, '', '?uroven=' + cur) } catch {} };
-  $('steps').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-path', [...done]); count() };
+  $('steps').onchange = e => { flip('ppchub-path', done, e.target.id, e.target.checked); count() };
   draw();
 }
 
@@ -198,7 +219,7 @@ const weekly = (list, at) => {
   let from = dayBack(at, 6), c = pick(from);
   if (c.length < 3) c = pick(from = dayBack(at, 13));
   // Nejdřív to hlavní z každého systému, pak zbytek. Z jednoho tématu nejvýš dvě zprávy.
-  const out = [], add = n => { if (n && !out.includes(n) && out.length < 5 && out.filter(m => m.theme === n.theme).length < 2) out.push(n) };
+  const out = [], add = n => { if (n && !out.includes(n) && out.length < 3 && out.filter(m => m.theme === n.theme).length < 2) out.push(n) };
   Object.keys(SYSTEMS).forEach(k => add(c.find(n => n.s === k))); c.forEach(add);
   return { from, out: out.sort((a, b) => b.score - a.score || b.d.localeCompare(a.d)) };
 };
@@ -242,7 +263,7 @@ if (page === 'kurzy') {
 
 /* První výzva */
 if (page === 'vyzva') {
-  const done = new Set(store.get('ppchub-challenge') || []), id = (i, j) => `c${i}-${j}`;
+  const done = new Set(store.get('ppchub-challenge') || []), id = (i, j) => taskIds[i][j];
   const full = i => CHALLENGE[i].tasks.every((_, j) => done.has(id(i, j)));
   $('challenge').innerHTML = CHALLENGE.map((s, i) => `<li><details><summary><span class="num"></span><span class="nm">${s.name}</span><span class="state"></span></summary><div class="in">
     <p class="why">${s.why}</p><ul class="tasks">${s.tasks.map((t, j) => `<li><label class="check"><input type="checkbox" id="${id(i, j)}" ${done.has(id(i, j)) ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul>
@@ -257,22 +278,24 @@ if (page === 'vyzva') {
   };
   const first = draw(); if (first >= 0) boxes[first].firstChild.open = true;
   $('challenge').onchange = e => {
-    const i = +e.target.id.slice(1).split('-')[0], was = full(i);
-    e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-challenge', [...done]);
+    const i = taskIds.findIndex(t => t.includes(e.target.id)); if (i < 0) return;
+    const was = full(i); flip('ppchub-challenge', done, e.target.id, e.target.checked);
     const next = draw(); if (!was && full(i) && next >= 0) boxes[next].firstChild.open = true;
   };
 }
 
 /* Moje knihovna */
 if (page === 'moje') {
-  const has = k => (store.get(k) || []), course = has('ppchub-course');
-  const ch = has('ppchub-challenge');
-  const tracks = [['První výzva', 'vyzva.html', CHALLENGE.filter((s, i) => s.tasks.every((_, j) => ch.includes(`c${i}-${j}`))).length, CHALLENGE.length], ['Prvních 90 dní', 'plan.html', has('ppchub-plan').length, PLAN.reduce((n, p) => n + p.steps.length, 0)],
-    ...Object.keys(PATHS).map(k => ['Cesta: ' + LEVELS[k], 'cesta.html?uroven=' + k, has('ppchub-path').filter(c => c.startsWith(k + '-')).length, PATHS[k].steps.length]),
-    ...Object.keys(COURSES).map(k => [SYSTEMS[k], FILES[k], course.filter(c => c.startsWith(k + '-')).length, COURSES[k].steps.length])];
-  $('tracks').innerHTML = tracks.map(([t, u, n, all]) => `<li><a class="title" href="${u}">${n === all ? '✓ ' : ''}${t}</a><div class="track"><i style="width:${n / all * 100}%"></i></div><span>${n} z ${all}</span></li>`).join('');
+  const has = k => (store.get(k) || []), n = (key, ids) => { const h = new Set(has(key)); return ids.filter(x => h.has(x)).length }, ch = new Set(has('ppchub-challenge'));
+  const tracks = [['První výzva', 'vyzva.html', taskIds.filter(t => t.every(x => ch.has(x))).length, taskIds.length, n('ppchub-challenge', taskIds.flat())], ['Prvních 90 dní', 'plan.html', n('ppchub-plan', planIds.flat()), planIds.flat().length],
+    ...Object.keys(PATHS).map(k => ['Cesta: ' + LEVELS[k], 'cesta.html?uroven=' + k, n('ppchub-path', stepIds(k, PATHS[k].steps)), PATHS[k].steps.length]),
+    ...Object.keys(COURSES).map(k => [SYSTEMS[k], FILES[k], n('ppchub-course', stepIds(k, COURSES[k].steps)), COURSES[k].steps.length]),
+    ...CHECKLISTS.map(c => ['Checklist: ' + c[1], 'checklisty.html?list=' + c[0], n('ppchub-check', checkIds(c)), checkIds(c).length])].filter(([, , n, , any]) => n || any);
+  // Jen to, co je rozdělané. Prázdné postupy by nováčka jen mátly.
+  $('tracks').innerHTML = tracks.map(([t, u, n, all]) => `<li><a class="title" href="${u}">${n === all ? '✓ ' : ''}${t}</a><div class="track"><i style="width:${n / all * 100}%"></i></div><span>${n} z ${all}</span></li>`).join('')
+    || '<li class="none"><p>Zatím nemáš nic rozdělané. Začni <a href="cesta.html?uroven=junior">cestou od nuly</a> nebo <a href="vyzva.html">první výzvou</a>.</p></li>';
   const SHELF = { ...Object.fromEntries(MARKS.map(([k, t]) => [k, [t, x => marks[k].has(x.id)]])), stars: ['Moje hodnocení', x => mine[x.id]] };
-  let cur = SHELF[params.get('police')] ? params.get('police') : 'fav';
+  let cur = SHELF[params.get('police')] ? params.get('police') : Object.keys(SHELF).find(k => ITEMS.some(SHELF[k][1])) || 'fav';
   const tabs = () => { $('shelves').innerHTML = Object.entries(SHELF).map(([k, [t, f]]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t} ${ITEMS.filter(f).length}</button>`).join('') };
   const draw = () => {
     tabs();
@@ -302,6 +325,23 @@ if (page === 'moje') {
   draw();
 }
 
+/* Hledání: jednoduché skloňování (odřízne koncovku) a slova, která lidé píšou jinak než my */
+const SAME = { negativni: 'vylucujici', negativa: 'vylucujici', remarketing: 'retargeting', kalendar: 'akce', konference: 'akce', skoleni: 'kurz' };
+const stem = w => w.length > 5 ? w.slice(0, -1) : w.length === 5 ? w.slice(0, 4) : w;
+const wordsOf = q => plain(q).split(/[^a-z0-9]+/).filter(Boolean).map(w => [stem(w), ...Object.keys(SAME).filter(k => stem(k) === stem(w)).map(k => stem(SAME[k]))]);
+const hasAll = (words, hay) => words.every(ws => ws.some(w => hay.includes(w)));
+// Vlastní obsah webu: pojmy, akce, checklisty a stránky. Slovo musí začínat stejně, aby „pno“ nenašlo kdeco.
+const OWN = () => {
+  const today = new Date().toLocaleDateString('sv-SE'), mk = (kind, t, text, url, more = '') => ({ kind, t, text, url, name: ' ' + plain(t + ' ' + more).replace(/[^a-z0-9]+/g, ' '), hay: ' ' + plain([kind, t, text, more].join(' ')).replace(/[^a-z0-9]+/g, ' ') });
+  return [
+    ...GLOSS.map(g => mk('Pojem', g[0], g[1], 'slovnicek.html?q=' + encodeURIComponent(g[0]), g[5] || '')),
+    ...EVENTS.filter(e => e[1] >= today).map(e => mk('Akce', e[2], `${new Date(e[0] + 'T12:00:00').toLocaleDateString('cs-CZ')}${e[3] === 'Jinde' ? '' : ', ' + e[3]}. ${e[5]}`, 'eventy.html?mesto=' + e[3], e[3] + ' ' + e[4])),
+    ...CHECKLISTS.map(c => mk('Checklist', c[1], c[2], 'checklisty.html?list=' + c[0], 'checklist kontrola')),
+    ...Object.entries(COURSES).map(([k, c]) => mk('Stránka', SYSTEMS[k], c.intro, FILES[k], 'douceni kurz')),
+    ...[['Cesta pro juniory', 'Krok za krokem od úplného začátku.', 'cesta.html?uroven=junior', 'zacatek zacinam junior od nuly'], ['První výzva', 'Postav si kampaň nanečisto.', 'vyzva.html', 'ukol cviceni praxe'], ['Prvních 90 dní', 'Co dělat první tři měsíce v práci.', 'plan.html', 'plan prace'], ['Základy a kalkulačka', 'Spočítej si PNO, ROAS i zisk a zkus napsat reklamu.', 'zaklady.html', 'pno roas cpa ctr cpc vypocet'], ['Tipy a růst', 'Rady z praxe a jak se posunout.', 'tipy.html', 'kariera plat'], ['Eventy', 'Marketingové akce v Brně, Praze i jinde.', 'eventy.html', 'akce konference kalendar'], ['Kurzy a certifikáty', 'Zdarma i placené.', 'kurzy.html', 'certifikace skoleni'], ['Nástroje', 'Co se v PPC hodí každý den.', 'nastroje.html', 'nastroj'], ['Novinky', 'Co je v PPC nového.', 'novinky.html', 'aktuality zpravy'], ['Checklisty', 'Co zkontrolovat, než něco spustíš.', 'checklisty.html', 'kontrola'], ['PPChub jako aplikace', 'Přidej si ho na plochu.', 'apka.html', 'stahnout instalace mobil offline']].map(p => mk('Stránka', ...p)),
+  ];
+};
+
 /* Knihovna s filtry */
 
 if (page === 'knihovna') {
@@ -318,9 +358,19 @@ if (page === 'knihovna') {
     <fieldset><legend>Moje</legend>${radio('moje', [['', 'Všechno'], ...MARKS.map(([k, t]) => [k, t]), ['hodnocene', 'Moje hodnocené']], f.moje)}</fieldset>
     <button type="button" id="reset">Zrušit filtry</button>`;
   $('sort').value = f.razeni;
-  const hits = skipType => { const words = plain(f.q).split(/\s+/).filter(Boolean); return ITEMS.filter(x =>
+  const own = OWN(), LIMIT = { Pojem: 2, Akce: 3, Checklist: 3, 'Stránka': 2 };
+  $('found').parentNode.insertAdjacentHTML('beforebegin', '<section class="ours" id="ours" aria-label="Na PPChubu" hidden></section>');
+  const ours = () => {
+    const words = wordsOf(f.q).map(ws => ws.map(w => ' ' + w)), left = { ...LIMIT };
+    if (plain(f.q).length < 2 || !words.length) return [];
+    const exact = plain(f.q);
+    const found = own.filter(x => hasAll(words, x.hay)).map(x => ({ ...x, r: plain(x.t) === exact ? 0 : hasAll(words, x.name) ? 1 : 2 })).sort((a, b) => a.r - b.r);
+    // Zmínka jen v popisu se ukáže, až když nic nesedí názvem
+    return found.filter(x => (x.r < 2 || found[0].r === 2) && left[x.kind]-- > 0).slice(0, 6);
+  };
+  const hits = skipType => { const words = wordsOf(f.q); return ITEMS.filter(x =>
     (!f.system || (f.system === 'spolecne' ? !x.systems.length : x.systems.includes(f.system))) && (!f.tema || x.topics.includes(f.tema)) && (skipType || !f.typ.size || f.typ.has(x.type)) && (!f.jazyk || x.l === f.jazyk) && x.stars >= f.min
-    && (!f.uroven || x.level === f.uroven) && (!f.moje || (marks[f.moje] ? marks[f.moje].has(x.id) : mine[x.id])) && words.every(w => x.hay.includes(w))) };
+    && (!f.uroven || x.level === f.uroven) && (!f.moje || (marks[f.moje] ? marks[f.moje].has(x.id) : mine[x.id])) && hasAll(words, x.hay)) };
   const SORT = { hvezdy: best, nove: (a, b) => b.year - a.year || best(a, b), kratke: (a, b) => (a.min || 1e9) - (b.min || 1e9) || best(a, b), moje: (a, b) => (mine[b.id] || 0) - (mine[a.id] || 0) || best(a, b) };
   const plural = n => n === 1 ? 'zdroj' : n > 1 && n < 5 ? 'zdroje' : 'zdrojů';
   const draw = () => {
@@ -332,7 +382,10 @@ if (page === 'knihovna') {
     $('intro').textContent = f.tema ? INTRO[f.tema] : 'Všechno, z čeho se dá PPC učit. Vyber si systém, téma nebo typ.';
     document.title = name + ' | PPChub';
     for (const s of $('filters').querySelectorAll('[data-c]')) s.textContent = all.filter(x => x.type === s.dataset.c).length;
-    $('found').textContent = list.length ? `${list.length} ${plural(list.length)}${f.q ? ` pro „${f.q}“` : ''}` : f.moje ? 'Zatím tu nic nemáš. Ulož si zdroj nebo mu dej hvězdičky.' : 'Nic jsme nenašli. Zkus zrušit některý filtr.';
+    const mineHits = ours();
+    $('ours').hidden = !mineHits.length;
+    $('ours').innerHTML = mineHits.length ? `<h2>Na PPChubu</h2><ul>${mineHits.map(x => `<li><b>${x.kind}</b><div><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><p>${esc(x.text.replace(/<[^>]*>/g, ''))}</p></div></li>`).join('')}</ul>` : '';
+    $('found').textContent = list.length ? `${list.length} ${plural(list.length)}${f.q ? ` pro „${f.q}“` : ''}` : f.moje ? 'Zatím tu nic nemáš. Ulož si zdroj nebo mu dej hvězdičky.' : mineHits.length ? 'Mezi články, videi a podcasty nic není.' : 'Nic jsme nenašli. Zkus jiné slovo nebo zruš některý filtr.';
     $('list').innerHTML = list.slice(0, shown).map(row).join('');
     $('more').hidden = list.length <= shown;
     const p = new URLSearchParams(Object.entries({ system: f.system, tema: f.tema, q: f.q, typ: [...f.typ].join(','), jazyk: f.jazyk, min: f.min || '', uroven: f.uroven, moje: f.moje, razeni: f.razeni === 'hvezdy' ? '' : f.razeni }).filter(([, v]) => v));
@@ -352,10 +405,10 @@ if (page === 'knihovna') {
 /* Plán na 90 dní */
 if (page === 'plan') {
   const done = new Set(store.get('ppchub-plan') || []);
-  $('plan').innerHTML = PLAN.map((p, i) => `<article class="phase"><div><p class="when">${p.when}</p><h2>${p.name}</h2><p class="goal">Hotovo, když: ${p.goal}</p></div><ul>${p.steps.map(([s], j) => `<li><label><input type="checkbox" id="s${i}-${j}" ${done.has(`s${i}-${j}`) ? 'checked' : ''}><span>${s}</span></label></li>`).join('')}</ul></article>`).join('');
+  $('plan').innerHTML = PLAN.map((p, i) => `<article class="phase"><div><p class="when">${p.when}</p><h2>${p.name}</h2><p class="goal">Hotovo, když: ${p.goal}</p></div><ul>${p.steps.map(([s], j) => `<li><label><input type="checkbox" id="${planIds[i][j]}" ${done.has(planIds[i][j]) ? 'checked' : ''}><span>${s}</span></label></li>`).join('')}</ul></article>`).join('');
   const total = PLAN.reduce((n, p) => n + p.steps.length, 0);
   const draw = () => { const n = $('plan').querySelectorAll('input:checked').length; $('fill').style.width = n / total * 100 + '%'; $('count').textContent = `Hotovo ${n} z ${total}` };
-  $('plan').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-plan', [...done]); draw() };
+  $('plan').onchange = e => { flip('ppchub-plan', done, e.target.id, e.target.checked); draw() };
   draw();
 }
 
@@ -390,19 +443,19 @@ if (page === 'zaklady') {
 /* Checklisty: nejdřív výběr situace, pak krátké úkoly */
 if (page === 'checklisty') {
   const done = new Set(store.get('ppchub-check') || []), cur = CHECKLISTS.find(c => c[0] === params.get('list'));
-  const ids = c => c[3].flatMap(([, items], i) => items.map((_, j) => `check-${c[0]}-${i}-${j}`)), count = c => ids(c).filter(x => done.has(x)).length;
+  const ids = checkIds, count = c => ids(c).filter(x => done.has(x)).length;
   $('pick').hidden = !!cur; $('one').hidden = !cur;
   if (!cur) $('pick').innerHTML = CHECKLISTS.map(c => `<li><a href="?list=${c[0]}"><b>${c[1]}</b><span>${count(c) ? `hotovo ${count(c)} z ${ids(c).length}` : `${ids(c).length} úkolů`}</span></a></li>`).join('');
   else {
     $('cname').textContent = cur[1]; $('cwhen').textContent = cur[2];
-    $('clist').innerHTML = cur[3].map(([name, items], i) => `<li><h2>${i + 1}. ${name}</h2><ul>${items.map(([what, how, ok, where, note, s], j) => {
-      const id = `check-${cur[0]}-${i}-${j}`, src = CHECK_SOURCES[s];
+    $('clist').innerHTML = cur[3].map(([name, items], i) => `<li><h2>${i + 1}. ${name}</h2><ul>${items.map(([what, how, ok, where, note, s]) => {
+      const id = tid('check-' + cur[0], what), src = CHECK_SOURCES[s];
       return `<li><input type="checkbox" id="${id}" ${done.has(id) ? 'checked' : ''}><div><label for="${id}">${what}</label><details><summary>Jak na to<span class="sr">: ${what}</span></summary>${where ? `<p class="where"><b>Kde:</b> ${where}</p>` : ''}<ol class="how-to">${how.map(x => `<li>${x}</li>`).join('')}</ol><p class="okay"><b>Hotovo, když</b> ${ok}</p>${note ? `<p class="note2"><b>Pozor:</b> ${note}</p>` : ''}<p class="by">${src ? `Zdroj: <a href="${src[1]}">${src[0]}</a>` : 'Vlastní rada PPChubu'}</p></details></div></li>`;
     }).join('')}</ul></li>`).join('');
     if (cur[0] === 'tyden') $('sym').innerHTML = `<h2>Když se čísla zhorší</h2><p>Najdi, co se stalo, a začni tímhle.</p><dl>${SYMPTOMS.map(([a, b]) => `<div><dt>${a}</dt><dd>Prověř: ${b[0].toLowerCase() + b.slice(1)}</dd></div>`).join('')}</dl><p class="by">Zdroj: <a href="${CHECK_SOURCES.swydo[1]}">${CHECK_SOURCES.swydo[0]}</a></p>`;
     const draw = () => { const n = count(cur), all = ids(cur).length; $('fill').style.width = n / all * 100 + '%'; $('count').textContent = n === all ? 'Všechno hotovo' : `Hotovo ${n} z ${all}`; $('creset').hidden = !n };
-    $('clist').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-check', [...done]); draw() };
-    $('creset').onclick = () => { ids(cur).forEach(x => { done.delete(x); $(x).checked = false }); store.set('ppchub-check', [...done]); draw(); $('cprint').focus() };
+    $('clist').onchange = e => { flip('ppchub-check', done, e.target.id, e.target.checked); draw() };
+    $('creset').onclick = () => { ids(cur).forEach(x => { flip('ppchub-check', done, x, false); $(x).checked = false }); draw(); $('cprint').focus() };
     $('cprint').onclick = () => print();
     // Do tisku se vysvětlení rozbalí a barvy přepnou na světlé
     let theme, shut = [];

@@ -1,6 +1,7 @@
-// Aplikace PPChub: s internetem vždycky čerstvá verze ze sítě, bez internetu poslední uložená.
-// Seznam stránek uprav, když nějaká přibude, a zvyš číslo verze.
-const CACHE = 'ppchub-1';
+// Aplikace PPChub: s internetem čerstvá verze ze sítě, bez internetu nebo na slabém signálu poslední uložená.
+// Při každé změně stránek, stylů nebo skriptů zvyš číslo verze, ať se všechny soubory uloží znovu a najednou.
+const CACHE = 'ppchub-2', WAIT = 3000;
+let slow = 0; // kdy síť naposled neodpověděla včas
 const PAGES = ['index', 'knihovna', 'google-ads', 'sklik', 'meta-ads', 'kurzy', 'vyzva', 'moje', 'plan', 'zaklady', 'tipy', 'eventy', 'nastroje', 'o-webu', 'cesta', 'novinky', 'checklisty', 'slovnicek', 'apka'].map(p => `/${p}.html`);
 const FILES = ['/style.css', '/theme.js', '/app.js', '/data.js', '/news.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/fonts/schibsted-latin.woff2', '/fonts/schibsted-latin-ext.woff2'];
 addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll([...PAGES, ...FILES].map(u => new Request(u, { cache: 'reload' })))).then(() => skipWaiting())));
@@ -9,15 +10,16 @@ addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   const key = url.pathname === '/' ? '/index.html' : url.pathname;
+  const cache = caches.open(CACHE).catch(() => null);
+  const net = fetch(e.request);
+  // Uloží se i odpověď, která dorazí až po limitu
+  e.waitUntil(net.then(async res => { if (res.status !== 200) return; const copy = res.clone(), c = await cache; if (c) await c.put(key, copy) }).catch(() => {}));
   e.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    try {
-      const res = await fetch(e.request);
-      if (res.status === 200) e.waitUntil(cache.put(key, res.clone()));
-      return res;
-    } catch (err) {
-      const hit = await cache.match(key) || (e.request.mode === 'navigate' && await cache.match('/index.html'));
-      if (hit) return hit;
+    const c = await cache, hit = c && await c.match(key);
+    if (hit) return Promise.race([net, new Promise(r => setTimeout(() => { slow = slow > Date.now() - 20000 ? slow : Date.now(); r(hit) }, Date.now() - slow < 20000 ? 100 : WAIT))]).catch(() => hit);
+    try { return await net } catch (err) {
+      const home = e.request.mode === 'navigate' && c && await c.match('/index.html');
+      if (home) return home;
       throw err;
     }
   })());

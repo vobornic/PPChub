@@ -146,7 +146,7 @@ const LINKS = [
   ['Článek', 'Kanibalizují PPC kampaně SEO?', P + 'kanibalizuji-ppc-kampane-seo', 'Proficio, starší', 'cs', 'Otázka, kterou dřív nebo později dostaneš od každého klienta.', 'praxe', 'Z'],
   ['Článek', 'Jakou zvolit strategii pro nákupní kampaně', P + 'jakou-zvolit-strategii-pro-nakupni-kampane-v-google-ads', 'Proficio', 'cs', 'Kdy dát přednost Performance Max a kdy klasickým nákupům.', 'shopping google', 'P'],
   ['Článek', 'pMax: kdy ji nespouštět?', U + 'pmax-kdy-ji-nespoustet/', 'uLab, 2023', 'cs', 'Pět situací, kdy je lepší začít jinou kampaní.', 'shopping google', 'P'],
-  ['Článek', 'Sklik bidding: zefektivněte své kampaně na Seznamu', P + 'sklik-bidding-zefektivnete-sve-kampane-na-seznamu', 'Proficio', 'cs', 'Automatické nabídky v Skliku.', 'sklik bidding', 'P'],
+  ['Článek', 'Sklik bidding: zefektivněte své kampaně na Seznamu', P + 'sklik-bidding-zefektivnete-sve-kampane-na-seznamu', 'Proficio', 'cs', 'Jak agentura řídila nabídky vlastním skriptem.', 'sklik bidding', 'P'],
   ['Článek', 'Znáte klíčové metriky úspěšné Meta reklamy?', P + 'znate-klicove-metriky-uspesne-meta-reklamy', 'Proficio', 'cs', 'Která čísla na Metě sledovat.', 'meta mereni', 'Z'],
   ['Článek', 'Z jakých atribučních oken ti přicházejí konverze na Metě', U + 'atribucni-okna/', 'uLab, 2026', 'cs', 'Jak odlišit konverze po prokliku od konverzí po pouhém zobrazení.', 'meta mereni', 'PD'],
   ['Článek', 'Jak řídit akvizici a retenci v PPC kampaních', D + 'jak-ridit-akvizici-a-retenci-v-ppc-kampanich', 'Digichef (magazín Tastu)', 'cs', 'Noví zákazníci, nebo ti stávající? Každý si zaslouží jiný přístup.', 'praxe', ''],
@@ -272,7 +272,7 @@ const LINKS = [
   ['Nápověda', 'Nápověda Sklik', 'https://napoveda.sklik.cz/', 'Seznam.cz', 'cs', 'Když nevíš, kde co v Skliku najít.', 'start sklik', 'AZPD'],
   ['Nápověda', 'Sklik: Začínáme inzerovat', 'https://napoveda.sklik.cz/zaciname-inzerovat/', 'Nápověda Sklik', 'cs', 'Úvod do inzerce a jak se za Sklik platí.', 'sklik start', 'AZPD'],
   ['Nápověda', 'Sklik: Kampaně a sestavy', 'https://napoveda.sklik.cz/kampane-a-sestavy/', 'Nápověda Sklik', 'cs', 'Jak se účet skládá a kde se co nastavuje.', 'sklik search', 'AZPD'],
-  ['Nápověda', 'Sklik: Měřicí skripty', 'https://napoveda.sklik.cz/merici-skripty/', 'Nápověda Sklik', 'cs', 'Kódy pro konverze a retargeting.', 'sklik mereni', 'AZPD'],
+  ['Nápověda', 'Sklik: Měřicí skripty', 'https://napoveda.sklik.cz/merici-skripty/', 'Nápověda Sklik', 'cs', 'Měření přes SEM: konverze i retargeting.', 'sklik mereni', 'AZPD'],
   ['Nápověda', 'Sklik: Inzerce Nákupy', 'https://napoveda.sklik.cz/inzerce-nakupy/', 'Nápověda Sklik', 'cs', 'Produktová inzerce z feedu.', 'sklik shopping', 'AZPD'],
   ['Nápověda', 'Sklik: Checklist', 'https://napoveda.sklik.cz/checklist/', 'Nápověda Sklik', 'cs', 'Kontrolní seznam pro kampaně.', 'sklik praxe', 'AZPD'],
 
@@ -305,7 +305,7 @@ const LINKS = [
   ['Článek', 'Chytrá kampaň v ostrém provozu. Co umí?', 'https://blog.seznam.cz/2026/06/ondrej-vicha-chytra-kampan-v-ostrem-provozu-co-umi/', 'Ondřej Vícha, Seznam, 2026', 'cs', 'Co kampaň zvládne za tebe a kde má pořád rozhodovat člověk.', 'praxe sklik', 'P'],
   ['Článek', 'Maximalizace konverzí v Skliku', 'https://blog.seznam.cz/2025/07/sklik-nasazuje-automaticke-strategie-do-boje-o-vykon-predstavuje-maximalizace-konverzi/', 'Seznam, 2025', 'cs', 'Jak funguje automatická strategie nabídek a kolik konverzí potřebuje.', 'bidding sklik', 'P'],
   ['Článek', 'Co ovlivňuje úspěch v Skliku mimo reklamní systém', 'https://blog.seznam.cz/2025/07/michal-janik-optimalizace-pro-sklik-co-ovlivnuje-uspech-mimo-reklamni-system/', 'Michal Janík, Seznam, 2025', 'cs', 'Časté chyby ve feedu, konkurence a výběr produktů s potenciálem.', 'shopping sklik', 'P'],
-  ['Článek', 'Změna střídání reklam v obsahových kampaních', 'https://blog.seznam.cz/2026/11/od-1-prosince-2026-zjednodusujeme-stridani-reklam-v-obsahovych-kampanich/', 'Seznam, 2026', 'cs', 'Od prosince 2026 v Skliku končí rovnoměrné střídání reklam.', 'reklamy sklik', 'P'],
+  ['Článek', 'Změna střídání reklam v obsahových kampaních', 'https://blog.seznam.cz/2026/11/od-1-prosince-2026-zjednodusujeme-stridani-reklam-v-obsahovych-kampanich/', 'Seznam, 2026', 'cs', 'Od prosince 2026 končí v obsahových kampaních rovnoměrné střídání reklam. Zůstává jen u platby CPT.', 'reklamy sklik', 'P'],
   ['Blog', 'Seznam: optimalizační tipy pro Sklik', 'https://blog.seznam.cz/pro-klienty-a-specialisty/optimalizacni-tipy/', 'Seznam', 'cs', 'Rubrika s tipy a novinkami přímo od tvůrců Skliku.', 'praxe sklik', 'AP'],
   ['Nápověda', 'Změny cílové CPA a ROAS od srpna 2026', G + '17061251?hl=cs', 'Google, 2026', 'cs', 'Proč kampaně s omezeným rozpočtem nově drží nastavený cíl a co s tím udělat.', 'bidding google', 'P'],
   ['Článek', 'Google Ads Bid Strategies: Which To Use', 'https://www.storegrowers.com/google-ads-bid-strategy/', 'Store Growers, 2026', 'en', 'Všechny strategie nabídek, kdy kterou zvolit a co znamená stav učení.', 'bidding google', 'ZP'],
@@ -377,10 +377,10 @@ const PLAN = [
   { when: 'Týden 3 a 4', name: 'Postavit první kampaň nanečisto', goal: 'Máš hotovou vyhledávací kampaň pro vymyšlenou firmu a senior ti ji zkontroloval.', steps: [
     ['Sesbírej klíčová slova v <a href="https://business.google.com/cz/ad-tools/keyword-planner/">Plánovači</a> a roztřiď je podle záměru'],
     ['Navrhni <a href="' + U + 'back-to-basics-jak-pristupujeme-ke-strukture-kampani-ve-vyhledavani/">strukturu kampaní a sestav</a>'],
-    ['Napiš pro každou sestavu <a href="' + G + '7684791?hl=cs">responzivní reklamu</a>'],
+    ['Napiš pro každou sestavu <a href="' + G + '7684791?hl=cs">aspoň dvě responzivní reklamy</a>'],
     ['Nahraj všechno přes <a href="https://business.google.com/cz/ad-tools/google-ads-editor/">Google Ads Editor</a> a nech kampaň pozastavenou'],
     ['Udělej si certifikaci na vyhledávání ve <a href="https://skillshop.withgoogle.com/">Skillshopu</a>'] ] },
-  { when: 'Měsíc 2', name: 'Pomáhat na skutečných účtech', goal: 'Děláš pravidelné kontroly sám a senior už v nich opravuje jen drobnosti.', steps: [
+  { when: 'Měsíc 2', name: 'Pomáhat na skutečných účtech', goal: 'Pravidelné kontroly zvládáš bez pomoci a senior už v nich opravuje jen drobnosti.', steps: [
     ['Projdi vyhledávací dotazy a navrhni vylučující slova. Nasaď je až po kontrole'],
     ['Nasaď časově omezenou akci: bannery, texty, začátek i konec'],
     ['Projdi <a href="https://www.sklikakademie.cz/cs/samostudium/">samostudium Sklik Akademie</a>'],
@@ -436,7 +436,7 @@ const GLOSS = [
   ['Doba sledování konverzí', 'Kolik dní po kliknutí se nákup ještě připíše reklamě. Výchozí je 30 dní.', 'mereni', 'Když lidé vybírají postel dva měsíce, 30 dní nestačí.', '3123169', 'conversion window okno'],
   ['Zpoždění konverzí', 'Čas mezi kliknutím a nákupem. Kvůli němu vypadají poslední dny hůř, než jaké byly.', 'mereni', 'Proto nehodnoť včerejšek podle PNO.', '', 'conversion lag delay prodleva'],
   ['Consent Mode', 'Předává Googlu informaci, jestli návštěvník souhlasil s cookies.', 'mereni', 'Cookies lištu nenahrazuje, jen s ní spolupracuje.', '10000067', 'režim souhlasu cookies'],
-  ['Rozšířené konverze', 'Posílají Googlu zašifrovaný e-mail nebo telefon zákazníka, aby se konverze lépe spárovala.', 'mereni', 'Pomůžou, když člověk klikne v mobilu a nakoupí na počítači.', '9888656', 'enhanced conversions'],
+  ['Rozšířené konverze', 'Posílají Googlu e-mail nebo telefon zákazníka převedený na nečitelný kód, aby se konverze lépe spárovala.', 'mereni', 'Pomůžou, když člověk klikne v mobilu a nakoupí na počítači.', '9888656', 'enhanced conversions'],
   ['Meta Pixel', 'Kód na webu, který Metě hlásí, co tam lidé dělají.', 'mereni', 'Po objednávce pošle událost Purchase.', '', 'facebook pixel'],
   ['Conversions API', 'Posílá události Metě přímo ze serveru, ne z prohlížeče.', 'mereni', 'Doplní konverze, které Pixel kvůli prohlížeči nezachytí.', '', 'CAPI server'],
   ['SEM', 'Ve Skliku zkratka pro Seznam Event Measurement, měření událostí na webu. Jinde může znamenat marketing ve vyhledávačích.', 'mereni', 'Po nákupu pošle web Skliku událost Purchase s hodnotou objednávky.', '', 'seznam event measurement konverzní kód retargetingový kód'],
@@ -506,7 +506,7 @@ const CHECKLISTS = [
   ]],
   ['sklik', 'Spouštím kampaň ve Skliku', 'Od přípravy po první měsíc. Vychází z oficiální nápovědy Skliku.', [
     ['Než ji zapneš', [
-      ['Zkontroluj, že web měří přes SEM', ['V nastavení účtu najdi SEM ID.', 'Pošli ho vývojáři, nebo ho vlož do doplňku e-shopu či do Google Tag Manageru.', 'Druhý den otevři diagnostiku a podívej se, jestli data chodí.'], 'diagnostika ukazuje zpracované hity a skoro žádné chyby.', 'Nastavení účtu → SEM – správa měření → Diagnostika měření', 'SEM je měření Seznamu (Seznam Event Measurement). Nové účty už starý konverzní a retargetingový kód použít nemůžou, i když ho starší návody pořád radí.', 'semstart'],
+      ['Zkontroluj, že web měří přes SEM', ['V nastavení účtu najdi SEM ID.', 'Pošli ho vývojáři, nebo ho vlož do doplňku e-shopu či do Google Tag Manageru.', 'Druhý den otevři diagnostiku a podívej se, jestli data chodí.'], 'diagnostika ukazuje zpracované hity a skoro žádné chyby.', 'Nastavení účtu → SEM – správa měření → Diagnostika měření', 'SEM je měření Seznamu (Seznam Event Measurement). Nové účty už starý konverzní a retargetingový kód použít nemůžou, i když ho starší návody pořád radí. Podpora starých kódů skončí během roku 2027.', 'semstart'],
       ['Nastav nákup jako konverzi', ['Přidej konverzi z události Purchase, u poptávek Lead.', 'Hodnotu ber z objednávky, bez DPH.', 'Udělej zkušební objednávku.'], 've Skliku vidíš konverzi i její hodnotu.', 'Správa měření → Konverze', 'Zobrazení stránky jako konverzi nenastavuj, čísla by pak nic neznamenala. Bez hodnoty zůstane PNO prázdné.', 'semkonverze'],
       ['Založ retargetingové seznamy', ['Vytvoř seznam návštěvníků webu.', 'Zkontroluj, že existuje i seznam lidí, kteří už nakoupili. Vzniká sám z konverze.'], 'seznamy existují a přibývají v nich lidé.', 'Správa měření → Retargetingové seznamy', 'Plní se až od nasazení měření. Založ je, i když retargeting zatím nechceš.', 'semseznamy'],
       ['Odděl vyhledávání od obsahové sítě', ['Na každou síť založ vlastní kampaň.', 'Dej jí vlastní rozpočet i cíl.'], 'má každá kampaň jen jednu síť.', '', 'Společný průměr schová, která síť vydělává.', 'sklik'],
@@ -591,7 +591,7 @@ const SYMPTOMS = [
 ];
 
 const TIPS = [
-  ['Před spuštěním zkontroluj pět věcí', 'Denní rozpočet, lokalitu, jazyk, cílovou adresu a měření konverzí. Nejdražší chyby bývají právě tady.'],
+  ['Před spuštěním zkontroluj pět věcí', 'Denní rozpočet, lokalitu, jazyk reklam a stránky, cílovou adresu a měření konverzí. Nejdražší chyby bývají právě tady.'],
   ['Denní rozpočet není strop na den', 'Google může v jednom dni utratit až dvojnásobek průměrného denního rozpočtu. Za měsíc se drží zhruba 30,4násobku.'],
   ['Neměň všechno najednou', 'Když upravíš nabídky, texty i cílení v jeden den, nepoznáš, co zabralo. Měň jednu věc a zapiš si datum.'],
   ['Sedm špatných dní ještě není problém', 'Podívej se na posledních 30 dní, na sezónu a na zpoždění konverzí. Teprve pak zasahuj.'],
@@ -609,7 +609,7 @@ const ROUTINE = [
 ];
 const GROW = [
   ['Rozjeď vlastní projekt', 'Malý web nebo pomoc známému s rozpočtem pár stovek tě naučí víc než další kurz. Poznáš, jaké to je, když jsou to tvoje peníze.'],
-  ['Piš si deník změn', 'Datum, co jsi změnil, co jsi čekal a jak to dopadlo. Za půl roku máš vlastní případové studie a argumenty k platu.'],
+  ['Piš si deník změn', 'Datum, co se změnilo, jaký byl předpoklad a jak to dopadlo. Za půl roku máš vlastní případové studie a argumenty k platu.'],
   ['Uč se číst firmu', 'Zjisti marži, nejziskovější produkty a sezónu. Bez toho optimalizuješ čísla, na kterých klientovi nezáleží.'],
   ['Používej AI, ale ověřuj', 'Pomůže s návrhy textů, tříděním dotazů a skripty. Čísla a tvrzení vždycky zkontroluj a nevkládej do ní data klienta bez svolení.'],
   ['Vyber si směr', 'Po prvním roce zkus jít do hloubky: e-shopy a feedy, B2B a leady, analytika, sociální sítě nebo automatizace.'],
@@ -694,9 +694,9 @@ const COURSES = {
     ['Účet a první orientace', 'Jak se účet zakládá, jak se skládá a za co se platí.', ['F-GCUuwKzcs', 'zaciname-inzerovat/'], 'Najdi tři rozdíly mezi Sklikem a Google Ads.'],
     ['Vyhledávací kampaň', 'Reklama ve výsledcích hledání na Seznamu.', ['jdxVUGsw0vg', 'obsah/~/1/'], 'Vezmi kampaň z Google Ads a napiš, co bys pro Sklik upravil/a.'],
     ['Obsahová síť', 'Bannery a kombinovaná reklama na webech Seznamu a partnerů.', ['9AQ4DndfdWA', 'obsah/~/3/'], 'Otevři Seznam Zprávy a u pěti reklam odhadni, na koho cílí.'],
-    ['Měření a retargeting', 'Jak změřit objednávku a vrátit na web lidi, kteří odešli.', ['obsah/~/2/', 'obsah/~/4/', 'merici-skripty/'], 'Sepiš, které kódy na webu potřebuješ a na které stránce.'],
+    ['Měření a retargeting', 'Jak změřit objednávku a vrátit na web lidi, kteří odešli.', ['obsah/~/2/', 'obsah/~/4/', 'merici-skripty/'], 'Sepiš, které události má SEM (měření Seznamu) posílat, třeba nákup nebo poptávku, a odkud vezmeš jejich hodnotu.'],
     ['Seznam Nákupy', 'Produktová reklama z feedu.', ['obsah/~/5/', 'inzerce-nakupy/', 'LEXcKxI2gcs'], 'Porovnej, jak vypadá stejný produkt na Seznamu a na Googlu.'],
-    ['Nabídky a kontrola', 'Automatické nabídky a co projít před spuštěním.', ['sklik-bidding-zefektivnete-sve-kampane-na-seznamu', 'sklik.cz/checklist/'], 'Projdi podle checklistu kampaň, kterou máš připravenou.'],
+    ['Nabídky a kontrola', 'Automatické nabídky a co projít před spuštěním.', ['predstavuje-maximalizace-konverzi/', 'sklik.cz/checklist/'], 'Projdi podle checklistu kampaň, kterou máš připravenou.'],
   ] },
   meta: { intro: 'Facebook a Instagram. Nikdo tu nic nehledá, takže rozhoduje hlavně to, jestli tvoje reklama zaujme.', steps: [
     ['Firemní účet', 'Business Manager, stránka, reklamní účet a přístupy.', ['K8wAV0pDHjA', 'business/learn'], 'Popiš, komu bys dal/a jaký přístup a proč.'],
@@ -759,7 +759,7 @@ const CHALLENGE = [
     tasks: ['Napiš, co je konverze a jakou má hodnotu', 'Vyber strategii nabídek a jednou větou ji obhaj', 'Nastav denní rozpočet'],
     check: 'Nový účet s funkčním měřením obvykle začíná na maximalizaci konverzí. Na cílovou ROAS zatím nemá data. 10 000 Kč ÷ 30,4 dne je asi 330 Kč na den.' },
   { name: 'Zkontroluj a obhaj', why: 'Kampaň musíš umět vysvětlit člověku, který PPC nerozumí.', help: ['checklist-pro-spousteni-nove-kampane/', 'audit-ppc-kampani'],
-    tasks: ['Projdi lokalitu, jazyk, sítě, rozpočet a cílové adresy', 'Vysvětli kampaň nahlas za dvě minuty', 'Ukaž ji někomu zkušenějšímu a zapiš si tři věci ke zlepšení'],
+    tasks: ['Projdi lokalitu, sítě, rozpočet, cílové adresy a jazyk reklam', 'Vysvětli kampaň nahlas za dvě minuty', 'Ukaž ji někomu zkušenějšímu a zapiš si tři věci ke zlepšení'],
     check: 'Nechceš-li utratit skutečné peníze, nech kampaň pozastavenou. Jako ukázka do portfolia stačí i tabulka.' },
 ];
 
@@ -854,6 +854,7 @@ const PATHS = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-25', 'Hledání nahoře najde i pojmy ze slovníčku, akce a checklisty. Na úvodu je jasný <a href="cesta.html?uroven=junior">začátek od nuly</a>.'],
   ['2026-12-25', 'PPChub si můžeš <a href="apka.html">přidat na plochu jako aplikaci</a>. Funguje i bez internetu.'],
   ['2026-12-25', '<a href="checklisty.html">Checklisty</a> podle toho, co zrovna děláš. K tomu <a href="slovnicek.html">slovníček</a> s hledáním a příklady.'],
   ['2026-12-25', 'Souhrn <a href="index.html#week">Tento týden v PPC</a> na úvodní stránce a tmavý režim. Přepneš ho nahoře vedle Mojí knihovny.'],
