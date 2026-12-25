@@ -29,7 +29,7 @@ $('tabs').innerHTML = `<div class="main">${MAIN.map(([t, n]) => `<a href="knihov
   <button type="button" class="drop menu" aria-expanded="false" aria-controls="rest">Menu</button>
   <div class="rest" id="rest">${group('g-sys', 'Google, Sklik, Meta', Object.entries(SYSTEMS).map(([k, v]) => link(FILES[k], k, v)))}
   ${group('g-tema', 'Témata', Object.entries(TOPICS).map(([k, v]) => `<a href="knihovna.html?tema=${k}" data-tema="${k}">${v}</a>`))}
-  ${group('g-start', 'Začínám', [...[['cesta', 'Cesta podle úrovně'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)), '<a href="knihovna.html?typ=Komunita" data-typ="Komunita">Kde se zeptat</a>'])}
+  ${group('g-start', 'Začínám', [...[['cesta', 'Cesta podle úrovně'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['checklisty', 'Checklisty'], ['slovnicek', 'Slovníček'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)), '<a href="knihovna.html?typ=Komunita" data-typ="Komunita">Kde se zeptat</a>'])}
   <div class="solo">${link('novinky.html', 'novinky', 'Novinky')}${link('nastroje.html', 'nastroje', 'Nástroje')}${link('kurzy.html', 'kurzy', 'Kurzy')}${link('eventy.html', 'eventy', 'Eventy')}<a href="knihovna.html" data-all>Všechny zdroje</a></div></div>`;
 const markTabs = (typ = '', tema = '', any = false) => {
   for (const a of $('tabs').querySelectorAll('[data-typ],[data-tema],[data-all]')) a.toggleAttribute('data-on', a.dataset.typ ? a.dataset.typ === typ : a.dataset.tema ? a.dataset.tema === tema : any);
@@ -272,7 +272,7 @@ if (page === 'moje') {
   };
   $('shelves').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; draw(); $('shelves').querySelector(`[data-k="${cur}"]`).focus() };
   // Záloha: soubor s vlastními značkami. Nahrání nic nemaže, jen přidá.
-  const LISTS = ['fav', 'saved', 'seen', 'plan', 'course', 'challenge', 'path'].map(k => 'ppchub-' + k);
+  const LISTS = ['fav', 'saved', 'seen', 'plan', 'course', 'challenge', 'path', 'check'].map(k => 'ppchub-' + k);
   $('export').onclick = () => {
     const data = Object.fromEntries([...LISTS, 'ppchub-stars'].map(k => [k, store.get(k)]).filter(([, v]) => v));
     const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify({ web: 'PPChub', data })], { type: 'application/json' })); l.download = 'moje-knihovna-ppchub.json'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
@@ -373,8 +373,56 @@ if (page === 'zaklady') {
   };
   $('writer').oninput = drawAd;
   drawAd();
-  $('gloss').innerHTML = GLOSS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('gloss').innerHTML = ['Klíčové slovo', 'Vyhledávací dotaz', 'Konverze', 'CTR', 'CPC', 'CPA', 'PNO', 'ROAS', 'Vstupní stránka'].map(t => GLOSS.find(g => g[0] === t)).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   own('gloss', 'Zdroj: vlastní texty PPChubu. Přesné definice najdeš v <a href="https://support.google.com/google-ads/?hl=cs">nápovědě Google Ads</a>.');
+}
+
+/* Checklisty: odškrtávání, tisk, zdroj u každého bodu */
+if (page === 'checklisty') {
+  const done = new Set(store.get('ppchub-check') || []), one = k => CHECKLISTS.find(c => c[0] === k);
+  const ids = c => c[3].flatMap(([, items], i) => items.map((_, j) => `${c[0]}-${i}-${j}`)), count = c => ids(c).filter(x => done.has(x)).length;
+  let cur = one(params.get('list')) || CHECKLISTS[0];
+  const tabs = () => { $('ctabs').innerHTML = CHECKLISTS.map(c => `<button type="button" data-k="${c[0]}" aria-pressed="${c === cur}">${c[1]} <span>${count(c)}/${ids(c).length}</span></button>`).join('') };
+  const progress = () => { const n = count(cur), all = ids(cur).length; $('fill').style.width = n / all * 100 + '%'; $('count').textContent = n === all ? 'Hotovo, všechno zkontrolováno' : `Hotovo ${n} z ${all}`; tabs() };
+  const draw = () => {
+    $('cname').textContent = cur[1]; $('cwhen').textContent = cur[2];
+    $('clist').innerHTML = cur[3].map(([name, items], i) => `<section class="cpart"><h3>${name}</h3><ul>${items.map(([what, why, s], j) => {
+      const id = `${cur[0]}-${i}-${j}`, src = CHECK_SOURCES[s];
+      return `<li><input type="checkbox" id="${id}" ${done.has(id) ? 'checked' : ''} aria-describedby="d-${id}"><div><label for="${id}">${what}</label><p id="d-${id}">${why}</p></div>${globe(what, src ? `Zdroj: <a href="${src[1]}">${src[0]}</a>` : 'Vlastní rada PPChubu.')}</li>`;
+    }).join('')}</ul></section>`).join('');
+    const used = [...new Set(cur[3].flatMap(([, items]) => items.map(x => x[2])).filter(Boolean))];
+    $('csrc').innerHTML = used.map(k => `<li><a href="${CHECK_SOURCES[k][1]}">${CHECK_SOURCES[k][0]}</a></li>`).join('');
+    progress();
+  };
+  $('ctabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = one(b.dataset.k); history.replaceState(null, '', '?list=' + cur[0]); draw(); $('ctabs').querySelector('[aria-pressed=true]').focus() };
+  $('clist').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-check', [...done]); progress() };
+  $('creset').onclick = () => { const old = ids(cur).filter(x => done.has(x)); if (!old.length || !confirm(`Zrušit všechna odškrtnutí v seznamu „${cur[1]}“?`)) return; old.forEach(x => done.delete(x)); store.set('ppchub-check', [...done]); draw() };
+  $('cprint').onclick = () => print();
+  // Tiskne se vždycky světle, ať se neplýtvá barvou
+  let before; addEventListener('beforeprint', () => { const h = document.documentElement.dataset; before = h.theme; h.theme = 'light'; $('pfor').textContent = $('cfor').value.trim() || '________________________'; $('pdate').textContent = new Date().toLocaleDateString('cs-CZ') });
+  addEventListener('afterprint', () => { document.documentElement.dataset.theme = before });
+  draw();
+}
+
+/* Slovníček s hledáním */
+const byName = [...GLOSS].sort((a, b) => a[0].localeCompare(b[0], 'cs'));
+if (page === 'slovnicek') {
+  let group = '';
+  const draw = () => {
+    const words = plain($('gq').value).split(/\s+/).filter(Boolean);
+    const rank = g => { const n = plain(g[0]), a = plain(g[5]); return words.every(w => n.includes(w)) ? 0 : words.every(w => a.includes(w)) ? 1 : 2 };
+    const list = byName.filter(g => (!group || g[2] === group) && words.every(w => plain([g[0], g[1], g[3], g[5]].join(' ')).includes(w))).sort((a, b) => words.length ? rank(a) - rank(b) : 0);
+    $('ggroups').innerHTML = [['', 'Všechno'], ...Object.entries(GLOSS_GROUPS)].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === group}">${t}</button>`).join('');
+    $('gcount').textContent = `${list.length} ${list.length === 1 ? 'pojem' : list.length > 1 && list.length < 5 ? 'pojmy' : 'pojmů'}`;
+    $('gempty').hidden = list.length > 0;
+    $('terms').innerHTML = list.map(([t, d, g, ex, s, alt]) => `<div class="term"><dt>${t}</dt><dd><p>${d}</p><p class="ex"><b>Příklad:</b> ${esc(ex)}</p><p class="by">${GLOSS_GROUPS[g]}${s ? `, <a href="https://support.google.com/google-ads/answer/${s}?hl=cs">nápověda Google<span class="sr">: ${t}</span></a>` : ''}</p></dd></div>`).join('');
+  };
+  $('gq').value = params.get('q') || '';
+  $('gq').oninput = draw;
+  $('gform').onsubmit = e => e.preventDefault();
+  $('ggroups').onclick = e => { const b = e.target.closest('button'); if (!b) return; group = b.dataset.k; draw(); $('ggroups').querySelector(`[data-k="${group}"]`).focus() };
+  own('terms', 'Zdroj: vysvětlení a příklady jsou vlastní texty PPChubu. Kde je v nápovědě Googlu článek o stejné věci, vede na něj odkaz.');
+  draw();
 }
 
 /* Tipy a růst */

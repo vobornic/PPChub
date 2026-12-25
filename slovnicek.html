@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPC slovníček | PPChub</title>
+<meta name="description" content="Pojmy z PPC vysvětlené jednou větou a s příkladem. Hledej česky, anglicky i podle zkratky.">
+<meta property="og:title" content="PPC slovníček | PPChub">
+<meta property="og:description" content="Pojmy z PPC vysvětlené jednou větou a s příkladem. Hledej česky, anglicky i podle zkratky.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="slovnicek">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="top"></header>
+<nav id="tabs" aria-label="Hlavní"></nav>
+<main id="obsah">
+<section class="libhead"><h1>Slovníček</h1><p>Každý pojem jednou větou a s příkladem. Hledej česky, anglicky i podle zkratky.</p></section>
+<section class="band course">
+  <form class="gfind" id="gform" role="search"><label for="gq">Který pojem hledáš?<input id="gq" type="search" autocomplete="off" placeholder="Třeba ROAS, dotaz nebo landing page"></label></form>
+  <div class="shelves" id="ggroups" role="group" aria-label="Skupina pojmů"></div>
+  <p class="how" id="gcount" aria-live="polite"></p>
+  <p class="empty" id="gempty" hidden>Tenhle pojem tu zatím není. Zkus kratší slovo nebo anglický název.</p>
+  <dl class="terms" id="terms"></dl>
+</section>
+</main>
+<footer class="band foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Podklady pro PPC juniory: plán na prvních 90 dní, základy s kalkulačkou, články, videa, kurzy a tipy z praxe.
 
-Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `zaklady.html` a `tipy.html`, `eventy.html`, `cesta.html`, `novinky.html`, `nastroje.html` a `o-webu.html`.
+Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `checklisty.html`, `slovnicek.html`, `zaklady.html`, `tipy.html`, `eventy.html`, `cesta.html`, `novinky.html`, `nastroje.html` a `o-webu.html`.
 
 ## Jak přidat obsah
 

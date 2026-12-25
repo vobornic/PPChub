@@ -412,3 +412,43 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 [data-theme=dark] .yellow .src :is(summary:hover),[data-theme=dark] .yellow .src[open] summary{background:var(--yellow)}
 @media(max-width:1240px){[data-theme=dark] #tabs .rest [aria-current]{color:#1b1a17}}
 .blue .note{color:#fff}
+
+/* Checklisty */
+.shelves button span{opacity:.8;font-weight:400;font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}
+.ctop{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:32px 0 20px}
+.ctools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctools input:not([type=checkbox]){width:240px;min-height:44px;margin-top:4px}
+.ctools button:not(.btn){border:1px solid #85868b;background:var(--paper);border-radius:8px;min-height:44px;padding:0 14px}
+.ctools .btn{border:0;min-height:44px;padding-block:0}
+.cpart{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 40px;border-top:2px solid var(--ink);padding:24px 0 28px}
+.cpart li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;border-bottom:1px solid var(--line);padding:14px 0}
+.cpart li:first-child{padding-top:0}.cpart li:last-child{border:0}
+.cpart input{margin:2px 0 0}
+.cpart label{font-weight:700;font-size:18px;line-height:1.35;cursor:pointer}
+.cpart li p{color:var(--soft);max-width:68ch}
+.cpart :checked~div label{color:var(--soft);text-decoration:line-through}
+.cpart .src[open]{grid-column:2/-1}
+.csrcs{columns:2 320px;column-gap:40px;margin-top:16px}.csrcs li{padding:5px 0;break-inside:avoid}
+.ponly{display:none}
+@media(max-width:900px){.cpart{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ctools label,.ctools input:not([type=checkbox]){width:100%}}
+
+/* Slovníček */
+.gfind{max-width:620px;margin-bottom:20px}
+.gfind input:not([type=checkbox]){border-width:2px;border-color:var(--ink);min-height:54px;font-size:19px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:14px}
+.term{border-top:1px solid var(--line);padding:20px 0}
+.term dt{font-weight:800;font-size:22px;line-height:1.2;margin-bottom:6px}
+.term .ex{margin:8px 0;padding:10px 14px;background:var(--grey);border-radius:8px;overflow-wrap:anywhere}
+@media(max-width:800px){.terms{grid-template-columns:minmax(0,1fr)}}
+
+@media print{
+  @page{margin:14mm}
+  #top,#tabs,#foot,.libhead,#ctabs,.ctools,.progress,.skip,.cpart .src,.noprint{display:none!important}
+  .ponly{display:block;margin:0 0 6px}
+  body{font-size:11pt;line-height:1.35}.band{padding:0}.ctop{display:block;margin:0 0 10px}.ctop h2{font-size:22pt}
+  .cpart{grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid #000}.cpart h3{font-size:13pt;break-after:avoid}
+  .cpart li{padding:5px 0;break-inside:avoid}.cpart label{font-size:11pt}.cpart li p{font-size:9.5pt;color:#333}
+  .cpart input{width:14px;height:14px}
+  .cpart li p{max-width:none}.grey h2{font-size:12pt;margin-top:10px}.csrcs{font-size:8.5pt;margin-top:4px}.csrcs li{padding:2px 0}.csrcs a{color:#000}.grey{background:none}
+}
