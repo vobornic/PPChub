@@ -447,6 +447,6 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
   .ponly{display:block;margin:6px 0 0}
   body{font-size:11pt;line-height:1.35}.band{padding:0}.one .cname{font-size:21pt;margin:0 0 4px}
   .clist>li{padding:12px 0 0}.clist h2{font-size:14pt;margin:0;break-after:avoid}
-  .clist ul li{padding:6px 0;break-inside:avoid}.clist label{font-size:11.5pt;font-weight:700}.clist details p{font-size:10pt;margin:2px 0 0;max-width:none}.clist .by{font-size:8.5pt!important}
+  .clist ul li{padding:4px 0;break-inside:avoid}.clist label{font-size:11.5pt;font-weight:700}.clist details p{font-size:10pt;margin:2px 0 0;max-width:none}.clist .by{display:none}
   .clist input{width:14px;height:14px}
 }
