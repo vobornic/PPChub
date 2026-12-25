@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moje knihovna | PPChub</title>
+<meta name="description" content="Tvoje oblíbené a uložené zdroje, hodnocení a postup v učení na jednom místě.">
+<meta property="og:title" content="Moje knihovna | PPChub">
+<meta property="og:description" content="Tvoje oblíbené a uložené zdroje, hodnocení a postup v učení na jednom místě.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="moje">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="top"></header>
+<nav id="tabs" aria-label="Doučení"></nav>
+<main id="obsah">
+<section class="libhead"><h1>Moje knihovna</h1><p>Co máš splněné, co se ti líbilo a k čemu se chceš vrátit.</p></section>
+<section class="band course">
+  <h2>Můj postup</h2>
+  <ul class="tracks" id="tracks"></ul>
+  <h2>Moje zdroje</h2>
+  <div class="shelves" id="shelves" role="group" aria-label="Police"></div>
+  <p id="empty" class="empty">Tady zatím nic není. V <a href="knihovna.html">knihovně</a> označ zdroj jako oblíbený, na později nebo hotový.</p>
+  <ul id="list"></ul>
+  <p class="how">Všechno se ukládá jen v tomhle prohlížeči. Na jiném zařízení nebo po smazání dat prohlížeče to neuvidíš.</p>
+</section>
+</main>
+<footer class="band foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

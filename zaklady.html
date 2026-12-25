@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Základy PPC | PPChub</title>
+<meta name="description" content="Kalkulačka PPC metrik, zkoušečka psaní reklam a slovníček pojmů pro začátečníky.">
+<meta property="og:title" content="Základy PPC | PPChub">
+<meta property="og:description" content="Kalkulačka PPC metrik, zkoušečka psaní reklam a slovníček pojmů pro začátečníky.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="zaklady">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="top"></header>
+<nav id="tabs" aria-label="Doučení"></nav>
+<main id="obsah">
+<section class="band blue" id="zaklady">
+  <div class="head">
+    <h1>Metriky, které musíš umět spočítat</h1>
+    <p>Přepiš čísla a sleduj, co se stane. Největší aha moment: zdvojnásob útratu a nech tržby stejné.</p>
+  </div>
+  <div class="calc">
+    <form id="calc" onsubmit="return false">
+      <label for="c-cost">Útrata (Kč)<input id="c-cost" type="number" inputmode="decimal" min="0" value="10000"></label>
+      <label for="c-impr">Zobrazení<input id="c-impr" type="number" inputmode="numeric" min="0" value="50000"></label>
+      <label for="c-click">Prokliky<input id="c-click" type="number" inputmode="numeric" min="0" value="1000"></label>
+      <label for="c-conv">Objednávky<input id="c-conv" type="number" inputmode="decimal" min="0" value="20"></label>
+      <label for="c-rev">Tržby (Kč)<input id="c-rev" type="number" inputmode="decimal" min="0" value="40000"></label>
+      <label for="c-mar">Marže (%)<input id="c-mar" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+    </form>
+    <div>
+      <dl class="figs" id="figs"></dl>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Napiš svou první reklamu</h2>
+    <p>Responzivní reklama ve vyhledávání má až 15 nadpisů po 30 znacích a až 4 popisky po 90 znacích. Tady si vyzkoušíš tři nadpisy a jeden popisek.</p>
+  </div>
+  <div class="writer">
+    <form id="writer" onsubmit="return false"></form>
+    <div class="ad" aria-live="polite">
+      <p class="spon">Sponzorováno</p>
+      <p class="url">www.tvujeshop.cz › bezecke-boty</p>
+      <p class="adh" id="adh"></p>
+      <p class="add" id="add"></p>
+    </div>
+  </div>
+</section>
+<section class="band grey">
+  <h2>Slovníček do první porady</h2>
+  <dl class="gloss" id="gloss"></dl>
+</section>
+</main>
+<footer class="band foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knihovna | PPChub</title>
+<meta name="description" content="Články, videa, podcasty, studie a kurzy o PPC s hvězdičkami a filtry podle tématu, typu, jazyka a úrovně.">
+<meta property="og:title" content="Knihovna | PPChub">
+<meta property="og:description" content="Články, videa, podcasty, studie a kurzy o PPC s hvězdičkami a filtry podle tématu, typu, jazyka a úrovně.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="knihovna">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="top"></header>
+<nav id="tabs" aria-label="Doučení"></nav>
+<main id="obsah">
+<section class="libhead"><h1 id="h">Knihovna</h1><p id="intro"></p></section>
+<div class="lib">
+  <details class="fbox" id="fbox" open><summary>Filtry</summary><form id="filters" onsubmit="return false"></form></details>
+  <div>
+    <div class="listtop"><p id="found" aria-live="polite"></p>
+      <label for="sort">Řadit<select id="sort"><option value="hvezdy">podle hvězdiček</option><option value="nove">od nejnovějších</option><option value="kratke">od nejkratších videí</option><option value="moje">podle mého hodnocení</option></select></label></div>
+    <p class="how">Hvězdičky říkají, jak se zdroj hodí juniorovi: jedna za každé splněné kritérium. Klikni na ně a uvidíš která. Pod nimi si přidej vlastní.</p>
+    <ul id="list"></ul>
+    <button type="button" id="more" class="btn">Zobrazit další</button>
+  </div>
+</div>
+</main>
+<footer class="band foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
