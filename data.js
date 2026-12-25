@@ -75,7 +75,7 @@ const VIDEOS = [
   ['5-QA3M6Qp50', 'Nastavení Google Ads krok za krokem pro Shoptet', 'Jakub Zburník', 'cs', '10 min', 2023, 'start google', 'ZP'],
   ['sdoawYrr2Jc', 'Jak nastavit obsahovou síť Skliku (webinář)', 'MarketingPPC', 'cs', '49 min', 2022, 'reklamy sklik', 'ZP'],
   ['JDn07GqpD7s', 'Dynamický banner na Skliku', 'Jakub Zburník', 'cs', '6 min', 2024, 'shopping reklamy sklik', 'ZP'],
-  ['wHW-vZUwgng', 'Konverzní kód Skliku se souhlasem', 'Jakub Veselý', 'cs', '11 min', 2024, 'mereni sklik', 'P'],
+  ['wHW-vZUwgng', 'Konverzní kód Skliku se souhlasem (jen pro starší účty)', 'Jakub Veselý', 'cs', '11 min', 2024, 'mereni sklik', 'P'],
   ['MZjGIB3JDSk', 'Google Ads a Sklik pro e-shop: které kampaně fungují a proč', 'MarketingPPC, Eshop-rychle', 'cs', '110 min', 2021, 'start shopping google sklik', 'ZP'],
   ['2HelDKbkaNA', 'Jak nastavit první reklamu na Facebooku a Instagramu', 'Socials', 'cs', '38 min', 2025, 'start meta', 'ZP'],
   ['rubXPv05ELA', 'Produktové kampaně v Meta Ads krok za krokem', 'Mergado', 'cs', '66 min', 2025, 'shopping meta', 'ZP'],
@@ -439,6 +439,7 @@ const GLOSS = [
   ['Rozšířené konverze', 'Posílají Googlu zašifrovaný e-mail nebo telefon zákazníka, aby se konverze lépe spárovala.', 'mereni', 'Pomůžou, když člověk klikne v mobilu a nakoupí na počítači.', '9888656', 'enhanced conversions'],
   ['Meta Pixel', 'Kód na webu, který Metě hlásí, co tam lidé dělají.', 'mereni', 'Po objednávce pošle událost Purchase.', '', 'facebook pixel'],
   ['Conversions API', 'Posílá události Metě přímo ze serveru, ne z prohlížeče.', 'mereni', 'Doplní konverze, které Pixel kvůli prohlížeči nezachytí.', '', 'CAPI server'],
+  ['SEM', 'Ve Skliku zkratka pro Seznam Event Measurement, měření událostí na webu. Jinde může znamenat marketing ve vyhledávačích.', 'mereni', 'Po nákupu pošle web Skliku událost Purchase s hodnotou objednávky.', '', 'seznam event measurement konverzní kód retargetingový kód'],
   ['UTM', 'Značky na konci adresy, podle kterých analytika pozná, odkud návštěva přišla.', 'mereni', '?utm_source=sklik&utm_medium=cpc&utm_campaign=boty', '', 'parametry autotagging'],
   ['GA4', 'Google Analytics 4. Ukazuje, co lidé dělají na webu ze všech zdrojů, nejen z reklam.', 'mereni', 'Čísla se od Google Ads liší, protože každý počítá jinak.', '', 'google analytics'],
   ['Inkrementalita', 'Kolik nákupů přinesla reklama navíc, tedy těch, které by se bez ní nestaly.', 'mereni', 'V polovině krajů reklamu vypneš a porovnáš prodeje.', '', 'incrementality přírůstek'],
@@ -453,6 +454,16 @@ const GLOSS = [
 ];
 // CHECKLISTY: zdroj má krátký klíč, podle něj se u každého bodu ukáže odkaz
 const CHECK_SOURCES = {
+  semstart: ['Sklik: Nasazení a přechod na SEM', 'https://napoveda.sklik.cz/merici-skripty/seznam-event-measurement/zaciname-se-sem/nasazeni-a-prechod-na-sem/'],
+  semkonverze: ['Sklik: Správa konverzí', 'https://napoveda.sklik.cz/merici-skripty/seznam-event-measurement/konfigurace-sem/sprava-konverzi/'],
+  semseznamy: ['Sklik: Retargetingové seznamy', 'https://napoveda.sklik.cz/merici-skripty/seznam-event-measurement/konfigurace-sem/retargetingove-seznamy/'],
+  sklikrozpocet: ['Sklik: Rozpočet kampaně', 'https://napoveda.sklik.cz/kampane-a-sestavy/nastaveni-kampane/rozpocet-kampane/'],
+  sklikdotazy: ['Sklik: Práce s vyhledávacími dotazy', 'https://napoveda.sklik.cz/cileni/klicova-slova/nastroje-pro-praci-s-dotazy/'],
+  sklikztracena: ['Sklik: Ztracená zobrazení', 'https://napoveda.sklik.cz/mereni-uspesnosti/ztracena-zobrazeni/'],
+  sklikfrekvence: ['Sklik: Frekvence zobrazení', 'https://napoveda.sklik.cz/kampane-a-sestavy/nastaveni-kampane/frekvence-zobrazeni-reklamy/'],
+  sklikreport: ['Sklik: Statistiky', 'https://napoveda.sklik.cz/mereni-uspesnosti/statistiky/'],
+  metatest: ['Shopflo: How to test events in Meta Events Manager', 'https://intercom.help/shopflo-a9de00772be8/en/articles/16050195-how-to-test-events-in-meta-events-manager'],
+  metastav: ['Birch: Meta ad status', 'https://bir.ch/blog/meta-ad-status'],
   rozpocet: ['Google: Průměrný denní rozpočet', 'https://support.google.com/google-ads/answer/6385083?hl=cs'],
   historie: ['Google: Historie změn', 'https://support.google.com/google-ads/answer/19888?hl=cs'],
   schvaleni: ['Google: Proces schvalování reklam', 'https://support.google.com/google-ads/answer/1722120?hl=cs'],
@@ -466,7 +477,6 @@ const CHECK_SOURCES = {
   podklady: ['Google: Podklady', 'https://support.google.com/google-ads/answer/2375499?hl=cs'],
   sklik: ['Seznam: Sklik check list', 'https://napoveda.sklik.cz/checklist/'],
   uceni: ['Meta: Omezené učení', 'https://en-gb.facebook.com/business/help/269269737396981'],
-  uprava: ['Meta: Významná úprava', 'https://www.facebook.com/business/help/942374239243867'],
   loomer: ['Jon Loomer: Beginner’s Checklist for Meta Advertising', 'https://www.jonloomer.com/beginner-checklist-meta-advertising/'],
   proficio: ['Proficio: Audit PPC kampaní v 15 minutách (starší)', 'https://proficio.cz/audit-ppc-kampani'],
   swydo: ['Swydo: Google Ads Optimization Checklist, 2026', 'https://swydo.com/blog/google-ads-optimization-checklist/'],
@@ -494,33 +504,34 @@ const CHECKLISTS = [
       ['Projdi, na jaké dotazy se reklama ukázala', ['Seřaď dotazy podle útraty.', 'Nesmysly přidej do vylučujících slov.'], 'víš u každého dražšího dotazu, proč tam je.', 'Kampaně → Statistiky a přehledy → Vyhledávací dotazy', 'Dotazy s malou hledaností v přehledu chybí, takže součty nesedí přesně.', 'dotazy'],
     ]],
   ]],
-  ['sklik', 'Spouštím kampaň ve Skliku', 'Od přípravy po první měsíc. Vychází z oficiálního check listu Seznamu.', [
+  ['sklik', 'Spouštím kampaň ve Skliku', 'Od přípravy po první měsíc. Vychází z oficiální nápovědy Skliku.', [
     ['Než ji zapneš', [
-      ['Ověř měření konverzí i jejich hodnoty', ['Nech nasadit konverzní kód na děkovací stránku.', 'Udělej zkušební objednávku.', 'Zkontroluj, že se propsala i částka.'], 've Skliku vidíš konverzi i její hodnotu.', '', 'Bez hodnoty objednávky nespočítáš PNO.', 'sklik'],
-      ['Nech nasadit retargetingový kód', ['Kód patří na celý web, ne jen do košíku.', 'Rozděl publika podle počtu dní od návštěvy.'], 'publikum začalo růst.', '', 'Sbírá se postupně a zpětně to nejde. Nasaď ho, i když retargeting zatím nechceš.', 'sklik'],
+      ['Zkontroluj, že web měří přes SEM', ['V nastavení účtu najdi SEM ID.', 'Pošli ho vývojáři, nebo ho vlož do doplňku e-shopu či do Google Tag Manageru.', 'Druhý den otevři diagnostiku a podívej se, jestli data chodí.'], 'diagnostika ukazuje zpracované hity a skoro žádné chyby.', 'Nastavení účtu → SEM – správa měření → Diagnostika měření', 'SEM je měření Seznamu (Seznam Event Measurement). Nové účty už starý konverzní a retargetingový kód použít nemůžou, i když ho starší návody pořád radí.', 'semstart'],
+      ['Nastav nákup jako konverzi', ['Přidej konverzi z události Purchase, u poptávek Lead.', 'Hodnotu ber z objednávky, bez DPH.', 'Udělej zkušební objednávku.'], 've Skliku vidíš konverzi i její hodnotu.', 'Správa měření → Konverze', 'Zobrazení stránky jako konverzi nenastavuj, čísla by pak nic neznamenala. Bez hodnoty zůstane PNO prázdné.', 'semkonverze'],
+      ['Založ retargetingové seznamy', ['Vytvoř seznam návštěvníků webu.', 'Zkontroluj, že existuje i seznam lidí, kteří už nakoupili. Vzniká sám z konverze.'], 'seznamy existují a přibývají v nich lidé.', 'Správa měření → Retargetingové seznamy', 'Plní se až od nasazení měření. Založ je, i když retargeting zatím nechceš.', 'semseznamy'],
       ['Odděl vyhledávání od obsahové sítě', ['Na každou síť založ vlastní kampaň.', 'Dej jí vlastní rozpočet i cíl.'], 'má každá kampaň jen jednu síť.', '', 'Společný průměr schová, která síť vydělává.', 'sklik'],
-      ['Dej kampani dost velký rozpočet', ['Ve vyhledávání počítej aspoň stonásobek ceny za proklik.', 'V obsahové síti placené za zobrazení stačí dvacetinásobek CPT.'], 'při ceně 5 Kč za proklik má kampaň aspoň 500 Kč.', '', '', 'sklik'],
+      ['Dej kampani dost velký rozpočet', ['Ve vyhledávání počítej denně aspoň stonásobek maximální ceny za proklik.', 'V obsahové síti placené za zobrazení stačí dvacetinásobek CPT.'], 'při ceně 5 Kč za proklik má kampaň aspoň 500 Kč na den.', '', 'S nižším poměrem se reklama ukáže jen na část hledání a rozpočet se může i přečerpat.', 'sklikrozpocet'],
       ['Napiš 2 až 4 reklamy do každé sestavy', ['Klíčové slovo dej do titulku i do textu.', 'Přidej výhodu proti konkurenci a výzvu k akci.', 'Doplň až 6 odkazů na podstránky a 4 popisky.'], 'reklama říká, co prodáváš a proč koupit tady.', '', 'Střídání reklam nastav podle CPA nebo PNO. Když konverze neměříš, podle CTR.', 'sklik'],
     ]],
     ['Do týdne', [
-      ['Vyluč nevhodné vyhledávací dotazy', ['Projdi, co lidé opravdu hledali.', 'Nesmysly vyluč, dobré dotazy přidej jako klíčová slova.'], 'nezbývá žádný drahý dotaz, který s firmou nesouvisí.', '', '', 'sklik'],
-      ['Zkontroluj, jestli nestačí rozpočet', ['Podívej se, jestli systém nehlásí omezený rozpočet.', 'Když ano, domluv se na navýšení, nebo kampaň zúži.'], 'kampaň běží celý den.', '', '', 'sklik'],
+      ['Vyluč nevhodné vyhledávací dotazy', ['Otevři sestavu a její vyhledávací dotazy.', 'Nesmysly vyluč tlačítkem minus, dobré přidej tlačítkem plus.', 'Seznam si před uložením přečti.'], 'nezbývá žádný drahý dotaz, který s firmou nesouvisí.', 'Detail sestavy → vyhledávací dotazy', 'Vylučující slova piš s háčky i bez nich. Sklik je na rozdíl od Googlu ve volné shodě skloňuje sám.', 'sklikdotazy'],
+      ['Zjisti, proč se reklama neukazuje vždycky', ['Najdi sloupec Podíl zobrazení a najeď na něj myší.', 'Chybí rozpočet? Přidej peníze, nebo sniž cenu za proklik.', 'Je to nízký rank? Zlepši reklamu, nebo zvyš cenu.'], 'u každé kampaně znáš hlavní důvod.', 'Přehled kampaní → sloupec Podíl zobrazení', 'V obsahové síti ukáže jen chybějící rozpočet.', 'sklikztracena'],
       ['Oprav zamítnuté reklamy', ['Přečti si důvod zamítnutí.', 'Oprav text a reklamu pošli znovu.'], 'není zamítnutá žádná reklama.', '', 'Po pár desítkách zobrazení ještě nic neměň, to jsou náhodná čísla.', 'sklik'],
     ]],
     ['Do měsíce', [
       ['Najdi slova, která se ukazují, ale nikdo na ně nekliká', ['Seřaď klíčová slova podle zobrazení.', 'U těch s nízkým CTR zkus jiný text nebo vylučující slova.', 'Podívej se i na slova bez jediného zobrazení.'], 'víš, proč každé takové slovo v kampani zůstává.', '', 'Testuj jednu změnu naráz, ať poznáš, co pomohlo.', 'sklik'],
       ['Zkontroluj odkazy a texty', ['Otevři cílové adresy a hledej chybu 404 nebo přesměrování.', 'Projdi ceny, slevy a termíny v textech.'], 'všechny odkazy fungují a žádná sleva není prošlá.', '', 'Přesměrování brzdí i dynamický retargeting.', 'sklik'],
-      ['Zkontroluj frekvenci v obsahové síti', ['U retargetingu má být 8 až 15.', 'U nových zákazníků 3 až 7.'], 'jsou čísla v těchhle mezích.', '', 'Moc vysoká frekvence lidi otráví a utrácí zbytečně.', 'sklik'],
-      ['Napiš měsíční report', ['Porovnej výsledek s cílem.', 'Přidej zařízení, reklamy, klíčová slova a dotazy.', 'Napiš, co uděláš příští měsíc.'], 'mu klient rozumí bez tvého vysvětlování.', '', 'Tabulka bez komentáře není report.', 'sklik'],
+      ['Omez, kolikrát reklamu uvidí jeden člověk', ['U bannerů nastav 5 až 7 zobrazení na den.', 'U dynamického retargetingu 5.'], 'má každá obsahová sestava vlastní limit.', 'Kampaň → Sestavy → Vybrané → Max. zobrazení uživateli', 'Bez nastavení platí 10 zobrazení denně, a to je hodně.', 'sklikfrekvence'],
+      ['Napiš měsíční report', ['Stáhni data za měsíc a porovnej je s cílem.', 'Přidej zařízení, reklamy, klíčová slova a dotazy.', 'Napiš, co uděláš příští měsíc.'], 'mu klient rozumí bez tvého vysvětlování.', 'Reporty', 'Report si ulož jako šablonu a nech si ho každý měsíc posílat na e-mail.', 'sklikreport'],
     ]],
   ]],
   ['meta', 'Spouštím kampaň v Meta Ads', 'Jednoduchá první kampaň na Facebook a Instagram.', [
     ['Zkontroluj měření', [
-      ['Ověř, že je na webu Meta Pixel', ['Podívej se, jestli má e-shop hotové propojení s Metou.', 'Když ne, použij Event Setup Tool, ten nepotřebuje programátora.'], 'Meta vidí události z webu.', '', 'Conversions API je další krok. Na první kampaň ji nepotřebuješ.', 'loomer'],
-      ['Udělej zkušební objednávku', ['Projdi nákup až do konce.', 'Zkontroluj, že odešla událost Purchase. U formuláře má odejít Lead.'], 'událost dorazila se správnou částkou.', '', '', 'loomer'],
+      ['Ověř, že je na webu Meta Pixel', ['Podívej se, jestli má e-shop hotové propojení s Metou.', 'Když ne, použij Event Setup Tool, ten nepotřebuje programátora.'], 'u pixelu přibývají události z webu.', 'Správce událostí (Events Manager) → Datasets', 'Conversions API je další krok. Na první kampaň ji nepotřebuješ.', 'loomer'],
+      ['Udělej zkušební objednávku', ['Otevři testování událostí a zadej adresu webu.', 'V druhém okně projdi nákup až do konce.', 'Sleduj, jestli přijde událost Purchase. U formuláře má přijít Lead.'], 'událost dorazila jednou a se správnou částkou.', 'Správce událostí (Events Manager) → tvůj dataset → Test events', 'Když nepřijde nic, vypni blokování reklam a porovnej číslo pixelu na webu s číslem ve Správci.', 'metatest'],
     ]],
     ['Nastav kampaň', [
-      ['Vyber cíl Prodej nebo Potenciální zákazníci', ['Pro e-shop zvol Prodej, pro poptávky Potenciální zákazníky.', 'V sadě nastav maximalizaci počtu konverzí.', 'Vyber událost, kterou už Meta z webu dostává.'], 'kampaň optimalizuje na nákup nebo poptávku.', '', 'Optimalizace na prokliky přivede lidi, kteří klikají, ne nakupují.', 'loomer'],
+      ['Vyber cíl Prodej nebo Potenciální zákazníci', ['Pro e-shop zvol Prodej, pro poptávky Potenciální zákazníky.', 'V sadě nastav maximalizaci počtu konverzí.', 'Vyber událost, kterou už Meta z webu dostává.'], 'kampaň optimalizuje na nákup nebo poptávku.', 'Cíl u kampaně, konverze (Performance goal) u sady reklam', 'Optimalizace na prokliky přivede lidi, kteří klikají, ne nakupují.', 'loomer'],
       ['Začni jednou kampaní s jednou sadou reklam', ['Vyber jeden cíl.', 'Všechny reklamy dej do jedné sady.'], 'máš jednu kampaň a jednu sadu.', '', 'Každá další sada rozdělí rozpočet na menší kousky.', 'loomer'],
       ['Spočítej, jestli rozpočet stačí na učení', ['Odhadni cenu za jednu konverzi a vynásob ji 50.', 'Tolik by sada měla utratit zhruba za týden.', 'Když je to moc, zvol častější událost, třeba přidání do košíku.'], 'sada má šanci na asi 50 konverzí týdně.', '', 'Při ceně 100 Kč za konverzi to je 5 000 Kč týdně.', 'uceni'],
       ['Nastav lokalitu a zbytek nech na systému', ['Vyber zemi nebo region.', 'Umístění nech automatická.', 'Zájmy vyplňuj jen jako nápovědu.'], 'je pevně daná jen lokalita.', '', 'Ruční vypínání umístění většinou jen zdraží zobrazení.', 'loomer'],
@@ -530,8 +541,8 @@ const CHECKLISTS = [
       ['Připrav formát na výšku i do feedu', ['Na Stories a Reels 9:16.', 'Do feedu 4:5 nebo čtverec.', 'Do pravého sloupce a vyhledávání 1:1.'], 'v náhledu není nikde uříznutý text ani produkt.', '', '', 'loomer'],
     ]],
     ['Po spuštění', [
-      ['Pár dní nic neměň', ['Zkontroluj jen to, že reklama běží a měří.', 'Nápady na úpravy si zatím zapisuj.'], 'sada skončila fázi učení, nebo víš, proč ne.', '', 'Změna publika, reklamy nebo události spustí učení znovu.', 'uprava'],
-      ['Hodnoť počet výsledků a cenu za výsledek', ['Dívej se na celou sadu, ne na jednotlivé reklamy.', 'Porovnej cenu za výsledek s tím, co si firma může dovolit.'], 'umíš jednou větou říct, jestli se kampaň vyplácí.', '', 'Když ne, uprav nejdřív reklamu a nabídku, pak web. Nastavení až nakonec.', 'loomer'],
+      ['Pár dní nic neměň', ['Zkontroluj jen to, že reklama běží a měří.', 'Sleduj, jestli stav sady není Omezené učení (Learning limited).', 'Nápady na úpravy si zatím zapisuj.'], 'sada skončila fázi učení, nebo víš, proč ne.', 'Správce reklam → sloupec Doručování (Delivery)', 'Změna publika, reklamy nebo události spustí učení znovu.', 'metastav'],
+      ['Hodnoť počet výsledků a cenu za výsledek', ['Dívej se na celou sadu, ne na jednotlivé reklamy.', 'Porovnej cenu za výsledek s tím, co si firma může dovolit.'], 'umíš jednou větou říct, jestli se kampaň vyplácí.', 'Správce reklam → Sady reklam → sloupec Výsledky (Results)', 'Když ne, uprav nejdřív reklamu a nabídku, pak web. Nastavení až nakonec.', 'loomer'],
     ]],
   ]],
   ['tyden', 'Dělám týdenní kontrolu', 'Jednou týdně, nejlépe ve stejný den. Kontrolovat často neznamená pokaždé něco měnit.', [
