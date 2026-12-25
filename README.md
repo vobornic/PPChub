@@ -2,7 +2,7 @@
 
 Podklady pro PPC juniory: plán na prvních 90 dní, základy s kalkulačkou, články, videa, kurzy a tipy z praxe.
 
-Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `zaklady.html` a `tipy.html`.
+Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `zaklady.html` a `tipy.html`, `eventy.html`, `nastroje.html` a `o-webu.html`.
 
 ## Jak přidat obsah
 
@@ -16,11 +16,25 @@ Všechno je v `data.js`:
 - `TOPICS` a `INTRO`: témata a jejich úvody
 - `CHALLENGE`: první výzva a její úkoly
 - `COURSE_INFO`: ceny a certifikáty kurzů, `STRATEGIES`: kdy kterou strategii v Google Ads
+- `EVENTS` a `EVENTS_TBA`: akce s datem a akce, které na termín čekají. Proběhlé se schovají samy.
+- `TOOL_GROUPS`: skupiny na stránce nástrojů
 - `PLAN`, `GLOSS`, `TIPS`, `ROUTINE`, `GROW`: plán, slovníček, tipy, kontroly a růst
 
 ## Hvězdičky
 
 Každý zdroj má na konci řádku kódy. Jeden kód je jedna hvězda: `A` aktuální, `Z` pro začátečníky, `P` hned použitelné, `D` podložené daty. Hvězdu za cenu má vše, co nemá `$`.
+
+## Úrovně
+
+Junior, lehce pokročilý a pokročilý. Zdroj s kódem `Z` je pro juniora, studie pro pokročilé, ostatní pro lehce pokročilé. Výjimky jsou v `LEVEL_KEYS` (id videa nebo konec adresy).
+
+## Zdroje
+
+Ikonka zeměkoule ukazuje autora a web z údajů u položky, nic navíc se nevyplňuje. U akcí s termínem odjinud než od pořadatele doplň `EVENT_SOURCE`.
+
+## Písmo
+
+Schibsted Grotesk je uložené ve složce `fonts` pod licencí SIL OFL 1.1 (`fonts/OFL.txt`). Web kvůli písmu nic nenačítá z Googlu.
 
 ## Nasazení
 

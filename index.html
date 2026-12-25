@@ -11,15 +11,13 @@
 <meta property="og:locale" content="cs_CZ">
 <meta name="theme-color" content="#ffcf24">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <header id="top"></header>
-<nav id="tabs" aria-label="Doučení"></nav>
+<nav id="tabs" aria-label="Hlavní"></nav>
 <main id="obsah">
 <section class="band hero">
   <div class="intro">
@@ -36,20 +34,32 @@
     <p class="note">Zjednodušený model. U skutečné kampaně rozhoduje i význam dotazu, historie a kontext.</p>
   </div>
 </section>
+<section class="band levelband">
+  <h2>Na jaké jsi úrovni?</h2>
+  <ul class="levels" id="levels"></ul>
+</section>
+<section class="band">
+  <div class="shelf"><h2>Nejlépe hodnocená česká videa</h2><a href="knihovna.html?typ=Video">Všechna videa</a></div>
+  <ul class="vids" id="bestv"></ul>
+</section>
+<section class="band grey">
+  <div class="shelf"><h2>Články, kterými začít</h2><a href="knihovna.html?typ=%C4%8Cl%C3%A1nek">Všechny články</a></div>
+  <ul class="reads" id="reads"></ul>
+</section>
+<section class="band yellow">
+  <div class="shelf"><h2>Podcasty na cestu do práce</h2><a href="knihovna.html?typ=Podcast">Všechny podcasty</a></div>
+  <ul class="vids pods" id="pods"></ul>
+</section>
 <section class="band blue">
   <h2>Co se chceš doučit?</h2>
   <ul class="systems" id="systems"></ul>
   <p class="common"><b>Společné pro všechny tři:</b> <span id="common"></span></p>
 </section>
 <section class="band">
-  <div class="shelf"><h2>Nejlépe hodnocená česká videa</h2><a href="knihovna.html?typ=Video">Všechna videa</a></div>
-  <ul class="vids" id="bestv"></ul>
+  <div class="shelf"><h2>Nejbližší eventy</h2><a href="eventy.html">Všechny eventy</a></div>
+  <ol class="evlist" id="evlist"></ol>
 </section>
-<section class="band yellow">
-  <div class="shelf"><h2>Podcasty na cestu do práce</h2><a href="knihovna.html?typ=Podcast">Všechny podcasty</a></div>
-  <ul class="vids pods" id="pods"></ul>
-</section>
-<section class="band">
+<section class="band grey">
   <div class="shelf"><h2>Vyplatí se platit za vlastní značku?</h2><a href="knihovna.html?typ=Studie">Všechny studie</a></div>
   <p class="wide">Tři velké experimenty, tři různé odpovědi. Přesně proto se vyplatí číst i výzkum, a ne jen blogy.</p>
   <ul class="science">

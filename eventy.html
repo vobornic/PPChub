@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketingové eventy v Brně a Praze | PPChub</title>
+<meta name="description" content="Kalendář marketingových konferencí a setkání v Brně a Praze: datum, místo a odkaz na pořadatele.">
+<meta property="og:title" content="Marketingové eventy v Brně a Praze | PPChub">
+<meta property="og:description" content="Kalendář marketingových konferencí a setkání v Brně a Praze: datum, místo a odkaz na pořadatele.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="eventy">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="top"></header>
+<nav id="tabs" aria-label="Hlavní"></nav>
+<main id="obsah">
+<section class="libhead"><h1>Eventy v Brně a Praze</h1><p>Konference a setkání, kde potkáš lidi z oboru. Každá akce má datum, místo a odkaz na pořadatele.</p></section>
+<section class="band course">
+  <div class="shelves" id="cities" role="group" aria-label="Město"></div>
+  <ol class="evlist" id="evlist"></ol>
+  <p class="empty" id="evempty" hidden>Teď tu žádná akce není. Mrkni níž na ty, které na termín čekají.</p>
+  <h2 class="mid">Termín na rok 2027 zatím chybí</h2>
+  <p class="how">Pořadatel ho ještě nezveřejnil. U každé akce vidíš, kdy byla naposled.</p>
+  <ul class="tba" id="tba"></ul>
+  <p class="how">Termíny jsme ověřili v prosinci 2026. Než koupíš vstupenku nebo jízdenku, mrkni ještě na web pořadatele.</p>
+</section>
+</main>
+<footer class="band foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
