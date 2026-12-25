@@ -18,8 +18,8 @@ $('tabs').innerHTML = `<div class="main">${MAIN.map(([t, n]) => `<a href="knihov
   <button type="button" class="drop menu" aria-expanded="false" aria-controls="rest">Menu</button>
   <div class="rest" id="rest">${group('g-sys', 'Google, Sklik, Meta', Object.entries(SYSTEMS).map(([k, v]) => link(FILES[k], k, v)))}
   ${group('g-tema', 'Témata', Object.entries(TOPICS).map(([k, v]) => `<a href="knihovna.html?tema=${k}" data-tema="${k}">${v}</a>`))}
-  ${group('g-start', 'Začínám', [['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)))}
-  <div class="solo">${link('nastroje.html', 'nastroje', 'Nástroje')}${link('kurzy.html', 'kurzy', 'Kurzy')}${link('eventy.html', 'eventy', 'Eventy')}<a href="knihovna.html" data-all>Všechny zdroje</a></div></div>`;
+  ${group('g-start', 'Začínám', [['cesta', 'Cesta podle úrovně'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)))}
+  <div class="solo">${link('novinky.html', 'novinky', 'Novinky')}${link('nastroje.html', 'nastroje', 'Nástroje')}${link('kurzy.html', 'kurzy', 'Kurzy')}${link('eventy.html', 'eventy', 'Eventy')}<a href="knihovna.html" data-all>Všechny zdroje</a></div></div>`;
 const markTabs = (typ = '', tema = '', any = false) => {
   for (const a of $('tabs').querySelectorAll('[data-typ],[data-tema],[data-all]')) a.toggleAttribute('data-on', a.dataset.typ ? a.dataset.typ === typ : a.dataset.tema ? a.dataset.tema === tema : any);
   for (const a of $('tabs').querySelectorAll('[data-typ],[data-tema],[data-all]')) a.hasAttribute('data-on') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
@@ -108,20 +108,23 @@ if (page === 'home') {
   $('bestv').innerHTML = ITEMS.filter(x => x.type === 'Video' && x.l === 'cs').sort(best).slice(0, 4).map(card).join('');
   $('pods').innerHTML = ITEMS.filter(x => x.type === 'Podcast').sort(best).slice(0, 8).map(card).join('');
   const count = k => ITEMS.filter(x => x.level === k).length;
-  $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ pevné základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš experimenty, skripty, marži a měření přínosu.' }).map(([k, d]) => `<li><a class="title" href="knihovna.html?uroven=${k}">${LEVELS[k]}</a><p>${d}</p><p class="by">Zdrojů: ${count(k)}</p></li>`).join('');
+  $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ pevné základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš experimenty, skripty, marži a měření přínosu.' }).map(([k, d]) => `<li><a class="title" href="cesta.html?uroven=${k}">${LEVELS[k]}</a><p>${d}</p><p class="by">Cesta o ${PATHS[k].steps.length} krocích, <a href="knihovna.html?uroven=${k}">všech ${count(k)} zdrojů</a></p></li>`).join('');
   for (const a of document.querySelectorAll('.science a')) a.insertAdjacentHTML('afterend', ' ' + source(ITEMS.find(x => x.url === a.href)));
   // Články do začátku: česky, pro začátečníky, nejvýš hodnocené
   $("reads").innerHTML = ITEMS.filter(x => x.type === "Článek" && x.l === "cs" && x.codes.has("Z")).sort(best).slice(0, 6).map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join("");
 }
 
+/* Kroky doučení: stejné pro systémy i pro cesty podle úrovně */
+const src = key => ITEMS.find(x => x.id.endsWith(key));
+const stepList = (steps, prefix, done) => steps.map(([name, text, keys, task], i) => `<li><div class="what"><h2>${name}</h2><p>${text}</p></div>
+    <div><ul class="picks">${keys.map(src).map(x => `<li><a href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${x.type}${x.len ? ', ' + x.len : ''}${x.l === 'en' ? ', anglicky' : ''}, ${LEVELS[x.level].toLowerCase()} ${source(x)}</div>${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join('')}</ul>
+    <p class="task"><b>Zkus si:</b> ${task}</p><label class="check"><input type="checkbox" id="${prefix}-${i}" ${done.has(`${prefix}-${i}`) ? 'checked' : ''}> Mám hotovo</label></div></li>`).join('');
+
 /* Doučení jednoho systému */
 if (COURSES[page]) {
   const c = COURSES[page], done = new Set(store.get('ppchub-course') || []);
-  const src = key => ITEMS.find(x => x.id.endsWith(key));
   $('intro').textContent = c.intro;
-  $('steps').innerHTML = c.steps.map(([name, text, keys, task], i) => `<li><div class="what"><h2>${name}</h2><p>${text}</p></div>
-    <div><ul class="picks">${keys.map(src).map(x => `<li><a href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${x.type}${x.len ? ', ' + x.len : ''}${x.l === 'en' ? ', anglicky' : ''}, ${LEVELS[x.level].toLowerCase()} ${source(x)}</div>${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join('')}</ul>
-    <p class="task"><b>Zkus si:</b> ${task}</p><label class="check"><input type="checkbox" id="${page}-${i}" ${done.has(`${page}-${i}`) ? 'checked' : ''}> Mám hotovo</label></div></li>`).join('');
+  $('steps').innerHTML = stepList(c.steps, page, done);
   const draw = () => { const n = $('steps').querySelectorAll('input:checked').length; $('fill').style.width = n / c.steps.length * 100 + '%'; $('count').textContent = `Hotovo ${n} z ${c.steps.length}` };
   $('steps').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-course', [...done]); draw() };
   draw();
@@ -130,6 +133,48 @@ if (COURSES[page]) {
   $('all').href = 'knihovna.html?system=' + page;
   $('all').textContent = `Všechny zdroje (${ITEMS.filter(x => x.systems.includes(page)).length})`;
   if (page === 'google') $('strategy').innerHTML = STRATEGIES.map(([when, what, why, care, key]) => { const x = src(key); return `<li><p class="when">${when}</p><div><h3>${what}</h3><p>${why}</p><p class="care"><b>Pozor:</b> ${care}</p><a href="${esc(x.url)}">${esc(x.t)}</a> ${source(x)}</div></li>` }).join('');
+}
+
+/* Cesta podle úrovně */
+if (page === 'cesta') {
+  const done = new Set(store.get('ppchub-path') || []);
+  let cur = PATHS[params.get('uroven')] ? params.get('uroven') : 'junior';
+  const count = () => { const n = $('steps').querySelectorAll('input:checked').length, all = PATHS[cur].steps.length; $('fill').style.width = n / all * 100 + '%'; $('count').textContent = `Hotovo ${n} z ${all}` };
+  const draw = () => {
+    $('which').innerHTML = Object.entries(LEVELS).map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('');
+    $('intro').textContent = PATHS[cur].intro;
+    $('steps').innerHTML = stepList(PATHS[cur].steps, cur, done);
+    $('all').href = 'knihovna.html?uroven=' + cur; $('all').textContent = `Všechny zdroje pro tuhle úroveň (${ITEMS.filter(x => x.level === cur).length})`;
+    count();
+  };
+  $('which').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; draw(); $('which').querySelector(`[data-k="${cur}"]`).focus(); try { history.replaceState(null, '', '?uroven=' + cur) } catch {} };
+  $('steps').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-path', [...done]); count() };
+  draw();
+}
+
+/* Novinky: news.js plní každý den scripts/novinky.pl */
+const csDay = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T12:00:00').toLocaleDateString('cs-CZ', o);
+const newsItem = n => `<li><time datetime="${esc(n.d)}">${csDay(n.d)}</time><div><a class="title" href="${esc(n.u)}">${esc(n.t)}</a><div class="by">${[n.w, SYSTEMS[n.s], n.l === 'en' ? 'anglicky' : ''].filter(Boolean).map(esc).join(', ')} ${globe(n.t, `Zdroj: ${srcText(n.w, n.u)}`)}</div></div></li>`;
+if ($('news')) {
+  const all = (typeof NEWS === 'undefined' ? [] : NEWS).filter(n => /^https:\/\//.test(n.u));
+  if (page === 'home') {
+    // Na úvod po jedné nejnovější zprávě z každého webu, ať jeden nezabere všechno
+    $('news').innerHTML = all.filter((n, i) => all.findIndex(m => m.w === n.w) === i).slice(0, 5).map(newsItem).join('');
+  } else {
+    let sys = SYSTEMS[params.get('system')] ? params.get('system') : '', shown = 20;
+    const draw = () => {
+      const list = all.filter(n => (!sys || n.s === sys) && (!$('onlycs').checked || n.l === 'cs'));
+      $('nsys').innerHTML = [['', 'Všechno'], ...Object.entries(SYSTEMS)].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === sys}">${t}</button>`).join('');
+      $('news').innerHTML = list.slice(0, shown).map(newsItem).join('');
+      $('nempty').hidden = list.length > 0; $('nmore').hidden = list.length <= shown;
+    };
+    $('nsys').onclick = e => { const b = e.target.closest('button'); if (!b) return; sys = b.dataset.k; shown = 20; draw(); $('nsys').querySelector(`[data-k="${sys}"]`).focus() };
+    $('onlycs').onchange = () => { shown = 20; draw() };
+    $('nmore').onclick = () => { const n = shown; shown += 20; draw(); $('news').children[n]?.querySelector('.title').focus() };
+    $('nat').textContent = typeof NEWS_AT === 'undefined' ? '' : `Naposled načteno ${csDay(NEWS_AT)}. Titulky patří webům, na které vedou.`;
+    $('changes').innerHTML = CHANGES.map(([d, t]) => `<li><time datetime="${d}">${csDay(d)}</time><p>${t}</p></li>`).join('');
+    draw();
+  }
 }
 
 /* Kurzy a certifikáty */
@@ -173,6 +218,7 @@ if (page === 'moje') {
   const has = k => (store.get(k) || []), course = has('ppchub-course');
   const ch = has('ppchub-challenge');
   const tracks = [['První výzva', 'vyzva.html', CHALLENGE.filter((s, i) => s.tasks.every((_, j) => ch.includes(`c${i}-${j}`))).length, CHALLENGE.length], ['Prvních 90 dní', 'plan.html', has('ppchub-plan').length, PLAN.reduce((n, p) => n + p.steps.length, 0)],
+    ...Object.keys(PATHS).map(k => ['Cesta: ' + LEVELS[k], 'cesta.html?uroven=' + k, has('ppchub-path').filter(c => c.startsWith(k + '-')).length, PATHS[k].steps.length]),
     ...Object.keys(COURSES).map(k => [SYSTEMS[k], FILES[k], course.filter(c => c.startsWith(k + '-')).length, COURSES[k].steps.length])];
   $('tracks').innerHTML = tracks.map(([t, u, n, all]) => `<li><a class="title" href="${u}">${n === all ? '✓ ' : ''}${t}</a><div class="track"><i style="width:${n / all * 100}%"></i></div><span>${n} z ${all}</span></li>`).join('');
   const SHELF = { ...Object.fromEntries(MARKS.map(([k, t]) => [k, [t, x => marks[k].has(x.id)]])), stars: ['Moje hodnocení', x => mine[x.id]] };
@@ -185,6 +231,23 @@ if (page === 'moje') {
     $('empty').hidden = list.length > 0;
   };
   $('shelves').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; draw(); $('shelves').querySelector(`[data-k="${cur}"]`).focus() };
+  // Záloha: soubor s vlastními značkami. Nahrání nic nemaže, jen přidá.
+  const LISTS = ['fav', 'saved', 'seen', 'plan', 'course', 'challenge', 'path'].map(k => 'ppchub-' + k);
+  $('export').onclick = () => {
+    const data = Object.fromEntries([...LISTS, 'ppchub-stars'].map(k => [k, store.get(k)]).filter(([, v]) => v));
+    const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify({ web: 'PPChub', data })], { type: 'application/json' })); l.download = 'moje-knihovna-ppchub.json'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
+    $('bmsg').textContent = 'Záloha je stažená.';
+  };
+  $('import').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const { web, data } = JSON.parse(await file.text()); if (web !== 'PPChub' || !data || typeof data !== 'object') throw 0;
+      for (const k of LISTS) if (Array.isArray(data[k])) store.set(k, [...new Set([...has(k), ...data[k].filter(v => typeof v === 'string' && v.length < 500)])]);
+      const stars = Object.entries(data['ppchub-stars'] || {}).filter(([k, v]) => ITEMS.some(x => x.id === k) && [1, 2, 3, 4, 5].includes(v));
+      store.set('ppchub-stars', { ...Object.fromEntries(stars), ...store.get('ppchub-stars') });
+      location.reload();
+    } catch { $('bmsg').textContent = 'Tenhle soubor není záloha z PPChubu.'; e.target.value = '' }
+  };
   bindList($('list'), tabs);
   draw();
 }

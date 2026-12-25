@@ -584,3 +584,46 @@ const LEVEL_KEYS = {
 // Odkud je termín akce, když ho nemáme přímo od pořadatele
 const SHOPTET = ['blog Shoptetu', 'https://blog.shoptet.cz/marketingove-akce-na-kterych-byste-nemeli-chybet/'];
 const EVENT_SOURCE = { GECOMCON: SHOPTET, Reshoper: SHOPTET, MediaTalks: ['kalendář NetworkingAkce', 'https://networkingakce.cz/akce/brno'] };
+
+// CESTY podle úrovně: úvod a kroky [název, proč, klíče zdrojů, úkol]
+const PATHS = {
+  junior: { intro: 'Deset kroků od „co je PPC“ po první certifikát. Jdi popořadě, každý krok staví na tom předchozím.', steps: [
+    ['Co je PPC', 'Než něco nastavíš, potřebuješ vědět, za co se platí a proč.', ['almanach/marketing/ppc-reklama', '-Ur60_t4Yvc'], 'Vysvětli PPC jednou větou někomu mimo obor.'],
+    ['Co se od tebe čeká', 'Agentury samy popisují, co učí nováčky v prvních měsících.', ['proficiu-kofeinu-6clickz-a-tastu/'], 'Vypiš si tři věci, které ještě neumíš.'],
+    ['Klíčová slova a shody', 'Rozhodují o tom, na jaké dotazy se reklama ukáže.', ['7478529?hl=cs', 'vylucujici-slova-a-seznamy/'], 'Najdi 20 klíčových slov pro jeden produkt a 5 slov, která vyloučíš.'],
+    ['První kampaň ve vyhledávání', 'Stejná kampaň v Google Ads a ve Skliku. Uvidíš, v čem se liší.', ['bVxIqb-g8eE', 'jdxVUGsw0vg'], 'Postav kampaň nanečisto a nech ji pozastavenou.'],
+    ['Reklama, na kterou se klikne', 'Dobrý text začíná tím, co víš o firmě.', ['podklady-pouzivame-pro-psani-reklam/', '7684791?hl=cs'], 'Napiš 10 nadpisů do 30 znaků, každý o něčem jiném.'],
+    ['Měření', 'Bez něj nepoznáš, jestli reklama něco přinesla.', ['napoveda.sklik.cz/merici-skripty/', 'tagassistant.google.com/'], 'Zjisti na libovolném webu, jaké měřicí kódy od Googlu se spouští.'],
+    ['Nabídky', 'Kolik zaplatíš a kdy nechat kampaň v klidu.', ['aKiMBHe_ZAI', '13020501?hl=cs'], 'Vyber strategii pro nový e-shop a napiš proč.'],
+    ['Reklama na Metě', 'Lidé tu nic nehledají, takže se přemýšlí jinak.', ['blog/meta-zacatky/', 'BDdx9EpctT8'], 'Najdi v Knihovně reklam Meta tři reklamy a odhadni jejich cíl.'],
+    ['Čísla, která zajímají klienta', 'PNO a cena za konverzi, vysvětlené srozumitelně.', ['jak-se-o-tom-s-firmou-bavit/', 'cena-za-konverzi'], 'Spočítej, kolik smí stát objednávka za 1 200 Kč při marži 30 %.'],
+    ['První certifikát', 'Zopakuješ si, co už umíš, a máš co dát do životopisu.', ['skillshop.withgoogle.com/'], 'Udělej certifikaci na reklamu ve vyhledávání.'],
+  ] },
+  lehce: { intro: 'Kampaně už spravuješ. Devět kroků, jak z nich dostat víc a umět to obhájit.', steps: [
+    ['Najdi, kde to drhne', 'Začni u toho, co už běží. Audit ukáže, co řešit první.', ['audit-ppc-kampani', 'q0C3wIxbVAA'], 'Projdi jeden účet a sepiš tři největší problémy.'],
+    ['Struktura účtu', 'Méně kampaní znamená víc dat pro automatické nabídky.', ['strukture-kampani-ve-vyhledavani/', 'F4RMNthmyLk'], 'Navrhni, které dvě kampaně by šlo spojit, a proč.'],
+    ['Cíle v nabídkách', 'Kdy cíl změnit a kdy na něj nesahat.', ['eyfX6B-Oy6Q', 'cekat-vs-jednat/'], 'Napiš si pravidlo, kdy cíl zvedneš a kdy snížíš.'],
+    ['Feed a nákupní kampaně', 'U e-shopu rozhoduje kvalita dat o produktech.', ['vLHht4MhqV8', 'pro-nakupni-kampane-v-google-ads'], 'Přepiš názvy pěti produktů tak, jak je lidé hledají.'],
+    ['Performance Max', 'Nejdřív kdy ne, potom jak.', ['pmax-kdy-ji-nespoustet/', 'QQLLKy-ZZgc'], 'Rozhodni o jednom klientovi, jestli PMax ano, nebo ne.'],
+    ['Měření do hloubky', 'Souhlas, analytika a konverze v kampaních.', ['google-ads-propojeni-ga4-konverzi', 'consent-mode-v2', 'YNvOZVP3xcE'], 'Zkontroluj, že počet konverzí v kampani zhruba sedí s objednávkami.'],
+    ['Sklik naplno', 'Automatické nabídky a věci mimo samotný systém.', ['predstavuje-maximalizace-konverzi/', 'uspech-mimo-reklamni-system/'], 'Porovnej u jednoho klienta cenu konverze ve Skliku a v Googlu.'],
+    ['Kreativa na Metě', 'Reklama sama vybírá, koho osloví.', ['kreativa-jako-cileni/', 'HkU7CZ35Uok'], 'Připrav pro jeden produkt tři opravdu odlišné nápady.'],
+    ['Report, který něco říká', 'Klient nechce tabulku, chce vědět, co z ní plyne.', ['vytvaret-insighty-v-reportech/', 'datastudio.google.com/'], 'Napiš k minulému měsíci tři věty: co se stalo, proč a co uděláš.'],
+  ] },
+  pokrocily: { intro: 'Devět témat, ve kterých jde o zisk, důkazy a automatizaci. Tady už na pořadí tolik nezáleží.', steps: [
+    ['Od tržeb k marži', 'Dvě objednávky se stejnou tržbou můžou vydělat úplně jinak.', ['O22Jqzyr7ik', 'HmGFNQdJlj0'], 'Spočítej POAS pro tři produkty s různou marží.'],
+    ['Reklama jako celek', 'Čísla z jednotlivých systémů se překrývají.', ['bo-roas-pro-vyhodnocovani-kampani/'], 'Spočítej MER za poslední tři měsíce.'],
+    ['Atribuce a přesnější data', 'Komu připsat zásluhy a jak neztrácet konverze.', ['jak-merit-uspesnost-kampani', 'L_hlecR4-zY'], 'Porovnej dva atribuční modely na stejném období.'],
+    ['Poctivý experiment', 'Většina testů skončí moc brzy na to, aby něco dokázaly.', ['ab-testing/sample-size.html', 'papers/w20171'], 'Spočítej, jak dlouho by musel běžet tvůj příští test.'],
+    ['Inkrementalita a MMM', 'Co by se prodalo i bez reklamy?', ['2XirIXVPeOQ', 'AgOS2yvc7u0'], 'Navrhni test, který ukáže přínos jednoho kanálu.'],
+    ['Skripty', 'Kontroly, které za tebe hlídají účet.', ['Z5vXxWbuC4Y', 'scripts/docs/solutions'], 'Pusť jeden hotový skript v náhledu a přečti si, co by udělal.'],
+    ['Performance Max pod kapotou', 'Kam odchází rozpočet a co s tím.', ['agencysavvy/pmax', 'zQZxPpzN5Vc'], 'Zjisti, jaký podíl rozpočtu jde mimo nákupy.'],
+    ['Škálování', 'Růst zdražuje. Otázka je, kde se ještě vyplatí.', ['skalovat-kampane-ppc-brainfood/', 'scaling-google-shopping-ads/'], 'Odhadni, kolik by stálo o 20 % víc objednávek.'],
+    ['Meta technicky', 'Měření ze serveru a jak Meta reklamy vybírá.', ['SHBAtTGPHPU', 'hybe-vykonem-reklam-na-mete/'], 'Zkontroluj ve Správci událostí kvalitu shody.'],
+  ] },
+};
+// CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
+const CHANGES = [
+  ['2026-12-25', 'Novinky ze světa PPC, které se každý den načítají samy, <a href="cesta.html">cesta podle úrovně</a> a záloha <a href="moje.html">Mojí knihovny</a>.'],
+  ['2026-12-25', 'Úrovně u všech zdrojů, zdroj pod ikonkou zeměkoule, deset podcastů, <a href="eventy.html">eventy</a> a <a href="nastroje.html">nástroje</a>.'],
+];

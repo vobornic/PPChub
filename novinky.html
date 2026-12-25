@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novinky ze světa PPC | PPChub</title>
+<meta name="description" content="Co je nového v Google Ads, Skliku a Meta Ads. Načítá se samo každý den z českých i zahraničních webů.">
+<meta property="og:title" content="Novinky ze světa PPC | PPChub">
+<meta property="og:description" content="Co je nového v Google Ads, Skliku a Meta Ads. Načítá se samo každý den z českých i zahraničních webů.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="novinky">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="top"></header>
+<nav id="tabs" aria-label="Hlavní"></nav>
+<main id="obsah">
+<section class="libhead"><h1>Novinky</h1><p>Co je nového v Google Ads, Skliku a Meta Ads. Načítá se samo každý den.</p></section>
+<section class="band course">
+  <div class="shelves" id="nsys" role="group" aria-label="Systém"></div>
+  <label class="check"><input type="checkbox" id="onlycs"> Jen česky</label>
+  <p class="how" id="nat"></p>
+  <p id="nempty" class="empty" hidden>V tomhle výběru teď nic není.</p>
+  <ul class="news" id="news"></ul>
+  <button type="button" class="btn" id="nmore">Ukázat další</button>
+</section>
+<section class="band grey">
+  <h2>Co přibylo na PPChubu</h2>
+  <ul class="changes" id="changes"></ul>
+</section>
+</main>
+<footer class="band foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="news.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

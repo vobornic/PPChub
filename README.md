@@ -2,7 +2,7 @@
 
 Podklady pro PPC juniory: plán na prvních 90 dní, základy s kalkulačkou, články, videa, kurzy a tipy z praxe.
 
-Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `zaklady.html` a `tipy.html`, `eventy.html`, `nastroje.html` a `o-webu.html`.
+Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `zaklady.html` a `tipy.html`, `eventy.html`, `cesta.html`, `novinky.html`, `nastroje.html` a `o-webu.html`.
 
 ## Jak přidat obsah
 
@@ -27,6 +27,12 @@ Každý zdroj má na konci řádku kódy. Jeden kód je jedna hvězda: `A` aktu�
 ## Úrovně
 
 Junior, lehce pokročilý a pokročilý. Zdroj s kódem `Z` je pro juniora, studie pro pokročilé, ostatní pro lehce pokročilé. Výjimky jsou v `LEVEL_KEYS` (id videa nebo konec adresy).
+
+`PATHS` jsou kroky cest podle úrovně, `CHANGES` seznam toho, co na webu přibylo.
+
+## Novinky
+
+`news.js` píše `scripts/novinky.pl` z RSS kanálů. Na GitHubu ho každé ráno pouští `.github/workflows/novinky.yml`, ručně jde spustit v záložce Actions. Kanály a filtry jsou na začátku skriptu.
 
 ## Zdroje
 
