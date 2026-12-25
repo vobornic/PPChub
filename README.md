@@ -34,6 +34,10 @@ Junior, lehce pokročilý a pokročilý. Zdroj s kódem `Z` je pro juniora, stud
 
 `news.js` píše `scripts/novinky.pl` z RSS kanálů. Na GitHubu ho každé ráno pouští `.github/workflows/novinky.yml`, ručně jde spustit v záložce Actions. Kanály a filtry jsou na začátku skriptu.
 
+## Tento týden a tmavý režim
+
+Souhrn na úvodu vybírá `app.js` z `news.js` podle seznamu `THEMES` (výraz v názvu, téma, vysvětlení, váha). Barvy obou režimů jsou v `style.css` jako proměnné, volbu drží `theme.js`.
+
 ## Kontrola odkazů
 
 `.github/workflows/odkazy.yml` každé pondělí pustí `scripts/odkazy.pl`. Když najde nefunkční odkaz, založí o tom Issue, a po opravě ho zase zavře.

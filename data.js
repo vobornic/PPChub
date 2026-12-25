@@ -677,6 +677,7 @@ const PATHS = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-25', 'Souhrn <a href="index.html#week">Tento týden v PPC</a> na úvodní stránce a tmavý režim. Přepneš ho nahoře vedle Mojí knihovny.'],
   ['2026-12-25', '53 nových zdrojů: videa, články, podcasty a <a href="knihovna.html?typ=Komunita">komunity</a>, kde se dá zeptat. Celá hlavička teď zůstává nahoře.'],
   ['2026-12-25', 'Novinky ze světa PPC, které se každý den načítají samy, <a href="cesta.html">cesta podle úrovně</a> a záloha <a href="moje.html">Mojí knihovny</a>.'],
   ['2026-12-25', 'Úrovně u všech zdrojů, zdroj pod ikonkou zeměkoule, deset podcastů, <a href="eventy.html">eventy</a> a <a href="nastroje.html">nástroje</a>.'],

@@ -10,7 +10,15 @@ const FILES = { google: 'google-ads.html', sklik: 'sklik.html', meta: 'meta-ads.
 const LOGO = '<a class="logo" href="index.html" aria-label="PPChub, úvod"><b>PPC</b>hub</a>';
 $('top').innerHTML = `<div class="bar1">${LOGO}
   <form class="find" action="knihovna.html" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="find" type="search" name="q" aria-label="Hledat v PPChubu" placeholder="Hledej články, videa, podcasty" value="${esc(params.get('q') || '')}"></form>
-  <a class="mine" href="moje.html"${page === 'moje' ? ' aria-current="page"' : ''}>♥ <span>Moje knihovna</span></a></div>`;
+  <div class="right"><button type="button" class="mode" id="mode"></button><a class="mine" href="moje.html"${page === 'moje' ? ' aria-current="page"' : ''}>♥ <span>Moje knihovna</span></a></div></div>`;
+// Přepínač tmavého a světlého režimu, první nastavení dělá theme.js
+const drawMode = () => {
+  const dark = document.documentElement.dataset.theme === 'dark', t = dark ? 'Zapnout světlý režim' : 'Zapnout tmavý režim';
+  $('mode').innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${dark ? '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>' : '<path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/>'}</svg>`;
+  $('mode').title = t; $('mode').setAttribute('aria-label', t);
+};
+$('mode').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('ppchub-theme', t); drawMode() };
+addEventListener('ppchub-theme', drawMode); drawMode();
 // Výška žluté části, aby pod ní modrá lišta přesně navázala
 const setTop = () => document.documentElement.style.setProperty("--top", $("top").offsetHeight + "px");
 setTop(); new ResizeObserver(setTop).observe($("top"));
@@ -158,26 +166,55 @@ if (page === 'cesta') {
 /* Novinky: news.js plní každý den scripts/novinky.pl */
 const csDay = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T12:00:00').toLocaleDateString('cs-CZ', o);
 const newsItem = n => `<li><time datetime="${esc(n.d)}">${csDay(n.d)}</time><div><a class="title" href="${esc(n.u)}">${esc(n.t)}</a><div class="by">${[n.w, SYSTEMS[n.s], n.l === 'en' ? 'anglicky' : ''].filter(Boolean).map(esc).join(', ')} ${globe(n.t, `Zdroj: ${srcText(n.w, n.u)}`)}</div></div></li>`;
-if ($('news')) {
-  const all = (typeof NEWS === 'undefined' ? [] : NEWS).filter(n => /^https:\/\//.test(n.u));
-  if (page === 'home') {
-    // Na úvod po jedné nejnovější zprávě z každého webu, ať jeden nezabere všechno
-    $('news').innerHTML = all.filter((n, i) => all.findIndex(m => m.w === n.w) === i).slice(0, 5).map(newsItem).join('');
-  } else {
-    let sys = SYSTEMS[params.get('system')] ? params.get('system') : '', shown = 20;
-    const draw = () => {
-      const list = all.filter(n => (!sys || n.s === sys) && (!$('onlycs').checked || n.l === 'cs'));
-      $('nsys').innerHTML = [['', 'Všechno'], ...Object.entries(SYSTEMS)].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === sys}">${t}</button>`).join('');
-      $('news').innerHTML = list.slice(0, shown).map(newsItem).join('');
-      $('nempty').hidden = list.length > 0; $('nmore').hidden = list.length <= shown;
-    };
-    $('nsys').onclick = e => { const b = e.target.closest('button'); if (!b) return; sys = b.dataset.k; shown = 20; draw(); $('nsys').querySelector(`[data-k="${sys}"]`).focus() };
-    $('onlycs').onchange = () => { shown = 20; draw() };
-    $('nmore').onclick = () => { const n = shown; shown += 20; draw(); $('news').children[n]?.querySelector('.title').focus() };
-    $('nat').textContent = typeof NEWS_AT === 'undefined' ? '' : `Naposled načteno ${csDay(NEWS_AT)}. Titulky patří webům, na které vedou.`;
-    $('changes').innerHTML = CHANGES.map(([d, t]) => `<li><time datetime="${d}">${csDay(d)}</time><p>${t}</p></li>`).join('');
-    draw();
+const all = (typeof NEWS === 'undefined' ? [] : NEWS).filter(n => /^https:\/\//.test(n.u));
+/* Tento týden v PPC: vybere se samo podle názvu. Pořadí rozhoduje, platí první shoda.
+   výraz v názvu, téma, proč to číst, váha */
+const THEMES = [
+  [/polic|label|\bbans?\b|zákaz(?!n)|pravid|zákon|consent|souhlas/, 'Pravidla', 'Může změnit, co se v reklamě smí a co ne.', 4],
+  [/bidding|roas|\bcpa\b|budget|bidov|nabídkov|strategi\S* nabíd|rozpoč|value rule|\bpno\b/, 'Nabídky a rozpočty', 'Může změnit, kolik za reklamu platíš.', 6],
+  [/conver|konver|attribut|atribu|track|měřen|event|pixel|analytic|statistik/, 'Měření', 'Týká se toho, které výsledky v účtu uvidíš.', 5],
+  [/merchant|\bgmc\b|shopping|feed|zboží|nákup|product/, 'Nákupy', 'Hodí se, když se staráš o e-shop.', 4],
+  [/performance max|pmax|ai max|demand gen|campaign|kampa|keyword|search term/, 'Kampaně', 'Týká se nastavení nebo výsledků kampaní.', 5],
+  [/audienc|target|cílen|publik|customer|location|lead/, 'Cílení', 'Ovlivňuje, komu se reklama ukáže.', 4],
+  [/creativ|asset|image|video|\bads?\b|reklam|reel|placement|kreativ/, 'Reklamy', 'Týká se podoby reklam nebo míst, kde se ukážou.', 3],
+];
+const MINOR = /spotted|\btest|table|interface|download|drop #|podcast|webinář|widget|case study/;
+const dayBack = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10) };
+const weekly = (list, at) => {
+  const pick = from => list.filter(n => n.d >= from && n.d <= at).map(n => {
+    const s = n.t.toLowerCase(), theme = THEMES.find(([r]) => r.test(s));
+    return { ...n, theme, score: (theme ? theme[3] : 0) + (n.l === 'cs' ? 1 : 0) - (MINOR.test(s) ? 3 : 0) };
+  }).filter(n => n.theme).sort((a, b) => b.score - a.score || b.d.localeCompare(a.d));
+  let from = dayBack(at, 6), c = pick(from);
+  if (c.length < 3) c = pick(from = dayBack(at, 13));
+  // Nejdřív to hlavní z každého systému, pak zbytek. Z jednoho tématu nejvýš dvě zprávy.
+  const out = [], add = n => { if (n && !out.includes(n) && out.length < 5 && out.filter(m => m.theme === n.theme).length < 2) out.push(n) };
+  Object.keys(SYSTEMS).forEach(k => add(c.find(n => n.s === k))); c.forEach(add);
+  return { from, out: out.sort((a, b) => b.score - a.score || b.d.localeCompare(a.d)) };
+};
+if ($('weekly')) {
+  const at = typeof NEWS_AT === 'undefined' ? '' : NEWS_AT, w = at ? weekly(all, at) : { out: [] };
+  $('week').hidden = !w.out.length;
+  if (w.out.length) {
+    if (w.from < dayBack(at, 6)) $('week').querySelector('h2').textContent = 'Poslední dva týdny v PPC';
+    $('weekat').textContent = `${csDay(w.from)} až ${csDay(at)}. Zprávy se vybírají samy podle tématu a každý den se obnovují.`;
+    $('weekly').innerHTML = w.out.map(n => `<li><div class="meta">${[SYSTEMS[n.s], n.theme[1]].filter(Boolean).map(esc).join(', ')}</div><a class="title" href="${esc(n.u)}">${esc(n.t)}</a><p>${n.theme[2]}</p><div class="by">${csDay(n.d)}, ${esc(n.w)}${n.l === 'en' ? ', anglicky' : ''} ${globe(n.t, `Zdroj: ${srcText(n.w, n.u)}`)}</div></li>`).join('');
   }
+}
+if ($('news')) {
+  let sys = SYSTEMS[params.get('system')] ? params.get('system') : '', shown = 20;
+  const draw = () => {
+    const list = all.filter(n => (!sys || n.s === sys) && (!$('onlycs').checked || n.l === 'cs'));
+    $('nsys').innerHTML = [['', 'Všechno'], ...Object.entries(SYSTEMS)].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === sys}">${t}</button>`).join('');
+    $('news').innerHTML = list.slice(0, shown).map(newsItem).join('');
+    $('nempty').hidden = list.length > 0; $('nmore').hidden = list.length <= shown;
+  };
+  $('nsys').onclick = e => { const b = e.target.closest('button'); if (!b) return; sys = b.dataset.k; shown = 20; draw(); $('nsys').querySelector(`[data-k="${sys}"]`).focus() };
+  $('onlycs').onchange = () => { shown = 20; draw() };
+  $('nmore').onclick = () => { const n = shown; shown += 20; draw(); $('news').children[n]?.querySelector('.title').focus() };
+  $('nat').textContent = typeof NEWS_AT === 'undefined' ? '' : `Naposled načteno ${csDay(NEWS_AT)}. Titulky patří webům, na které vedou.`;
+  $('changes').innerHTML = CHANGES.map(([d, t]) => `<li><time datetime="${d}">${csDay(d)}</time><p>${t}</p></li>`).join('');
+  draw();
 }
 
 /* Kurzy a certifikáty */

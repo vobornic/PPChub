@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#ffcf24">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
@@ -34,6 +35,12 @@
     <p class="note">Zjednodušený model. U skutečné kampaně rozhoduje i význam dotazu, historie a kontext.</p>
   </div>
 </section>
+<section class="band" id="week">
+  <div class="week">
+    <div><h2>Tento týden v PPC</h2><p class="how" id="weekat"></p><a class="btn" href="novinky.html">Všechny novinky</a></div>
+    <ol id="weekly"></ol>
+  </div>
+</section>
 <section class="band levelband">
   <h2>Na jaké jsi úrovni?</h2>
   <ul class="levels" id="levels"></ul>
@@ -49,10 +56,6 @@
 <section class="band yellow">
   <div class="shelf"><h2>Podcasty na cestu do práce</h2><a href="knihovna.html?typ=Podcast">Všechny podcasty</a></div>
   <ul class="vids pods" id="pods"></ul>
-</section>
-<section class="band">
-  <div class="shelf"><h2>Co je nového</h2><a href="novinky.html">Všechny novinky</a></div>
-  <ul class="news" id="news"></ul>
 </section>
 <section class="band blue">
   <h2>Co se chceš doučit?</h2>
