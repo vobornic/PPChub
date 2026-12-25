@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPChub: nauč se PPC od nuly</title>
+<meta name="description" content="Podklady pro PPC juniory: plán na prvních 90 dní, základy s kalkulačkou, ověřené články, videa a kurzy v češtině i angličtině a tipy z praxe.">
+<meta property="og:title" content="PPChub: nauč se PPC od nuly">
+<meta property="og:description" content="Plán na prvních 90 dní, základy, ověřené články, videa a kurzy pro PPC juniory.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header class="top">
+  <a class="logo" href="#obsah" aria-label="PPChub, začátek stránky"><b>PPC</b>hub</a>
+  <nav aria-label="Hlavní">
+    <a href="#cesta">Cesta juniora</a>
+    <a href="#zaklady">Základy</a>
+    <a href="#zdroje">Zdroje</a>
+    <a href="#tipy">Tipy</a>
+    <a href="#rust">Růst</a>
+  </nav>
+</header>
+
+<main id="obsah">
+<section class="band hero">
+  <div class="intro">
+    <h1>Nauč se PPC od nuly</h1>
+    <p>Co se učit, v jakém pořadí a od koho. Podklady pro juniory, kteří začínají s Google Ads, Sklikem a Metou.</p>
+    <p class="acts"><a class="btn" href="#cesta">Začít prvním týdnem</a> <a href="#zdroje">Najít článek nebo video</a></p>
+  </div>
+  <div class="serp">
+    <p class="lead" id="qlabel">Vyber, co člověk hledá</p>
+    <div class="queries" id="queries" role="group" aria-labelledby="qlabel"></div>
+    <div class="bar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="query"></span></div>
+    <p class="lead">Spustí se reklama na klíčové slovo <strong>běžecké boty</strong>?</p>
+    <ul class="matches" id="matches"></ul>
+    <label class="check"><input type="checkbox" id="neg"> Přidat vylučující slovo <strong>vyčistit</strong></label>
+    <p class="why" id="why" aria-live="polite"></p>
+    <p class="note">Zjednodušený model. U skutečné kampaně rozhoduje i význam dotazu, historie a kontext.</p>
+  </div>
+</section>
+
+<section class="band" id="cesta">
+  <div class="head">
+    <h2>Prvních 90 dní</h2>
+    <p>Pořadí témat vychází z toho, jak nováčky zaučují české agentury. uLab, Proficio, Kofein, 6clickz a Taste to popsaly v <a href="https://www.ulab.rocks/blog/jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/">jednom společném článku</a>.</p>
+  </div>
+  <div class="progress"><div class="track"><i id="fill"></i></div><span id="count"></span></div>
+  <div id="plan"></div>
+</section>
+
+<section class="band blue" id="zaklady">
+  <div class="head">
+    <h2>Metriky, které musíš umět spočítat</h2>
+    <p>Přepiš čísla a sleduj, co se stane. Největší aha moment: zdvojnásob útratu a nech tržby stejné.</p>
+  </div>
+  <div class="calc">
+    <form id="calc" onsubmit="return false">
+      <label for="c-cost">Útrata (Kč)<input id="c-cost" type="number" inputmode="decimal" min="0" value="10000"></label>
+      <label for="c-impr">Zobrazení<input id="c-impr" type="number" inputmode="numeric" min="0" value="50000"></label>
+      <label for="c-click">Prokliky<input id="c-click" type="number" inputmode="numeric" min="0" value="1000"></label>
+      <label for="c-conv">Objednávky<input id="c-conv" type="number" inputmode="decimal" min="0" value="20"></label>
+      <label for="c-rev">Tržby (Kč)<input id="c-rev" type="number" inputmode="decimal" min="0" value="40000"></label>
+      <label for="c-mar">Marže (%)<input id="c-mar" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+    </form>
+    <div>
+      <dl class="figs" id="figs"></dl>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="head">
+    <h2>Napiš svou první reklamu</h2>
+    <p>Responzivní reklama ve vyhledávání má až 15 nadpisů po 30 znacích a až 4 popisky po 90 znacích. Tady si vyzkoušíš tři nadpisy a jeden popisek.</p>
+  </div>
+  <div class="writer">
+    <form id="writer" onsubmit="return false"></form>
+    <div class="ad" aria-live="polite">
+      <p class="spon">Sponzorováno</p>
+      <p class="url">www.tvujeshop.cz › bezecke-boty</p>
+      <p class="adh" id="adh"></p>
+      <p class="add" id="add"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <h2>Slovníček do první porady</h2>
+  <dl class="gloss" id="gloss"></dl>
+</section>
+
+<section class="band" id="zdroje">
+  <div class="head">
+    <h2>Články, videa a kurzy</h2>
+    <p>U starších článků hledej hlavně principy. Rozhraní reklamních systémů se mezitím změnilo.</p>
+  </div>
+  <div class="filters">
+    <label for="search">Hledat ve zdrojích<input id="search" type="search" placeholder="např. shody, Sklik, uLab"></label>
+    <label for="topic">Téma<select id="topic"></select></label>
+    <div role="group" aria-label="Jazyk" class="seg" id="lang">
+      <button type="button" data-l="" aria-pressed="true">Vše</button>
+      <button type="button" data-l="cs" aria-pressed="false">Česky</button>
+      <button type="button" data-l="en" aria-pressed="false">Anglicky</button>
+    </div>
+  </div>
+  <p id="found" aria-live="polite"></p>
+  <div id="sources"></div>
+</section>
+
+<section class="band grey" id="tipy">
+  <h2>Tipy, které ti ušetří průšvih</h2>
+  <ol class="tips" id="tips"></ol>
+  <h3>Kdy co kontrolovat</h3>
+  <div class="routine" id="routine"></div>
+</section>
+
+<section class="band yellow" id="rust">
+  <div class="head">
+    <h2>Jak v oboru růst</h2>
+    <p>Klikání v systému se naučíš za pár měsíců. Dál tě posune to, jestli rozumíš byznysu a umíš výsledky vysvětlit.</p>
+  </div>
+  <div class="grow" id="grow"></div>
+  <h3>Kde potkáš ostatní PPCčkaře</h3>
+  <ul class="events">
+    <li><a href="https://www.ppcrestart.cz/">PPC Restart</a><span>Celodenní konference od Tastu. Desátý ročník proběhl 26. března 2026 v Praze, na webu jsou materiály.</span></li>
+    <li><a href="https://www.ulab.rocks/ppc-camp/">PPC Camp</a><span>Víkend pro pokročilejší od uLabu. Další je 26. až 28. února 2027, přihlášky už jsou uzavřené.</span></li>
+    <li><a href="https://www.ulab.rocks/newsletter/">Newsletter uLab</a><span>Novinky ze světa PPC do e-mailu.</span></li>
+    <li><a href="https://taste.cz/newsletter">Newsletter Taste</a><span>Novinky z agentury, která pořádá PPC Restart.</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="band foot">
+  <a class="logo" href="#obsah"><b>PPC</b>hub</a>
+  <p>Odkazy vedou na weby a kanály jejich autorů. Zdroje ověřeny v prosinci 2026. Postup v plánu se ukládá jen v tvém prohlížeči.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
