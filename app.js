@@ -79,6 +79,8 @@ const mk = (type, id, t, url, by, l, d, tp, code, year, extra) => {
   const codes = new Set(code.replace('$', '')); if (!code.includes('$')) codes.add('V');
   if (year >= 2024) codes.add('A');
   const x = { type, id, level: levelOf(id, type, codes), t, url, by, l, d, topics: tp.split(' ').filter(k => TOPICS[k]), systems: tp.split(' ').filter(k => SYSTEMS[k]), codes, year: year || 0, stars: codes.size, ...extra };
+  // Starší než čtyři roky: princip bývá dobrý, nastavení si čtenář musí ověřit. Výzkumu se to netýká.
+  x.old = type !== 'Studie' && !!year && year <= new Date().getFullYear() - 4;
   x.hay = plain([t, by, d, type, LEVELS[x.level], ...x.topics.map(k => TOPICS[k]), ...x.systems.map(k => SYSTEMS[k])].join(' '));
   return x;
 };
@@ -100,7 +102,7 @@ const starRow = n => `<span class="stars" aria-hidden="true">${'★'.repeat(n)}<
 const rating = x => `<details class="rate"><summary>${starRow(x.stars)}<span class="sr">Hodnocení PPChubu: </span>${x.stars} z 5</summary><ul>${Object.entries(CRITERIA).map(([k, v]) => `<li class="${x.codes.has(k) ? 'has' : ''}">${x.codes.has(k) ? '★' : '☆'} ${v}<span class="sr">${x.codes.has(k) ? ': ano' : ': ne'}</span></li>`).join('')}</ul></details>`;
 const myStars = x => `<div class="my" role="group" aria-label="Moje hodnocení: ${esc(x.t)}"><span>Moje</span>${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${mine[x.id] === n}" class="${n <= (mine[x.id] || 0) ? 'on' : ''}" aria-label="${n} z 5">★</button>`).join('')}</div>`;
 const facts = x => [x.by, x.type === 'Video' || x.type === 'Studie' ? x.year : '', x.l === 'en' ? 'anglicky' : '', x.last ? `poslední díl ${x.last}` : '', x.type === 'Studie' && !x.codes.has('V') ? 'zdarma jen abstrakt' : x.codes.has('V') ? '' : 'placené'].filter(Boolean).map(esc).join(', ');
-const level = x => `<span class="lvl ${x.level}"><span class="sr">Úroveň: </span>${LEVELS[x.level]}</span>`;
+const level = x => `<span class="lvl ${x.level}"><span class="sr">Úroveň: </span>${LEVELS[x.level]}</span>${x.old ? ' <span class="lvl old" title="Nastavení se mohlo změnit, ověř si ho">Starší</span>' : ''}`;
 // Zdroj schovaný pod ikonku webu
 const GLOBE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg>';
 const host = u => new URL(u, location.href).hostname.replace(/^www\./, '');
@@ -151,14 +153,14 @@ if (page === 'home') {
   $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ pevné základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš experimenty, skripty, marži a měření přínosu.' }).map(([k, d]) => `<li><a class="title" href="cesta.html?uroven=${k}">${LEVELS[k]}</a><p>${d}</p><p class="by">Cesta o ${PATHS[k].steps.length} krocích, <a href="knihovna.html?uroven=${k}">všech ${count(k)} zdrojů</a></p></li>`).join('');
   for (const a of document.querySelectorAll('.science a')) a.insertAdjacentHTML('afterend', ' ' + source(ITEMS.find(x => x.url === a.href)));
   // Články do začátku, vybrané ručně v tomhle pořadí
-  const FIRST = ['marketing/ppc-reklama', 'jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'aedu.cz/sklik-vs-google-ads/', 'poznejte-reklamu-ve-vyhledavani', 'jak-na-seznam-propagaci-v-roce-2026/', 'blog/meta-zacatky/'];
+  const FIRST = ['marketing/ppc-reklama', 'jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'aedu.cz/sklik-vs-google-ads/', 'vylucujici-slova-a-seznamy/', 'jak-na-seznam-propagaci-v-roce-2026/', 'blog/meta-zacatky/'];
   $("reads").innerHTML = FIRST.map(k => ITEMS.find(x => x.id.endsWith(k))).filter(Boolean).map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join("");
 }
 
 /* Kroky doučení: stejné pro systémy i pro cesty podle úrovně */
 const src = key => ITEMS.find(x => x.id.endsWith(key));
 const stepList = (steps, prefix, done) => steps.map(([name, text, keys, task]) => `<li><div class="what"><h2>${name}</h2><p>${text}</p></div>
-    <div><ul class="picks">${keys.map(src).map(x => `<li><a href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${x.type}${x.len ? ', ' + x.len : ''}${x.l === 'en' ? ', anglicky' : ''}, ${LEVELS[x.level].toLowerCase()} ${source(x)}</div>${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join('')}</ul>
+    <div><ul class="picks">${keys.map(src).map(x => `<li><a href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${x.type}${x.len ? ', ' + x.len : ''}${x.l === 'en' ? ', anglicky' : ''}, ${LEVELS[x.level].toLowerCase()}${x.old ? ', starší' : ''} ${source(x)}</div>${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join('')}</ul>
     <p class="task"><b>Zkus si:</b> ${task}</p><label class="check"><input type="checkbox" id="${tid(prefix, name)}" ${done.has(tid(prefix, name)) ? 'checked' : ''}> Mám hotovo</label></div></li>`).join('');
 
 /* Doučení jednoho systému */

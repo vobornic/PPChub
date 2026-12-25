@@ -76,7 +76,6 @@ const VIDEOS = [
   ['sdoawYrr2Jc', 'Jak nastavit obsahovou síť Skliku (webinář)', 'MarketingPPC', 'cs', '49 min', 2022, 'reklamy sklik', 'ZP'],
   ['JDn07GqpD7s', 'Dynamický banner na Skliku', 'Jakub Zburník', 'cs', '6 min', 2024, 'shopping reklamy sklik', 'ZP'],
   ['wHW-vZUwgng', 'Konverzní kód Skliku se souhlasem (jen pro starší účty)', 'Jakub Veselý', 'cs', '11 min', 2024, 'mereni sklik', 'P'],
-  ['MZjGIB3JDSk', 'Google Ads a Sklik pro e-shop: které kampaně fungují a proč', 'MarketingPPC, Eshop-rychle', 'cs', '110 min', 2021, 'start shopping google sklik', 'ZP'],
   ['2HelDKbkaNA', 'Jak nastavit první reklamu na Facebooku a Instagramu', 'Socials', 'cs', '38 min', 2025, 'start meta', 'ZP'],
   ['rubXPv05ELA', 'Produktové kampaně v Meta Ads krok za krokem', 'Mergado', 'cs', '66 min', 2025, 'shopping meta', 'ZP'],
   ['1p5nieNv8MY', 'Jak uspět s reklamou na Metě: výběr z 5 epizod', 'Socials', 'cs', '19 min', 2025, 'reklamy bidding meta', 'P'],
@@ -130,26 +129,26 @@ const VIDEOS = [
 // OSTATNÍ ZDROJE: skupina, název, adresa, autor, jazyk, popis, témata
 const LINKS = [
   ['Článek', 'Jak zaučujeme nováčky v uLabu, Proficiu, Kofeinu, 6clickz a Tastu', U + 'jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'uLab, 2023', 'cs', 'Pět agentur popisuje svůj onboarding. Zjistíš, co se od juniora čeká v prvních měsících.', 'start rust', 'ZPD'],
-  ['Článek', 'Jak (skutečně) fungují PPC reklamy', 'https://www.fakturoid.cz/almanach/marketing/ppc-reklama', 'Fakturoid', 'cs', 'Srozumitelný úvod bez žargonu. Hodí se i pro klienta, který začíná.', 'start', 'AZP'],
-  ['Článek', 'Poznejte reklamu ve vyhledávání', D + 'poznejte-reklamu-ve-vyhledavani', 'Digichef (magazín Tastu)', 'cs', 'Základní přehled reklamy ve vyhledávání.', 'start search google', 'Z'],
+  ['Článek', 'Jak (skutečně) fungují PPC reklamy', 'https://www.fakturoid.cz/almanach/marketing/ppc-reklama', 'Fakturoid, 2025', 'cs', 'Srozumitelný úvod bez žargonu. Hodí se i pro klienta, který začíná.', 'start', 'AZP'],
+  ['Článek', 'Poznejte reklamu ve vyhledávání', D + 'poznejte-reklamu-ve-vyhledavani', 'Digichef (magazín Tastu), 2019', 'cs', 'Základní přehled reklamy ve vyhledávání.', 'start search google', 'Z'],
   ['Článek', 'Jak přistupujeme ke struktuře kampaní ve vyhledávání', U + 'back-to-basics-jak-pristupujeme-ke-strukture-kampani-ve-vyhledavani/', 'uLab, 2020', 'cs', 'Od miniklíčovky přes myšlenkovou mapu po kampaně a sestavy.', 'search google', 'PD'],
   ['Článek', 'Volná shoda: má cenu ji používat?', U + 'volna-shoda/', 'uLab, 2024', 'cs', 'Ukazuje i to, jak snadno se dá naletět na analýzu postavenou na špatných datech.', 'search google', 'D'],
   ['Článek', 'Mrkni se do vylučujících slov a seznamů', U + 'vylucujici-slova-a-seznamy/', 'uLab, 2026', 'cs', 'Kde vyloučení v účtu najdeš a jak poznat, že blokují něco dobrého.', 'search google', 'ZP'],
   ['Článek', 'Podívej se na skóre kvality', U + 'skore-kvality/', 'uLab, 2026', 'cs', 'Proč relevantní reklama platí za proklik méně.', 'search bidding google', 'ZP'],
   ['Článek', 'AI Max vs. klasická search kampaň', U + 'ai-max-vs-klasicka-search-kampan-jolana-zemankova/', 'uLab, 2025', 'cs', 'Konkrétní test s rozpočtem 50/50 a jeho výsledek.', 'search google', 'D'],
   ['Článek', 'Jaké podklady používáme pro psaní reklam', U + 'jake-podklady-pouzivame-pro-psani-reklam/', 'uLab, 2023', 'cs', 'Co si zjistit od firmy, než napíšeš první nadpis.', 'reklamy praxe', 'ZP'],
-  ['Článek', 'Rozšíření o popisky a 60 příkladů calloutů', U + 'back-to-basics-rozsireni-o-popisky-a-60-prikladu-skvelych-calloutu/', 'uLab', 'cs', 'Zásoba inspirace, když tě nenapadá nic lepšího než „doprava zdarma“.', 'reklamy google', 'ZPD'],
+  ['Článek', 'Rozšíření o popisky a 60 příkladů calloutů', U + 'back-to-basics-rozsireni-o-popisky-a-60-prikladu-skvelych-calloutu/', 'uLab, 2023', 'cs', 'Zásoba inspirace, když tě nenapadá nic lepšího než „doprava zdarma“.', 'reklamy google', 'ZPD'],
   ['Článek', 'Bidovací strategie: čekat, nebo jednat?', U + 'bidovaci-strategie-cekat-vs-jednat/', 'uLab, 2024', 'cs', 'Kdy strategii nechat být, i když posledních sedm dní vypadá zle.', 'bidding google', 'ZP'],
   ['Článek', 'Jaké je ideální PNO a jak se o tom s firmou bavit', U + 'jake-je-idealni-pno-jak-se-o-tom-s-firmou-bavit/', 'uLab, 2024', 'cs', 'Proč je PNO limit, a ne cíl, ke kterému optimalizuješ.', 'bidding praxe', 'ZP'],
-  ['Článek', 'Cena za konverzi: kolik si můžu dovolit platit?', P + 'cena-za-konverzi', 'Proficio, starší', 'cs', 'Marže, hrubý zisk a rentabilita kampaní krok za krokem.', 'bidding mereni', 'ZP'],
-  ['Článek', 'Audit PPC kampaní v 15 minutách', P + 'audit-ppc-kampani', 'Proficio, starší', 'cs', 'Rychlá kontrola, ke které ti stačí výsledky vyhledávání.', 'praxe search google', 'ZP'],
-  ['Článek', 'Kanibalizují PPC kampaně SEO?', P + 'kanibalizuji-ppc-kampane-seo', 'Proficio, starší', 'cs', 'Otázka, kterou dřív nebo později dostaneš od každého klienta.', 'praxe', 'Z'],
-  ['Článek', 'Jakou zvolit strategii pro nákupní kampaně', P + 'jakou-zvolit-strategii-pro-nakupni-kampane-v-google-ads', 'Proficio', 'cs', 'Kdy dát přednost Performance Max a kdy klasickým nákupům.', 'shopping google', 'P'],
+  ['Článek', 'Cena za konverzi: kolik si můžu dovolit platit?', P + 'cena-za-konverzi', 'Proficio, 2013', 'cs', 'Marže, hrubý zisk a rentabilita kampaní krok za krokem.', 'bidding mereni', 'ZP'],
+  ['Článek', 'Audit PPC kampaní v 15 minutách', P + 'audit-ppc-kampani', 'Proficio, 2013', 'cs', 'Rychlá kontrola, ke které ti stačí výsledky vyhledávání.', 'praxe search google', 'ZP'],
+  ['Článek', 'Kanibalizují PPC kampaně SEO?', P + 'kanibalizuji-ppc-kampane-seo', 'Proficio, 2013', 'cs', 'Otázka, kterou dřív nebo později dostaneš od každého klienta.', 'praxe', 'Z'],
+  ['Článek', 'Jakou zvolit strategii pro nákupní kampaně', P + 'jakou-zvolit-strategii-pro-nakupni-kampane-v-google-ads', 'Proficio, 2024', 'cs', 'Kdy dát přednost Performance Max a kdy klasickým nákupům.', 'shopping google', 'P'],
   ['Článek', 'pMax: kdy ji nespouštět?', U + 'pmax-kdy-ji-nespoustet/', 'uLab, 2023', 'cs', 'Pět situací, kdy je lepší začít jinou kampaní.', 'shopping google', 'P'],
-  ['Článek', 'Sklik bidding: zefektivněte své kampaně na Seznamu', P + 'sklik-bidding-zefektivnete-sve-kampane-na-seznamu', 'Proficio', 'cs', 'Jak agentura řídila nabídky vlastním skriptem.', 'sklik bidding', 'P'],
-  ['Článek', 'Znáte klíčové metriky úspěšné Meta reklamy?', P + 'znate-klicove-metriky-uspesne-meta-reklamy', 'Proficio', 'cs', 'Která čísla na Metě sledovat.', 'meta mereni', 'Z'],
+  ['Článek', 'Sklik bidding: zefektivněte své kampaně na Seznamu', P + 'sklik-bidding-zefektivnete-sve-kampane-na-seznamu', 'Proficio, 2024', 'cs', 'Jak agentura řídila nabídky vlastním skriptem.', 'sklik bidding', 'P'],
+  ['Článek', 'Znáte klíčové metriky úspěšné Meta reklamy?', P + 'znate-klicove-metriky-uspesne-meta-reklamy', 'Proficio, 2023', 'cs', 'Která čísla na Metě sledovat.', 'meta mereni', 'Z'],
   ['Článek', 'Z jakých atribučních oken ti přicházejí konverze na Metě', U + 'atribucni-okna/', 'uLab, 2026', 'cs', 'Jak odlišit konverze po prokliku od konverzí po pouhém zobrazení.', 'meta mereni', 'PD'],
-  ['Článek', 'Jak řídit akvizici a retenci v PPC kampaních', D + 'jak-ridit-akvizici-a-retenci-v-ppc-kampanich', 'Digichef (magazín Tastu)', 'cs', 'Noví zákazníci, nebo ti stávající? Každý si zaslouží jiný přístup.', 'praxe', ''],
+  ['Článek', 'Jak řídit akvizici a retenci v PPC kampaních', D + 'jak-ridit-akvizici-a-retenci-v-ppc-kampanich', 'Digichef (magazín Tastu), 2025', 'cs', 'Noví zákazníci, nebo ti stávající? Každý si zaslouží jiný přístup.', 'praxe', ''],
   ['Článek', 'Jak klienti opravdu hodnotí naši práci', U + 'jak-klienti-opravdu-hodnoti-nasi-praci/', 'uLab, 2023', 'cs', 'Kvalitu tvé práce posuzují hlavně podle komunikace.', 'praxe rust', 'ZP'],
   ['Článek', 'Co dělat, když úkoly lítají ze všech stran', U + 'co-delat-kdyz-se-citite-zahlceni-a-ukoly-litaji-ze-vsech-stran/', 'uLab, 2023', 'cs', 'Jak si seřadit práci, když zadává každý.', 'rust', 'ZP'],
   ['Článek', '10 rad, jak předcházet syndromu vyhoření', U + '10-rad-jak-muze-ppc-specialista-predchazet-syndromu-vyhoreni/', 'uLab, 2023', 'cs', 'Napsané přímo pro PPC specialisty.', 'rust', 'ZP'],
@@ -171,7 +170,6 @@ const LINKS = [
   ['Článek', 'Proč použít MER místo PNO nebo ROAS', 'https://www.6clickz.com/cs/proc-pouzit-mer-misto-pno-nebo-roas-pro-vyhodnocovani-kampani/', '6clickz, 2023', 'cs', 'Jak hodnotit reklamu jako celek, ne po kampaních.', 'bidding mereni', 'P'],
   ['Článek', 'Target ROAS in a Brand Campaign: Will It Help or Harm?', 'https://www.6clickz.com/case-study-target-roas-in-a-brand-campaign/', '6clickz, 2026', 'en', 'Případovka: cílová ROAS na vlastní značce.', 'bidding google', 'D'],
   ['Článek', 'Efektivní práce s klíčovými slovy v době AI', D + 'ai-inside-out-77-efektivni-prace-s-klicovymi-slovy-v-dobe-ai', 'Digichef (magazín Tastu), 2025', 'cs', 'Od brainstormingu přes plánovače po automatizaci.', 'search google', 'ZP'],
-  ['Článek', 'Klíčová slova pro vaše kampaně', 'https://www.6clickz.com/cs/tipy-pro-google-ads-klicova-slova-pro-vase-kampane/', '6clickz, 2018', 'cs', 'Základy výběru klíčových slov. Starší text.', 'search google', 'Z'],
   ['Článek', '7 chyb v Google Ads, které pálí rozpočet', 'https://www.evisions.cz/resources/7-nakladnych-chyb-ktere-zabijeji-vase-reklamy-v-google-ads/', 'evisions, e-book', 'cs', 'Měření, struktura a chytré nabídky. Ke stažení zdarma.', 'praxe google', 'ZP'],
 
   // Nákupy a Performance Max
@@ -195,7 +193,6 @@ const LINKS = [
   ['Článek', 'Výkon kampaní vyšší o 32 % díky obsahové síti v Skliku', P + 'zvysili-jsme-vykon-kampani-o-32-diky-obsahove-siti-v-skliku', 'Proficio, 2020', 'cs', 'Případová studie a důvod, proč s akvizicí začít na Skliku.', 'praxe sklik', 'D'],
   ['Článek', 'Seznam Nákupy: dynamické UTM parametry', P + 'seznam-nakupy-dynamicke-utm-parametry-pomuzou-s-trackovanim-zdroje-nakupu', 'Proficio, 2022', 'cs', 'Jak rozlišit, odkud nákup přišel.', 'shopping mereni sklik', 'P'],
   ['Článek', 'Co se mi (ne)osvědčilo při práci v Skliku', 'https://www.sherpas.cz/vysilacka/co-se-mi-osvedcilo-pri-praci-v-skliku', 'Sherpas, 2018', 'cs', 'Zkušenosti člověka, který dřív spravoval kampaně přímo v Seznamu.', 'praxe sklik', 'P'],
-  ['Článek', 'Nový retargeting od Skliku', 'https://www.shean.cz/blog/novy-retargeting-od-skliku', 'SHEAN', 'cs', 'Co se v retargetingu na Skliku změnilo.', 'mereni sklik', ''],
 
   // Meta Ads
   ['Článek', '3 chyby vyhodnocování Facebook reklam', 'https://cernovsky.cz/marketing/3-chyby-vyhodnocovani-facebook-reklamy/', 'Cernovsky & Co, 2026', 'cs', 'Proč vypnutí kampaně s horším PNO může uškodit.', 'mereni meta', 'ZP'],
@@ -299,7 +296,6 @@ const LINKS = [
   ['Článek', 'Meta AI stack: co dnes řídí výkon reklam', 'https://www.evisions.cz/blog/meta-ai-stack-co-dnes-skutecne-hybe-vykonem-reklam-na-mete/', 'eVisions, 2026', 'cs', 'Jak Meta vybírá, komu reklamu ukáže, a co z toho plyne pro kampaně. Pokročilejší.', 'reklamy meta', 'P'],
   ['Článek', 'Úvod do reklamy na Metě', U + 'meta-zacatky/', 'uLab, 2023', 'cs', 'Back to basics: první kroky s reklamou na Facebooku a Instagramu.', 'start meta', 'ZP'],
   ['Článek', 'PPC kampaně s menším rozpočtem', 'https://softema.cz/ppc/jak-nastavit-ppc-kampane-s-mensim-rozpoctem/', 'Softema, 2025', 'cs', 'Jak rozdělit malý rozpočet v Google Ads a Skliku.', 'bidding google sklik', 'ZP'],
-  ['Článek', 'Jak na PPC reklamu na Googlu a Seznamu', 'https://www.besteto.cz/ppc-reklama-google-seznam/', 'Besteto, 2020', 'cs', 'Úvod pro e-shop, který s reklamou začíná. Postupy ber s rezervou, je starší.', 'start google sklik', 'Z'],
   ['Článek', 'PPC novinky za červen 2026', 'https://hanakobzova.cz/ppc-novinky-cerven-2026/', 'Hana Kobzová, 2026', 'cs', 'Měsíční přehled změn v Google Ads a Skliku.', 'rust google sklik', ''],
   ['Článek', 'Nechte Chytrou kampaň pracovat za vás', 'https://blog.seznam.cz/2026/05/nechte-chytrou-kampan-pracovat-za-vas/', 'Seznam, 2026', 'cs', 'Představení nového typu kampaně přímo od Seznamu.', 'search reklamy sklik', 'Z'],
   ['Článek', 'Chytrá kampaň v ostrém provozu. Co umí?', 'https://blog.seznam.cz/2026/06/ondrej-vicha-chytra-kampan-v-ostrem-provozu-co-umi/', 'Ondřej Vícha, Seznam, 2026', 'cs', 'Co kampaň zvládne za tebe a kde má pořád rozhodovat člověk.', 'praxe sklik', 'P'],
@@ -364,6 +360,24 @@ const LINKS = [
   ['Blog', 'Jon Loomer: blog', 'https://www.jonloomer.com/blog/', 'Jon Loomer', 'en', 'Reklama na Metě do detailu, hlavně pro zkušenější.', 'praxe reklamy meta', 'AP'],
   ['Blog', 'PPC News Feed', 'https://ppcnewsfeed.com/', 'Hana Kobzová', 'en', 'Krátké zprávy o každé změně v Google Ads, skoro denně.', 'rust google', 'A'],
   ['Blog', 'PPC Hero', 'https://www.ppchero.com/', 'PPC Hero', 'en', 'Návody a názory na placenou reklamu od více autorů.', 'praxe google', 'AP'],
+  // Srovnávače, AI Max a GA4
+  ['Nápověda', 'Zboží.cz: registrace e-shopu', 'https://napoveda.sklik.cz/inzerce-nakupy/registrace-provozovny/', 'Nápověda Sklik', 'cs', 'Co musí e-shop splnit a jak ho přidat. Registrace je zdarma, platíš za prokliky.', 'shopping sklik', 'AZPD'],
+  ['Nápověda', 'Zboží.cz: kampaň Seznam Nákupy', 'https://napoveda.sklik.cz/kampane-a-sestavy/typy-kampani/seznam_nakupy/', 'Nápověda Sklik', 'cs', 'Jak se srovnávač ovládá ze Skliku a k čemu je Centrum prodejce.', 'shopping sklik', 'AZPD'],
+  ['Nápověda', 'Zboží.cz: specifikace XML feedu', 'https://napoveda.sklik.cz/reklamy/xml-feed/specifikace/', 'Nápověda Sklik', 'cs', 'Každá značka ve feedu, co znamená a jestli je povinná.', 'shopping sklik', 'APD'],
+  ['Nápověda', 'Zboží.cz: nejčastější chyby ve feedu', 'https://napoveda.sklik.cz/reklamy/xml-feed/nejcastejsi-chyby-v-xml-feedu/', 'Nápověda Sklik', 'cs', 'Co znamenají chybové hlášky a jak je opravit.', 'shopping sklik', 'APD'],
+  ['Nápověda', 'Zboží.cz: párování nabídek', 'https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/', 'Nápověda Sklik', 'cs', 'Jak pojmenovat produkt, aby skončil u správné karty.', 'shopping sklik', 'APD'],
+  ['Článek', 'How we increased e-shop performance by 57% by optimizing the feed on Zboží.cz', 'https://blog.seznam.cz/en/2025/11/how-we-increased-e-shop-performance-by-57-by-optimizing-the-feed-on-zbozi-cz/', 'Seznam, 2025', 'en', 'Co přesně ve feedu upravili: značku, popisky, kategorie a parametry.', 'shopping sklik', 'PD'],
+  ['Nápověda', 'Heureka: specifikace XML feedu', 'https://sluzby.heureka.cz/napoveda/xml-feed/', 'Nápověda Heureka', 'cs', 'Povinné i volitelné značky s příklady.', 'shopping', 'APD'],
+  ['Nápověda', 'Heureka Bidding: jak se dostat nahoru', 'https://heureka.group/cs/pro-eshopy/heureka-bidding', 'Heureka Group', 'cs', 'Podle čeho Heureka řadí obchody a co kromě ceny za proklik potřebuješ.', 'shopping bidding', 'AZPD'],
+  ['Nápověda', 'Merchant Center: jak začít', 'https://support.google.com/merchants/answer/12159157?hl=cs', 'Google', 'cs', 'Založení účtu a jak do něj dostat produkty.', 'shopping google', 'AZPD'],
+  ['Nápověda', 'Merchant Center: specifikace údajů o produktech', 'https://support.google.com/merchants/answer/7052112?hl=cs', 'Google', 'cs', 'Co všechno smí a musí být ve feedu pro Google.', 'shopping google', 'APD'],
+  ['Nápověda', 'Jak funguje AI Max pro kampaně ve vyhledávání', 'https://support.google.com/google-ads/answer/15910187?hl=cs', 'Google', 'cs', 'Co se po zapnutí změní a čím to ohlídáš.', 'search google', 'APD'],
+  ['Článek', 'AI Max for Search: 14 Months of Data Says Think Twice', 'https://hbtdigital.com/ai-max-for-search-real-results/', 'HBT Digital, 2026', 'en', 'Agentura ho po testu u místní firmy vypnula. Dobrá protiváha k tomu, co slibuje Google.', 'search google', 'PD'],
+  ['Nápověda', 'GA4: ukázkový účet se skutečnými daty', 'https://support.google.com/analytics/answer/6367342?hl=cs', 'Google', 'cs', 'Vyzkoušej si analytiku na e-shopu Googlu, i když vlastní web nemáš.', 'mereni start', 'AZPD'],
+  ['Nápověda', 'GA4: nastavení pro web', 'https://support.google.com/analytics/answer/9304153?hl=cs', 'Google', 'cs', 'Založení účtu a napojení na web krok za krokem.', 'mereni', 'AZPD'],
+  ['Nápověda', 'GA4: odkud lidé přišli', 'https://support.google.com/analytics/answer/12923437?hl=cs', 'Google', 'cs', 'Přehled Akvizice návštěvnosti, který budeš v PPC otevírat nejčastěji.', 'mereni', 'AZPD'],
+  ['Nápověda', 'GA4: klíčové události', 'https://support.google.com/analytics/answer/9267568?hl=cs', 'Google', 'cs', 'Jak označit nákup nebo poptávku, aby byly vidět v přehledech.', 'mereni', 'AZPD'],
+  ['Nápověda', 'GA4: propojení s Google Ads', 'https://support.google.com/analytics/answer/9379420?hl=cs', 'Google', 'cs', 'Jaká práva potřebuješ a co se po propojení předává.', 'mereni google', 'APD'],
 ];
 
 const yt = id => 'https://www.youtube.com/watch?v=' + id;
@@ -398,6 +412,7 @@ const PLAN = [
 const GLOSS_GROUPS = { zaklad: 'Základ', cisla: 'Čísla', nabidky: 'Nabídky a rozpočet', reklamy: 'Reklamy', mereni: 'Měření', nakupy: 'E-shopy', cileni: 'Cílení' };
 const GLOSS = [
   ['Klíčové slovo', 'Výraz, který zadáváš do kampaně ty.', 'zaklad', 'Do sestavy dáš „běžecké boty“.', '2472708', 'keyword KW'],
+  ['AI Max', 'Volitelná vrstva ve vyhledávací kampani Googlu. Sama hledá další dotazy, upravuje texty reklam a vybírá vstupní stránku.', 'zaklad', 'Máš slovo „běžecké boty“ a reklama se ukáže i na „v čem běhat maraton“.', '15910187', 'aimax ai max for search umela inteligence'],
   ['Vyhledávací dotaz', 'To, co člověk skutečně napsal do vyhledávače.', 'zaklad', 'Klíčové slovo „běžecké boty“ se potkalo s dotazem „levné běžecké boty na trail“.', '2472708', 'search term query'],
   ['Shoda klíčového slova', 'Určuje, jak moc se dotaz musí podobat klíčovému slovu. Přesná je nejužší, frázová uprostřed, volná nejširší.', 'zaklad', '[běžecké boty] je přesná, "běžecké boty" frázová, běžecké boty volná.', '7478529', 'match type exact phrase broad'],
   ['Vylučující slovo', 'Slovo, na které se reklama nemá ukázat.', 'zaklad', 'Vyloučíš „bazar“, když prodáváš jen nové zboží.', '2453972', 'negative keyword negativa'],
@@ -442,9 +457,13 @@ const GLOSS = [
   ['SEM', 'Ve Skliku zkratka pro Seznam Event Measurement, měření událostí na webu. Jinde může znamenat marketing ve vyhledávačích.', 'mereni', 'Po nákupu pošle web Skliku událost Purchase s hodnotou objednávky.', '', 'seznam event measurement konverzní kód retargetingový kód'],
   ['UTM', 'Značky na konci adresy, podle kterých analytika pozná, odkud návštěva přišla.', 'mereni', '?utm_source=sklik&utm_medium=cpc&utm_campaign=boty', '', 'parametry autotagging'],
   ['GA4', 'Google Analytics 4. Ukazuje, co lidé dělají na webu ze všech zdrojů, nejen z reklam.', 'mereni', 'Čísla se od Google Ads liší, protože každý počítá jinak.', '', 'google analytics'],
+  ['Klíčová událost', 'Událost v GA4, na které firmě opravdu záleží. Dřív se jí říkalo konverze.', 'mereni', 'Zobrazení stránky je jen událost. Nákup označíš jako klíčovou událost.', '', 'key event ga4 konverze'],
   ['Inkrementalita', 'Kolik nákupů přinesla reklama navíc, tedy těch, které by se bez ní nestaly.', 'mereni', 'V polovině krajů reklamu vypneš a porovnáš prodeje.', '', 'incrementality přírůstek'],
   ['Feed', 'Soubor s produkty e-shopu. Základ nákupních kampaní.', 'nakupy', 'Obsahuje název, cenu, dostupnost, obrázek a odkaz.', '', 'product feed XML'],
   ['Merchant Center', 'Místo, kam se feed nahrává, aby se produkty ukázaly v Nákupech Googlu.', 'nakupy', 'Když cena na webu nesedí s feedem, produkt se zamítne.', '', 'GMC'],
+  ['Zboží.cz', 'Srovnávač cen od Seznamu. Reklama na něm se řídí ze Skliku, kampaní Seznam Nákupy.', 'nakupy', 'Produkt se ukáže na Zboží.cz i ve vyhledávání Seznamu. Platíš za proklik.', '', 'zbozi srovnavac seznam nakupy centrum prodejce'],
+  ['Heureka', 'Srovnávač cen. E-shop do něj posílá feed a platí za prokliky.', 'nakupy', 'Mezi doporučené obchody nahoře se dostane jen e-shop s certifikátem Ověřeno zákazníky.', '', 'srovnavac bidding overeno zakazniky'],
+  ['Párování', 'Přiřazení nabídky z feedu ke správné kartě produktu ve srovnávači.', 'nakupy', 'Bez přesného názvu nebo EAN skončí bota u jiného modelu, nebo nikde.', '', 'sparovanost produktova karta EAN'],
   ['Performance Max', 'Kampaň, která běží napříč všemi plochami Googlu a hodně rozhoduje za tebe.', 'nakupy', 'Dáš jí feed, texty, obrázky a cíl. Kde se ukáže, vybírá sama.', '10724817', 'PMax maximálně výkonná'],
   ['Remarketing', 'Oslovení lidí, kteří už na webu byli. Sklik mu říká retargeting.', 'cileni', 'Reklama s botami, které si člověk včera prohlížel.', '', 'retargeting RTG'],
   ['Publikum', 'Skupina lidí, které chceš oslovit nebo naopak vynechat.', 'cileni', 'Lidé, kteří za posledních 30 dní dali zboží do košíku a nekoupili.', '', 'audience okruh uživatelů'],
@@ -479,6 +498,20 @@ const CHECK_SOURCES = {
   uceni: ['Meta: Omezené učení', 'https://en-gb.facebook.com/business/help/269269737396981'],
   loomer: ['Jon Loomer: Beginner’s Checklist for Meta Advertising', 'https://www.jonloomer.com/beginner-checklist-meta-advertising/'],
   proficio: ['Proficio: Audit PPC kampaní v 15 minutách (starší)', 'https://proficio.cz/audit-ppc-kampani'],
+  zreg: ['Sklik: Registrace provozovny', 'https://napoveda.sklik.cz/inzerce-nakupy/registrace-provozovny/'],
+  zfeed: ['Sklik: Specifikace XML feedu', 'https://napoveda.sklik.cz/reklamy/xml-feed/specifikace/'],
+  zchyby: ['Sklik: Nejčastější chyby v XML feedu', 'https://napoveda.sklik.cz/reklamy/xml-feed/nejcastejsi-chyby-v-xml-feedu/'],
+  zpar: ['Sklik: Párování nabídek', 'https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/'],
+  zmer: ['Sklik: Měření Seznam Nákupy', 'https://napoveda.sklik.cz/inzerce-nakupy/merici-a-konverzni-kod-zbozi-cz/'],
+  zkamp: ['Sklik: Kampaň Seznam Nákupy', 'https://napoveda.sklik.cz/kampane-a-sestavy/typy-kampani/seznam_nakupy/'],
+  hfeed: ['Heureka: Specifikace XML souboru', 'https://sluzby.heureka.cz/napoveda/xml-feed/'],
+  hbid: ['Heureka Bidding', 'https://heureka.group/cs/pro-eshopy/heureka-bidding'],
+  gmc: ['Google: Specifikace údajů o produktech', 'https://support.google.com/merchants/answer/7052112?hl=cs'],
+  aimax: ['Google: Jak funguje AI Max', 'https://support.google.com/google-ads/answer/15910187?hl=cs'],
+  gademo: ['Google: Ukázkový účet GA4', 'https://support.google.com/analytics/answer/6367342?hl=cs'],
+  gazdroj: ['Google: Přehled akvizic návštěvnosti', 'https://support.google.com/analytics/answer/12923437?hl=cs'],
+  gaklic: ['Google: Klíčové události', 'https://support.google.com/analytics/answer/9267568?hl=cs'],
+  gaprop: ['Google: Propojení Google Ads s Analytics', 'https://support.google.com/analytics/answer/9379420?hl=cs'],
   swydo: ['Swydo: Google Ads Optimization Checklist, 2026', 'https://swydo.com/blog/google-ads-optimization-checklist/'],
 };
 // klíč, co zrovna dělám, kdy, kroky: [název, úkoly: [co, jak (postup), hotovo když, kde v systému, pozor, zdroj (prázdný = vlastní rada)]]
@@ -543,6 +576,52 @@ const CHECKLISTS = [
     ['Po spuštění', [
       ['Pár dní nic neměň', ['Zkontroluj jen to, že reklama běží a měří.', 'Sleduj, jestli stav sady není Omezené učení (Learning limited).', 'Nápady na úpravy si zatím zapisuj.'], 'sada skončila fázi učení, nebo víš, proč ne.', 'Správce reklam → sloupec Doručování (Delivery)', 'Změna publika, reklamy nebo události spustí učení znovu.', 'metastav'],
       ['Hodnoť počet výsledků a cenu za výsledek', ['Dívej se na celou sadu, ne na jednotlivé reklamy.', 'Porovnej cenu za výsledek s tím, co si firma může dovolit.'], 'umíš jednou větou říct, jestli se kampaň vyplácí.', 'Správce reklam → Sady reklam → sloupec Výsledky (Results)', 'Když ne, uprav nejdřív reklamu a nabídku, pak web. Nastavení až nakonec.', 'loomer'],
+    ]],
+  ]],
+  ['feed', 'Dávám e-shop na Zboží.cz a Heureku', 'Od feedu po první prokliky. Hodí se i pro Nákupy na Googlu.', [
+    ['Připrav feed', [
+      ['Zkontroluj, že u produktů nechybí povinné údaje', ['Zjisti od klienta adresu feedu. E-shopové systémy ho většinou umí vytvořit samy.', 'Pro Zboží.cz hledej název, adresu, cenu s DPH, dostupnost a obrázek.', 'Pro Heureku hledej číslo položky (ITEM_ID), název, cenu s DPH a adresu.'], 'povinné údaje má každý produkt, který chceš nabízet.', '', 'Srovnávače chtějí každý trochu jiný feed. Jeden soubor pro všechny většinou nestačí.', 'zfeed'],
+      ['Uprav názvy produktů', ['Piš výrobce, model a to, čím se varianty liší: barvu, velikost nebo objem.', 'Vyhoď slova jako „akce“ nebo „doprava zdarma“.', 'Kde má produkt EAN, doplň ho.'], 'podle názvu poznáš přesně jeden produkt.', '', 'Podle názvu se nabídka páruje s kartou produktu. Špatný název znamená míň prokliků.', 'zpar'],
+      ['Porovnej feed s webem', ['Vyber pět produktů.', 'Zkontroluj cenu, dostupnost a obrázek ve feedu i na webu.'], 'všech pět sedí.', '', 'U Googlu musí cena i dostupnost odpovídat stránce produktu.', 'gmc'],
+    ]],
+    ['Spusť Zboží.cz', [
+      ['Zaregistruj obchod', ['Ověř, že má web kontakty a další povinné údaje.', 'Vyplň formulář a vlož adresu feedu.', 'Dobij kredit, bez něj se nabídky nezobrazí.'], 'je provozovna schválená a má kredit.', 'Centrum prodejce → Provozovny', 'Registrace je zdarma, platíš až za prokliky.', 'zreg'],
+      ['Projdi chyby ve feedu', ['Otevři diagnostiku nabídek.', 'Začni chybou, která se týká nejvíc produktů.'], 'hlavní produkty jsou bez chyby.', 'Centrum prodejce', '', 'zchyby'],
+      ['Nastav cenu za proklik podle skupin', ['Rozděl produkty třeba podle marže nebo kategorie.', 'Každé skupině dej vlastní nejvyšší cenu za proklik.'], 'víš, proč má každá skupina svoji cenu.', 'Sklik → kampaň typu Nákupy → Produktové skupiny', 'Nejde inzerovat jen na Zboží.cz. Kampaň běží i ve vyhledávání Seznamu.', 'zkamp'],
+      ['Ověř měření přes SEM', ['Zjisti, jestli web posílá nákup i s hodnotou.', 'Když ne, domluv nasazení s vývojářem.'], 've Skliku vidíš objednávky z kampaně Nákupy.', '', 'Pro nová nasazení Seznam podporuje už jen SEM.', 'zmer'],
+    ]],
+    ['Spusť Heureku', [
+      ['Zjisti, jestli má e-shop certifikát Ověřeno zákazníky', ['Zeptej se klienta.', 'Když ho nemá, začni sbírat hodnocení co nejdřív.'], 'víš, jestli může mezi doporučené obchody.', '', 'Bez certifikátu se mezi první čtyři doporučené nabídky nedostane, ani když zaplatí víc.', 'hbid'],
+      ['Přihazuj jen tam, kde to dává smysl', ['Vyber produkty s dobrou marží, konkurenční cenou a skladem.', 'Zvyš jim cenu za proklik.', 'Po dvou týdnech porovnej útratu s objednávkami.'], 'víš, které produkty se po zvýšení vyplácí.', '', 'Bez známé dodací doby se nabídka mezi první čtyři nedostane.', 'hbid'],
+    ]],
+  ]],
+  ['aimax', 'Zvažuju AI Max', 'Než ho zapneš ve vyhledávací kampani na Googlu. A jak ho potom ohlídat.', [
+    ['Rozhodni se', [
+      ['Ověř, že kampaň měří správné konverze', ['Podívej se, které konverze jsou hlavní.', 'Zkontroluj, že chodí pravidelně.'], 'věříš číslům, podle kterých se bude učit.', 'Cíle → Souhrn', 'Se špatným měřením bude hledat špatné lidi, jen rychleji.', ''],
+      ['Zkontroluj, že kampaň nebrzdí rozpočet', ['Podívej se na stav kampaně.', 'Když je omezená rozpočtem, vyřeš nejdřív ten.'], 'kampaň nemá stav Omezeno rozpočtem.', 'Kampaně → sloupec Stav', 'Google sám píše, že AI Max v kampani omezené rozpočtem nebude účinný.', 'aimax'],
+      ['Domluv se s klientem na textech a stránkách', ['Vysvětli, že Google může texty upravit sám.', 'Zeptej se, která slova v reklamě být nesmí.', 'Sepiš stránky, kam reklama vést nemá, třeba kariéra nebo blog.'], 'máš seznam zakázaných slov a stránek.', '', 'Opatrně u léků, financí a všude, kde texty schvaluje právník.', ''],
+    ]],
+    ['Zapni ho s pojistkami', [
+      ['Vyber, co z něj chceš', ['Projdi tři části: další dotazy, úprava textů a výběr vstupní stránky.', 'Co nechceš, vypni.'], 'víš, které části běží a proč.', 'Nastavení kampaně → AI Max', 'Po zapnutí se spustí všechny tři. Další dotazy se vypínají v reklamní sestavě.', 'aimax'],
+      ['Přidej vyloučení', ['Vylučující slova.', 'Značky, vedle kterých být nechceš.', 'Adresy stránek, kam reklama nesmí vést.', 'Zakázaná slova v textech.'], 'je seznam od klienta zadaný v kampani.', '', '', 'aimax'],
+    ]],
+    ['Hlídej, co dělá', [
+      ['Projdi nové dotazy po prvním týdnu', ['Najdi ty, které přivedl AI Max.', 'Nesmysly vyluč.', 'Podívej se i na nadpis a stránku, které k dotazu vybral.'], 'nejdražší nové dotazy dávají smysl.', 'Kampaně → Statistiky a přehledy → Vyhledávací dotazy', 'První měsíc to dělej každý týden.', 'aimax'],
+      ['Porovnej výsledek s dobou před zapnutím', ['Srovnej cenu za konverzi a počet konverzí za stejně dlouhou dobu.', 'Zjisti, jestli nové dotazy jen neberou konverze starým.'], 'umíš říct, jestli ho necháš zapnutý.', '', 'Zkušenosti se liší. Někomu pomohl, jiní ho po testu vypnuli.', ''],
+    ]],
+  ]],
+  ['ga4', 'Poprvé otevírám GA4', 'Google Analytics 4 za jedno odpoledne. Stačí ti ukázkový účet, vlastní web nepotřebuješ.', [
+    ['Rozkoukej se', [
+      ['Otevři ukázkový účet Googlu', ['Přihlas se účtem Google.', 'V nápovědě klikni na odkaz Obchod Google Merchandise.', 'Účet se ti sám přidá do Analytics.'], 'vidíš přehledy skutečného e-shopu.', '', 'Nic v něm nerozbiješ. Účet je určený na zkoušení.', 'gademo'],
+      ['Ujasni si tři slova', ['Uživatel je člověk.', 'Relace je jedna jeho návštěva.', 'Událost je cokoli, co při ní udělá, třeba přidání do košíku.'], 'je umíš vysvětlit na nákupu bot.', '', '', ''],
+    ]],
+    ['Najdi, co potřebuješ', [
+      ['Zjisti, odkud lidé přišli', ['Otevři přehled Akvizice návštěvnosti.', 'Najdi řádek placeného vyhledávání.', 'Do hledání nad tabulkou zkus napsat google / organic.'], 'víš, který zdroj přivedl nejvíc návštěv.', 'Přehledy → Akvizice → Akvizice návštěvnosti', 'Akvizice uživatelů je jiný přehled. Ukazuje jen to, odkud přišli noví lidé.', 'gazdroj'],
+      ['Podívej se, který zdroj prodává', ['Ve stejné tabulce najdi sloupec Klíčové události.', 'Vyber v něm nákup (purchase).', 'Porovnej zdroje mezi sebou.'], 'víš, který zdroj přinesl nejvíc nákupů.', 'Přehledy → Akvizice → Akvizice návštěvnosti', 'Klíčová událost je to, čemu se dřív říkalo konverze.', 'gaklic'],
+    ]],
+    ['Použij to v práci', [
+      ['Ověř propojení s Google Ads', ['Otevři správu účtu.', 'Najdi propojení s Google Ads.', 'Zkontroluj, že je tam správný reklamní účet.'], 'propojení existuje a vede na správný účet.', 'Správce → Propojení služeb → Google Ads', 'Na propojení potřebuješ v Analytics roli editora nebo administrátora.', 'gaprop'],
+      ['Připrav si odpověď, proč čísla nesedí', ['Porovnej nákupy v GA4 a v Google Ads za stejný týden.', 'Zapiš si rozdíl a hledej, jestli se časem nemění.'], 'umíš klientovi vysvětlit, že každý systém počítá zásluhy jinak.', '', 'Rozdíl je normální. Podezřelý je teprve skok.', ''],
     ]],
   ]],
   ['tyden', 'Dělám týdenní kontrolu', 'Jednou týdně, nejlépe ve stejný den. Kontrolovat často neznamená pokaždé něco měnit.', [
@@ -687,7 +766,8 @@ const COURSES = {
     ['První vyhledávací kampaň', 'Jak kampaň rozdělit a nastavit, aby se v ní dalo vyznat.', ['bVxIqb-g8eE', 'jak-pristupujeme-ke-strukture-kampani-ve-vyhledavani/'], 'Postav kampaň nanečisto a nech ji pozastavenou.'],
     ['Reklamy a skóre kvality', 'Jak psát nadpisy, které sedí k dotazu, a proč za ně zaplatíš méně.', ['7684791?hl=cs', 'blog/skore-kvality/', '60-prikladu-skvelych-calloutu/'], 'Napiš 10 nadpisů do 30 znaků. Každý musí říkat něco jiného.'],
     ['Měření a nabídky', 'Bez konverzí automatické nabídky nevědí, co mají hledat.', ['YNvOZVP3xcE', '2472725?hl=cs', 'aKiMBHe_ZAI', 'eyfX6B-Oy6Q'], 'Vyber strategii pro e-shop, pro sběr poptávek a pro novou značku. Obhaj ji.'],
-    ['Nákupy a Performance Max', 'Produktová reklama pro e-shopy a kdy do ní nejít.', ['QQLLKy-ZZgc', 'pmax-kdy-ji-nespoustet/'], 'Sepiš tři otázky, které položíš klientovi, než mu Performance Max spustíš.'],
+    ['Nákupy a Performance Max', 'Produktová reklama pro e-shopy a kdy do ní nejít.', ['12159157?hl=cs', 'QQLLKy-ZZgc', 'pmax-kdy-ji-nespoustet/'], 'Sepiš tři otázky, které položíš klientovi, než mu Performance Max spustíš.'],
+    ['AI Max', 'Kdy nechat Google hledat další dotazy a jak ho přitom ohlídat.', ['15910187?hl=cs', 'ai-max-vs-klasicka-search-kampan-jolana-zemankova/', 'ai-max-for-search-real-results/'], 'Projdi <a href="checklisty.html?list=aimax">checklist k AI Max</a> a napiš, co bys v kampani vypnul/a a proč.'],
     ['Certifikace', 'Ověříš si znalosti a máš co dát do životopisu.', ['skillshop.withgoogle.com/'], 'Udělej certifikaci na vyhledávací reklamu.'],
   ] },
   sklik: { intro: 'Reklama na Seznamu. Když už umíš Google Ads, půjde to rychle, ale pár věcí je jinak.', steps: [
@@ -695,7 +775,7 @@ const COURSES = {
     ['Vyhledávací kampaň', 'Reklama ve výsledcích hledání na Seznamu.', ['jdxVUGsw0vg', 'obsah/~/1/'], 'Vezmi kampaň z Google Ads a napiš, co bys pro Sklik upravil/a.'],
     ['Obsahová síť', 'Bannery a kombinovaná reklama na webech Seznamu a partnerů.', ['9AQ4DndfdWA', 'obsah/~/3/'], 'Otevři Seznam Zprávy a u pěti reklam odhadni, na koho cílí.'],
     ['Měření a retargeting', 'Jak změřit objednávku a vrátit na web lidi, kteří odešli.', ['obsah/~/2/', 'obsah/~/4/', 'merici-skripty/'], 'Sepiš, které události má SEM (měření Seznamu) posílat, třeba nákup nebo poptávku, a odkud vezmeš jejich hodnotu.'],
-    ['Seznam Nákupy', 'Produktová reklama z feedu.', ['obsah/~/5/', 'inzerce-nakupy/', 'LEXcKxI2gcs'], 'Porovnej, jak vypadá stejný produkt na Seznamu a na Googlu.'],
+    ['Seznam Nákupy', 'Produktová reklama z feedu. Ukazuje se na Zboží.cz i ve vyhledávání Seznamu.', ['obsah/~/5/', 'seznam_nakupy/', 'registrace-provozovny/'], 'Najdi stejný produkt na Zboží.cz, Heurece a Googlu a porovnej, kdo je nahoře. Pak projdi <a href="checklisty.html?list=feed">checklist ke srovnávačům</a>.'],
     ['Nabídky a kontrola', 'Automatické nabídky a co projít před spuštěním.', ['predstavuje-maximalizace-konverzi/', 'sklik.cz/checklist/'], 'Projdi podle checklistu kampaň, kterou máš připravenou.'],
   ] },
   meta: { intro: 'Facebook a Instagram. Nikdo tu nic nehledá, takže rozhoduje hlavně to, jestli tvoje reklama zaujme.', steps: [
@@ -758,7 +838,7 @@ const CHALLENGE = [
   { name: 'Vyber strategii a měření', why: 'Strategie bez měření střílí naslepo.', help: ['2472725?hl=cs', 'YNvOZVP3xcE'],
     tasks: ['Napiš, co je konverze a jakou má hodnotu', 'Vyber strategii nabídek a jednou větou ji obhaj', 'Nastav denní rozpočet'],
     check: 'Nový účet s funkčním měřením obvykle začíná na maximalizaci konverzí. Na cílovou ROAS zatím nemá data. 10 000 Kč ÷ 30,4 dne je asi 330 Kč na den.' },
-  { name: 'Zkontroluj a obhaj', why: 'Kampaň musíš umět vysvětlit člověku, který PPC nerozumí.', help: ['checklist-pro-spousteni-nove-kampane/', 'audit-ppc-kampani'],
+  { name: 'Zkontroluj a obhaj', why: 'Kampaň musíš umět vysvětlit člověku, který PPC nerozumí. Než ji ukážeš, projdi <a href="checklisty.html?list=google">checklist ke spuštění</a>.', help: ['audit-ppc-kampani'],
     tasks: ['Projdi lokalitu, sítě, rozpočet, cílové adresy a jazyk reklam', 'Vysvětli kampaň nahlas za dvě minuty', 'Ukaž ji někomu zkušenějšímu a zapiš si tři věci ke zlepšení'],
     check: 'Nechceš-li utratit skutečné peníze, nech kampaň pozastavenou. Jako ukázka do portfolia stačí i tabulka.' },
 ];
@@ -804,7 +884,7 @@ const TOOL_GROUPS = [
    zdroj s kódem Z je pro juniora, studie pro pokročilé, ostatní pro lehce pokročilé. */
 const LEVELS = { junior: 'Junior', lehce: 'Lehce pokročilý', pokrocily: 'Pokročilý' };
 const LEVEL_KEYS = {
-  junior: ['RYVng3-jaI0', 'grow.google/intl/cz'],
+  junior: ['registrace-provozovny/', 'RYVng3-jaI0', 'grow.google/intl/cz'],
   lehce: ['JDn07GqpD7s', 'QG-95-sWpsE', 'nHNUzkCREvc', 'rubXPv05ELA', 'eyfX6B-Oy6Q', 'q0C3wIxbVAA', 'co-je-to-t-roas/', 'google-shoppingu-eva-cieslarova/', '3-chyby-vyhodnocovani-facebook-reklamy/', 'audit-ppc-kampani', 'cekat-vs-jednat/', 'klicovymi-slovy-v-dobe-ai', 'to-nemusi-byt-nejlepsi-strategie/', 'nizky-konverzni-pomer/', 'inzerce-nakupy/', 'obsah/~/5/', '10724817?hl=cs'],
   pokrocily: ['ZQMljM_S1-E', 'wIqCgVh11Ac', '1mTKp8qdEpA', 'segmenting-pmax-campaigns-conversion-rate/', 'meta-ads-incremental-attribution/', 'blog/meta-incremental-attribution', 'zakaznickych-dat-s-sklikem', 'jonloomer.com/blog/', 'join-our-google-advertising-and', '0Oqz3VJTYOVHjlp7pqV0IB', '23IMg6aJK1RcGOMeTA7VE4', 'Z5vXxWbuC4Y', 'SHBAtTGPHPU', 'nElBy2AbNQY', 'O22Jqzyr7ik', 'HmGFNQdJlj0', 'VAQHRqnaeb4', 'zQZxPpzN5Vc', 'TX3IO2HnYfM', 'AgOS2yvc7u0', '2XirIXVPeOQ', 'wJtoU4bXAao', 'pz2OpRD6X8c', 'L_hlecR4-zY', 'obKGqCeB3Vs',
     'akvizici-a-retenci-v-ppc-kampanich', 'delame-analyzu-akvizice-a-retence/', 'skalovat-kampane-ppc-brainfood/', 'zefektivnili-o-21-procent', 'bo-roas-pro-vyhodnocovani-kampani/', 'target-roas-in-a-brand-campaign/', 'meli-pouzivat-ppc-brainfood/', 'title-product-id/', 'demand-gen-richard-herzog/', 'pmax-zacilit-na-nove-zakazniky', 'pomoci-udaju-o-kosiku', 'complete-pmax-guide/', 'alongside-search-campaigns/', 'brand-z-pmaxky-ppc-brainfood/', 'jak-merit-uspesnost-kampani', 'zapisky-z-18-ppc-campu/', 'hybe-vykonem-reklam-na-mete/', 'august-17-bidding-impact-study/', 'scaling-google-shopping-ads/', '17061251?hl=cs',
@@ -823,7 +903,7 @@ const PATHS = {
     ['Klíčová slova a shody', 'Rozhodují o tom, na jaké dotazy se reklama ukáže.', ['7478529?hl=cs', 'vylucujici-slova-a-seznamy/'], 'Najdi 20 klíčových slov pro jeden produkt a 5 slov, která vyloučíš.'],
     ['První kampaň ve vyhledávání', 'Stejná kampaň v Google Ads a ve Skliku. Uvidíš, v čem se liší.', ['bVxIqb-g8eE', 'jdxVUGsw0vg'], 'Postav kampaň nanečisto a nech ji pozastavenou.'],
     ['Reklama, na kterou se klikne', 'Dobrý text začíná tím, co víš o firmě.', ['podklady-pouzivame-pro-psani-reklam/', '7684791?hl=cs'], 'Napiš 10 nadpisů do 30 znaků, každý o něčem jiném.'],
-    ['Měření', 'Bez něj nepoznáš, jestli reklama něco přinesla.', ['napoveda.sklik.cz/merici-skripty/', 'tagassistant.google.com/'], 'Zjisti na libovolném webu, jaké měřicí kódy od Googlu se spouští.'],
+    ['Měření', 'Bez něj nepoznáš, jestli reklama něco přinesla.', ['napoveda.sklik.cz/merici-skripty/', '6367342?hl=cs', 'tagassistant.google.com/'], 'Otevři ukázkový účet GA4 a projdi <a href="checklisty.html?list=ga4">checklist k GA4</a>.'],
     ['Nabídky', 'Kolik zaplatíš a kdy nechat kampaň v klidu.', ['aKiMBHe_ZAI', '13020501?hl=cs'], 'Vyber strategii pro nový e-shop a napiš proč.'],
     ['Reklama na Metě', 'Lidé tu nic nehledají, takže se přemýšlí jinak.', ['blog/meta-zacatky/', 'BDdx9EpctT8'], 'Najdi v Knihovně reklam Meta tři reklamy a odhadni jejich cíl.'],
     ['Čísla, která zajímají klienta', 'PNO a cena za konverzi, vysvětlené srozumitelně.', ['jak-se-o-tom-s-firmou-bavit/', 'cena-za-konverzi'], 'Spočítej, kolik smí stát objednávka za 1 200 Kč při marži 30 %.'],
@@ -854,6 +934,7 @@ const PATHS = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-25', 'Nové checklisty: <a href="checklisty.html?list=feed">Zboží.cz a Heureka</a>, <a href="checklisty.html?list=aimax">AI Max</a> a <a href="checklisty.html?list=ga4">GA4</a>. Starší zdroje poznáš podle štítku.'],
   ['2026-12-25', 'Hledání nahoře najde i pojmy ze slovníčku, akce a checklisty. Na úvodu je jasný <a href="cesta.html?uroven=junior">začátek od nuly</a>.'],
   ['2026-12-25', 'PPChub si můžeš <a href="apka.html">přidat na plochu jako aplikaci</a>. Funguje i bez internetu.'],
   ['2026-12-25', '<a href="checklisty.html">Checklisty</a> podle toho, co zrovna děláš. K tomu <a href="slovnicek.html">slovníček</a> s hledáním a příklady.'],

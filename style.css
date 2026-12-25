@@ -348,7 +348,7 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 @media(max-width:900px){.tgroup{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tgroup ul{grid-template-columns:minmax(0,1fr)}}
 .lvl{display:inline-block;border:1px solid var(--ink);border-radius:6px;padding:0 8px;font-size:14px;font-weight:500;line-height:1.6;color:var(--ink);background:var(--paper);white-space:nowrap}
-.lvl.junior{background:var(--yellow)}.lvl.pokrocily{background:var(--ink);color:var(--paper)}
+.lvl.junior{background:var(--yellow)}.lvl.pokrocily{background:var(--ink);color:var(--paper)}.lvl.old{border-style:dashed;margin-left:4px}
 .vids .lvl,.reads .lvl{margin-right:8px}
 .src{display:inline-block;vertical-align:middle;font-size:15px;font-weight:400}
 .src summary{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-9px 0;border-radius:50%;cursor:pointer;list-style:none;color:inherit}
