@@ -2,7 +2,7 @@
 
 Podklady pro PPC juniory: plán na prvních 90 dní, základy s kalkulačkou, články, videa, kurzy a tipy z praxe.
 
-Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `checklisty.html`, `slovnicek.html`, `zaklady.html`, `tipy.html`, `eventy.html`, `cesta.html`, `novinky.html`, `nastroje.html` a `o-webu.html`.
+Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `checklisty.html`, `slovnicek.html`, `zaklady.html`, `tipy.html`, `eventy.html`, `cesta.html`, `novinky.html`, `nastroje.html`, `apka.html` a `o-webu.html`.
 
 ## Jak přidat obsah
 
@@ -53,3 +53,7 @@ Schibsted Grotesk je uložené ve složce `fonts` pod licencí SIL OFL 1.1 (`fon
 ## Nasazení
 
 Na Vercelu importuj tento repozitář, jako Framework Preset nech „Other“ a build command nech prázdný.
+
+## Aplikace
+
+Web se dá nainstalovat (`manifest.webmanifest`, `icons/`) a funguje offline přes `sw.js`. Ten bere vždycky nejdřív verzi ze sítě. Když přibude stránka, doplň ji do seznamu v `sw.js` a zvyš číslo v `CACHE`.

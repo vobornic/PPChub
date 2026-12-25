@@ -10,7 +10,7 @@ const FILES = { google: 'google-ads.html', sklik: 'sklik.html', meta: 'meta-ads.
 const LOGO = '<a class="logo" href="index.html" aria-label="PPChub, úvod"><b>PPC</b>hub</a>';
 $('top').innerHTML = `<div class="bar1">${LOGO}
   <form class="find" action="knihovna.html" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="find" type="search" name="q" aria-label="Hledat v PPChubu" placeholder="Hledej články, videa, podcasty" value="${esc(params.get('q') || '')}"></form>
-  <div class="right"><button type="button" class="mode" id="mode"></button><a class="mine" href="moje.html"${page === 'moje' ? ' aria-current="page"' : ''}>♥ <span>Moje knihovna</span></a></div></div>`;
+  <div class="right"><a class="mode get" href="apka.html" aria-label="Stáhnout aplikaci" title="Stáhnout aplikaci"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></a><button type="button" class="mode" id="mode"></button><a class="mine" href="moje.html"${page === 'moje' ? ' aria-current="page"' : ''}>♥ <span>Moje knihovna</span></a></div></div>`;
 // Přepínač tmavého a světlého režimu, první nastavení dělá theme.js
 const drawMode = () => {
   const dark = document.documentElement.dataset.theme === 'dark', t = dark ? 'Zapnout světlý režim' : 'Zapnout tmavý režim';
@@ -42,7 +42,17 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('.drop'); 
 document.addEventListener('click', e => { if (!$('tabs').contains(e.target)) closeMenus() });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const b = $('tabs').querySelector('.drop[aria-expanded=true]'); if (b) { const back = $('tabs').contains(document.activeElement); closeMenus(); if (back) b.focus() } });
 $('tabs').addEventListener('focusout', e => { if (e.relatedTarget && !$('tabs').contains(e.relatedTarget)) closeMenus() });
-$('foot').innerHTML = LOGO + '<p>Nezávislý rozcestník. Odkazy vedou na weby a kanály jejich autorů, zdroje ověřeny v prosinci 2026.</p><a href="o-webu.html">O webu a soukromí</a>';
+$('foot').innerHTML = LOGO + '<p>Nezávislý rozcestník. Odkazy vedou na weby a kanály jejich autorů, zdroje ověřeny v prosinci 2026.</p><nav aria-label="Patička"><a href="apka.html">Stáhnout aplikaci</a><a href="o-webu.html">O webu a soukromí</a></nav>';
+
+/* Instalace jako aplikace, offline režim řeší sw.js */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if (page === 'apka') {
+  let ask;
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('imsg').textContent = 'Aplikaci už máš otevřenou.';
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('install').hidden = false });
+  $('install').onclick = async () => { if (!ask) return; ask.prompt(); const { outcome } = await ask.userChoice; ask = null; $('install').hidden = true; if (outcome !== 'accepted') $('imsg').textContent = 'Nevadí, můžeš to udělat i později podle návodu.' };
+  addEventListener('appinstalled', () => { $('install').hidden = true; $('imsg').textContent = 'Hotovo, PPChub najdeš mezi aplikacemi.' });
+}
 
 /* Všechny zdroje na jedné hromadě */
 const levelOf = (id, type, codes) => Object.keys(LEVEL_KEYS).find(k => LEVEL_KEYS[k].some(s => id.includes(s))) || (type === 'Studie' ? 'pokrocily' : codes.has('Z') ? 'junior' : 'lehce');

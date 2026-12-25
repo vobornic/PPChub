@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "PPChub: nauč se PPC",
+  "short_name": "PPChub",
+  "description": "Články, videa, podcasty, checklisty a novinky pro PPC juniory.",
+  "lang": "cs",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffcf24",
+  "theme_color": "#ffcf24",
+  "categories": ["education", "business"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Novinky", "url": "/novinky.html" },
+    { "name": "Checklisty", "url": "/checklisty.html" },
+    { "name": "Moje knihovna", "url": "/moje.html" }
+  ]
+}

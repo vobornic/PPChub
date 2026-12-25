@@ -854,6 +854,7 @@ const PATHS = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-25', 'PPChub si můžeš <a href="apka.html">přidat na plochu jako aplikaci</a>. Funguje i bez internetu.'],
   ['2026-12-25', '<a href="checklisty.html">Checklisty</a> podle toho, co zrovna děláš. K tomu <a href="slovnicek.html">slovníček</a> s hledáním a příklady.'],
   ['2026-12-25', 'Souhrn <a href="index.html#week">Tento týden v PPC</a> na úvodní stránce a tmavý režim. Přepneš ho nahoře vedle Mojí knihovny.'],
   ['2026-12-25', '53 nových zdrojů: videa, články, podcasty a <a href="knihovna.html?typ=Komunita">komunity</a>, kde se dá zeptat. Celá hlavička teď zůstává nahoře.'],

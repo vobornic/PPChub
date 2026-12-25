@@ -445,6 +445,15 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .term .ex{margin:8px 0;padding:10px 14px;background:var(--grey);border-radius:8px;overflow-wrap:anywhere}
 @media(max-width:800px){.terms{grid-template-columns:minmax(0,1fr)}}
 
+/* Aplikace */
+a.mode{text-decoration:none}
+@media(display-mode:standalone){.get{display:none!important}}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+.inst:has(#install:not([hidden]),p:not(:empty)){margin-bottom:32px}.inst .btn{border:0}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}.ways article{border-top:2px solid var(--ink);padding-top:18px}
+.ways h2{font-size:24px;margin-bottom:10px}.ways ol{list-style:decimal;padding-left:22px}.ways li{padding:5px 0 5px 4px}
+@media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}}
+
 @media print{
   @page{margin:14mm}
   #top,#tabs,#foot,.libhead,.ctools,.progress,.skip,.noprint,.clist summary{display:none!important}
