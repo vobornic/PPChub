@@ -377,31 +377,28 @@ if (page === 'zaklady') {
   own('gloss', 'Zdroj: vlastní texty PPChubu. Přesné definice najdeš v <a href="https://support.google.com/google-ads/?hl=cs">nápovědě Google Ads</a>.');
 }
 
-/* Checklisty: odškrtávání, tisk, zdroj u každého bodu */
+/* Checklisty: nejdřív výběr situace, pak krátké úkoly */
 if (page === 'checklisty') {
-  const done = new Set(store.get('ppchub-check') || []), one = k => CHECKLISTS.find(c => c[0] === k);
-  const ids = c => c[3].flatMap(([, items], i) => items.map((_, j) => `${c[0]}-${i}-${j}`)), count = c => ids(c).filter(x => done.has(x)).length;
-  let cur = one(params.get('list')) || CHECKLISTS[0];
-  const tabs = () => { $('ctabs').innerHTML = CHECKLISTS.map(c => `<button type="button" data-k="${c[0]}" aria-pressed="${c === cur}">${c[1]} <span>${count(c)}/${ids(c).length}</span></button>`).join('') };
-  const progress = () => { const n = count(cur), all = ids(cur).length; $('fill').style.width = n / all * 100 + '%'; $('count').textContent = n === all ? 'Hotovo, všechno zkontrolováno' : `Hotovo ${n} z ${all}`; tabs() };
-  const draw = () => {
+  const done = new Set(store.get('ppchub-check') || []), cur = CHECKLISTS.find(c => c[0] === params.get('list'));
+  const ids = c => c[3].flatMap(([, items], i) => items.map((_, j) => `check-${c[0]}-${i}-${j}`)), count = c => ids(c).filter(x => done.has(x)).length;
+  $('pick').hidden = !!cur; $('one').hidden = !cur;
+  if (!cur) $('pick').innerHTML = CHECKLISTS.map(c => `<li><a href="?list=${c[0]}"><b>${c[1]}</b><span>${count(c) ? `hotovo ${count(c)} z ${ids(c).length}` : `${ids(c).length} úkolů`}</span></a></li>`).join('');
+  else {
     $('cname').textContent = cur[1]; $('cwhen').textContent = cur[2];
-    $('clist').innerHTML = cur[3].map(([name, items], i) => `<section class="cpart"><h3>${name}</h3><ul>${items.map(([what, why, s], j) => {
-      const id = `${cur[0]}-${i}-${j}`, src = CHECK_SOURCES[s];
-      return `<li><input type="checkbox" id="${id}" ${done.has(id) ? 'checked' : ''} aria-describedby="d-${id}"><div><label for="${id}">${what}</label><p id="d-${id}">${why}</p></div>${globe(what, src ? `Zdroj: <a href="${src[1]}">${src[0]}</a>` : 'Vlastní rada PPChubu.')}</li>`;
-    }).join('')}</ul></section>`).join('');
-    const used = [...new Set(cur[3].flatMap(([, items]) => items.map(x => x[2])).filter(Boolean))];
-    $('csrc').innerHTML = used.map(k => `<li><a href="${CHECK_SOURCES[k][1]}">${CHECK_SOURCES[k][0]}</a></li>`).join('');
-    progress();
-  };
-  $('ctabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = one(b.dataset.k); history.replaceState(null, '', '?list=' + cur[0]); draw(); $('ctabs').querySelector('[aria-pressed=true]').focus() };
-  $('clist').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-check', [...done]); progress() };
-  $('creset').onclick = () => { const old = ids(cur).filter(x => done.has(x)); if (!old.length || !confirm(`Zrušit všechna odškrtnutí v seznamu „${cur[1]}“?`)) return; old.forEach(x => done.delete(x)); store.set('ppchub-check', [...done]); draw() };
-  $('cprint').onclick = () => print();
-  // Tiskne se vždycky světle, ať se neplýtvá barvou
-  let before; addEventListener('beforeprint', () => { const h = document.documentElement.dataset; before = h.theme; h.theme = 'light'; $('pfor').textContent = $('cfor').value.trim() || '________________________'; $('pdate').textContent = new Date().toLocaleDateString('cs-CZ') });
-  addEventListener('afterprint', () => { document.documentElement.dataset.theme = before });
-  draw();
+    $('clist').innerHTML = cur[3].map(([name, items], i) => `<li><h2>${i + 1}. ${name}</h2><ul>${items.map(([what, how, s], j) => {
+      const id = `check-${cur[0]}-${i}-${j}`, src = CHECK_SOURCES[s];
+      return `<li><input type="checkbox" id="${id}" ${done.has(id) ? 'checked' : ''}><div><label for="${id}">${what}</label><details><summary>Jak a proč<span class="sr">: ${what}</span></summary><p>${how}</p><p class="by">${src ? `Zdroj: <a href="${src[1]}">${src[0]}</a>` : 'Vlastní rada PPChubu'}</p></details></div></li>`;
+    }).join('')}</ul></li>`).join('');
+    const draw = () => { const n = count(cur), all = ids(cur).length; $('fill').style.width = n / all * 100 + '%'; $('count').textContent = n === all ? 'Všechno hotovo' : `Hotovo ${n} z ${all}`; $('creset').hidden = !n };
+    $('clist').onchange = e => { e.target.checked ? done.add(e.target.id) : done.delete(e.target.id); store.set('ppchub-check', [...done]); draw() };
+    $('creset').onclick = () => { ids(cur).forEach(x => { done.delete(x); $(x).checked = false }); store.set('ppchub-check', [...done]); draw(); $('cprint').focus() };
+    $('cprint').onclick = () => print();
+    // Do tisku se vysvětlení rozbalí a barvy přepnou na světlé
+    let theme, shut = [];
+    addEventListener('beforeprint', () => { const h = document.documentElement.dataset; theme = h.theme; h.theme = 'light'; shut = [...document.querySelectorAll('#clist details:not([open])')]; shut.forEach(d => { d.open = true }) });
+    addEventListener('afterprint', () => { document.documentElement.dataset.theme = theme; shut.forEach(d => { d.open = false }) });
+    draw();
+  }
 }
 
 /* Slovníček s hledáním */

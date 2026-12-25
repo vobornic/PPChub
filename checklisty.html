@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checklisty pro PPC | PPChub</title>
-<meta name="description" content="Spuštění kampaně v Google Ads, Skliku a Metě, týdenní kontrola a audit účtu. U každého bodu je zdroj.">
+<meta name="description" content="Vyber, co zrovna děláš, a odškrtávej krátké úkoly. Spuštění kampaně, týdenní kontrola i převzetí účtu.">
 <meta property="og:title" content="Checklisty pro PPC | PPChub">
-<meta property="og:description" content="Spuštění kampaně v Google Ads, Skliku a Metě, týdenní kontrola a audit účtu. U každého bodu je zdroj.">
+<meta property="og:description" content="Vyber, co zrovna děláš, a odškrtávej krátké úkoly. Spuštění kampaně, týdenní kontrola i převzetí účtu.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta name="theme-color" content="#ffcf24">
@@ -20,24 +20,17 @@
 <header id="top"></header>
 <nav id="tabs" aria-label="Hlavní"></nav>
 <main id="obsah">
-<section class="libhead"><h1>Checklisty</h1><p>Co zkontrolovat před spuštěním, každý týden a při převzetí účtu. U každého bodu najdeš důvod a zdroj.</p></section>
+<section class="libhead"><h1>Checklisty</h1><p>Vyber, co zrovna děláš. Dostaneš krátký seznam úkolů, ať na nic nezapomeneš.</p></section>
 <section class="band course">
-  <div class="shelves" id="ctabs" role="group" aria-label="Vyber checklist"></div>
-  <div class="ctop">
-    <div><h2 id="cname"></h2><p id="cwhen"></p><p class="ponly">Účet nebo kampaň: <span id="pfor"></span>, datum: <span id="pdate"></span></p></div>
-    <div class="ctools">
-      <label for="cfor">Účet nebo kampaň (do tisku)<input id="cfor" type="text" autocomplete="off" maxlength="60"></label>
-      <button type="button" class="btn" id="cprint">Vytisknout nebo uložit PDF</button>
-      <button type="button" id="creset">Začít znovu</button>
-    </div>
+  <ul class="pick" id="pick"></ul>
+  <div class="one" id="one" hidden>
+    <a class="noprint" href="checklisty.html">Zpět na výběr</a>
+    <h2 class="cname" id="cname"></h2><p id="cwhen"></p>
+    <p class="ponly">Účet: ______________________________ Datum: ______________</p>
+    <div class="progress"><div class="track"><i id="fill"></i></div><span id="count" aria-live="polite"></span></div>
+    <ol class="clist" id="clist"></ol>
+    <div class="ctools"><button type="button" class="btn" id="cprint">Vytisknout</button><button type="button" id="creset" hidden>Začít znovu</button></div>
   </div>
-  <div class="progress"><div class="track"><i id="fill"></i></div><span id="count" aria-live="polite"></span></div>
-  <div id="clist"></div>
-</section>
-<section class="band grey">
-  <h2 class="mid">Z čeho tenhle checklist vychází</h2>
-  <ul class="csrcs" id="csrc"></ul>
-  <p class="how noprint">Body jsou napsané vlastními slovy a zdroje ověřené v prosinci 2026. Systémy se mění, takže když něco nesedí, platí nápověda.</p>
 </section>
 </main>
 <footer class="band foot" id="foot"></footer>
