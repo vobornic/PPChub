@@ -2,7 +2,7 @@
 
 Podklady pro PPC juniory: plán na prvních 90 dní, základy s kalkulačkou, články, videa, kurzy a tipy z praxe.
 
-Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `checklisty.html`, `slovnicek.html`, `zaklady.html`, `tipy.html`, `eventy.html`, `cesta.html`, `novinky.html`, `nastroje.html`, `apka.html` a `o-webu.html`.
+Čisté HTML, CSS a JavaScript, bez instalace a bez buildu. Stránky: úvod, `google-ads.html`, `sklik.html`, `meta-ads.html`, `kurzy.html`, `knihovna.html`, `vyzva.html`, `moje.html`, `plan.html`, `checklisty.html`, `slovnicek.html`, `zaklady.html`, `tipy.html`, `eventy.html`, `cesta.html`, `temata.html`, `novinky.html`, `nastroje.html`, `apka.html` a `o-webu.html`.
 
 ## Jak přidat obsah
 
@@ -67,3 +67,7 @@ Odškrtnuté úkoly se poznají podle textu úkolu, ne podle pořadí. Úkoly ta
 Návštěvnost měří Google Analytics 4 (služba PPChub, `G-MCBM96HJ7E`) přes značku `GTM-P5XMSDP3`, kód je na konci `app.js`. Běží jen na https://ppchub.vercel.app a do prohlížeče nic neukládá. Každé načtení stránky se proto počítá jako nový návštěvník: sleduj zobrazení stránek a kliknutí ven, ne počet lidí. V nastavení datového streamu musí zůstat zapnuté Redact data s parametrem `q` (hledané výrazy se neposílají) a vypnuté Site search, Form interactions a změny podle historie prohlížeče. Když změníš, co se měří, uprav i text v `o-webu.html`.
 
 Soubor `google36c1d2046b4e9b6f.html` ověřuje web v Google Search Console, nemaž ho.
+
+## Učení po tématech
+
+Pořadí zdrojů pro `temata.html` je v `ROUTES` v `data.js`. Klíč kroku je konec adresy zdroje (nebo id videa), zdroj musí být v seznamu nahoře. „Hotovo“ je stejná značka jako v knihovně. Podcast na konci odkazuje na celý pořad, ne na díl.

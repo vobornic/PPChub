@@ -932,8 +932,77 @@ const PATHS = {
     ['Meta technicky', 'Měření ze serveru a jak Meta reklamy vybírá.', ['SHBAtTGPHPU', 'hybe-vykonem-reklam-na-mete/'], 'Zkontroluj ve Správci událostí kvalitu shody.'],
   ] },
 };
+// UČENÍ PO TÉMATECH: název, pro koho to je, kroky [klíč zdroje, co si z něj vzít], úkol, kam dál [text, adresa], klíč podcastu
+const ROUTES = {
+  shody: ['Klíčová slova a shody', 'Na jaké dotazy se reklama ukáže a kdy ji naopak nepustit.', [
+    ['7478529?hl=cs', 'Přesná definice tří shod. Bez ní se ti zbytek bude plést.'],
+    ['qsHG3CnKNS0', 'Tytéž shody ještě jednou, tentokrát ukázané na příkladech.'],
+    ['klicovymi-slovy-v-dobe-ai', 'Kde klíčová slova brát a jak je roztřídit.'],
+    ['vylucujici-slova-a-seznamy/', 'Jak zastavit nesmyslné dotazy a nezablokovat přitom ty dobré.'],
+    ['strukture-kampani-ve-vyhledavani/', 'Jak ze slov poskládat kampaně a sestavy.'],
+    ['volna-shoda/', 'Kdy má volná shoda smysl. A jak se nenechat zmást vlastními daty.'],
+  ], 'Vyber jeden produkt, najdi k němu 20 klíčových slov a 5 slov, která vyloučíš.', ['Vyzkoušet si shody', 'zaklady.html#shody'], '1z2yd9C44Wh8eq35ezlnw6'],
+  texty: ['Psaní reklam', 'Od podkladů od klienta po reklamu, na kterou lidé kliknou.', [
+    ['podklady-pouzivame-pro-psani-reklam/', 'Co zjistit o firmě, než napíšeš první nadpis.'],
+    ['SmyEELsUIFI', 'Proč reklama nepřesvědčí, i když v ní není chyba.'],
+    ['7684791?hl=cs', 'Kolik nadpisů a popisků potřebuješ a jak je Google skládá.'],
+    ['skvelych-calloutu/', 'Zásoba nápadů na krátké výhody pod reklamou.'],
+    ['analyza-recenzi-konkurence/', 'Kde vzít slova, která používají sami zákazníci.'],
+    ['LM7yhzTOHc4', 'Jak responzivní reklamy vylepšovat, když už běží.'],
+  ], 'Napiš 10 nadpisů do 30 znaků, každý o jiném důvodu ke koupi.', ['Napsat reklamu nanečisto', 'zaklady.html'], '7vDXJc6t7AxHNyq1ROsigb'],
+  nabidky: ['Nabídky a PNO', 'Kolik smí objednávka stát a jak to říct systému.', [
+    ['cena-za-konverzi', 'Výpočet od marže po cenu, kterou si můžeš dovolit.'],
+    ['jak-se-o-tom-s-firmou-bavit/', 'Proč je PNO hranice, a ne cíl.'],
+    ['aKiMBHe_ZAI', 'Která strategie nabídek patří k jaké situaci.'],
+    ['13020501?hl=cs', 'Co znamená stav Učení a proč do kampaně nesahat každý den.'],
+    ['cekat-vs-jednat/', 'Jak poznat, kdy strategii nechat být a kdy zasáhnout.'],
+    ['eyfX6B-Oy6Q', 'Cílová CPA na třech konkrétních situacích.'],
+    ['17061251?hl=cs', 'Co se u cílové CPA a ROAS změnilo v srpnu 2026.'],
+  ], 'Spočítej, kolik smí stát objednávka za 1 200 Kč při marži 30 %, a vyber k tomu strategii.', ['Otevřít kalkulačku', 'zaklady.html'], '3B06xOr2uMds88a2QhtYDM'],
+  feed: ['Produktový feed', 'Data o produktech, podle kterých se nákupní reklamy ukazují.', [
+    ['12159157?hl=cs', 'Založení Merchant Center a jak do něj dostat produkty.'],
+    ['jswKyO7uqCE', 'Merchant Center v rychlém videu, ať víš, kde co je.'],
+    ['7052112?hl=cs', 'Které údaje jsou povinné. Nečti celé, najdi si ty svoje.'],
+    ['title-product-id/', 'Proč u produktu nejvíc rozhoduje název.'],
+    ['vLHht4MhqV8', 'Jak feed vylepšovat, když už funguje.'],
+    ['nejcastejsi-chyby-v-xml-feedu/', 'Co znamenají chybové hlášky na Zboží.cz a jak je opravit.'],
+  ], 'Přepiš názvy pěti produktů tak, jak je lidé opravdu hledají.', ['Checklist pro Zboží.cz a Heureku', 'checklisty.html?list=feed'], '0DHPEV20nMSI8DNICyp4nN'],
+  pmax: ['Performance Max', 'Kdy ji spustit, jak ji nastavit a kam odtékají peníze.', [
+    ['10724817?hl=cs', 'Co to je a kde všude se reklamy ukazují.'],
+    ['pmax-kdy-ji-nespoustet/', 'Pět situací, kdy je lepší začít něčím jiným.'],
+    ['pro-nakupni-kampane-v-google-ads', 'Performance Max, nebo klasické nákupy.'],
+    ['QQLLKy-ZZgc', 'Celé nastavení krok za krokem.'],
+    ['oTzASMZCA4Y', 'Kde v účtu uvidíš, do jakých kanálů jde rozpočet.'],
+    ['brand-z-pmaxky-ppc-brainfood/', 'Podle čeho rozhodnout, jestli z ní vyloučit vlastní značku.'],
+  ], 'Vezmi jednoho klienta nebo e-shop a rozhodni: Performance Max ano, nebo ne? Napiš dva důvody.', ['Checklist pro Google Ads', 'checklisty.html?list=google'], '0TjgNaVjcRyltM9hCALJxy'],
+  aimax: ['AI Max', 'Novější nastavení vyhledávání v Google Ads. Co slibuje a co ukázaly testy.', [
+    ['nHNUzkCREvc', 'Dvě minuty přímo od Googlu, ať víš, o čem je řeč.'],
+    ['15910187?hl=cs', 'Co se po zapnutí změní a čím to ohlídáš.'],
+    ['QG-95-sWpsE', 'Nastavení kampaně ukázané v účtu.'],
+    ['ai-max-vs-klasicka-search-kampan-jolana-zemankova/', 'Český test proti klasické kampani.'],
+    ['ai-max-for-search-real-results/', 'Zkušenost agentury, která ho nakonec vypnula.'],
+  ], 'Napiš si, za jakých podmínek bys AI Max zapnul/a a po jaké době ho vyhodnotíš.', ['Checklist pro AI Max', 'checklisty.html?list=aimax'], '5XgpamojIlCmf8YUeQ8EYw'],
+  mereni: ['Měření a GA4', 'Jak zjistit, co reklama přinesla, a proč se čísla liší.', [
+    ['gVRHTpndeD0', 'První prohlídka GA4 na ukázkovém účtu.'],
+    ['6367342?hl=cs', 'Otevři si stejný účet a proklikej ho.'],
+    ['12923437?hl=cs', 'Přehled, ve kterém uvidíš, odkud lidé přišli.'],
+    ['9267568?hl=cs', 'Jak označit nákup nebo poptávku, ať se počítají.'],
+    ['9379420?hl=cs', 'Propojení s Google Ads a co se po něm předává.'],
+    ['consent-mode-v2', 'Co s měřením udělá souhlas s cookies.'],
+    ['h8d8FHhNzu4', 'Proč konverze v reklamě nesedí s objednávkami.'],
+  ], 'V ukázkovém účtu GA4 najdi, který kanál přivedl za minulý měsíc nejvíc nákupů.', ['Checklist pro GA4', 'checklisty.html?list=ga4'], '2ReJKUbDtcom5U0GgpOlAz'],
+  meta: ['Kreativa na Metě', 'Obrázky, videa a texty, které na Facebooku a Instagramu rozhodují.', [
+    ['blog/meta-zacatky/', 'První kroky, jestli jsi na Metě ještě nic nespouštěl/a.'],
+    ['HkU7CZ35Uok', 'Proč často vyhrává reklama, která nevypadá jako reklama.'],
+    ['kreativa-jako-cileni/', 'Jak si reklama sama vybírá, koho osloví.'],
+    ['analyza-komentaru-reklam/', 'Kde najít věty, které jdou rovnou použít.'],
+    ['7knQyPYLmfo', 'Jak reklamy testovat s malým i větším rozpočtem.'],
+    ['jaka-frekvence-je-prilis/', 'Jak poznat, že už reklama lidi unavuje.'],
+  ], 'Připrav pro jeden produkt tři opravdu odlišné nápady, ne tři barvy stejného obrázku.', ['Checklist pro Meta Ads', 'checklisty.html?list=meta'], '5zodKpK05T8EMn5LYkTUMA'],
+};
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-26', '<a href="temata.html">Učení po tématech</a>: vyber si třeba Performance Max nebo GA4 a uvidíš, co si pustit nejdřív a co potom.'],
   ['2026-12-26', 'Web nově měří návštěvnost bez cookies. Jak to funguje a jak to vypnout, najdeš v <a href="o-webu.html#soukromi">O webu a soukromí</a>.'],
   ['2026-12-26', 'Nový úvod: hned nahoře si vybereš video, článek nebo podcast. Zkoušečka shod je teď v <a href="zaklady.html#shody">Základech</a>.'],
   ['2026-12-25', 'Nové checklisty: <a href="checklisty.html?list=feed">Zboží.cz a Heureka</a>, <a href="checklisty.html?list=aimax">AI Max</a> a <a href="checklisty.html?list=ga4">GA4</a>. Starší zdroje poznáš podle štítku.'],

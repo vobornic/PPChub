@@ -505,3 +505,24 @@ a.mode{text-decoration:none}
   .how-to,.clist .where,.clist .note2{display:none}.clist .okay{border:0;padding:0}
   .sym:not(:empty){margin-top:12px;padding:0;background:none;break-inside:avoid;font-size:10pt}.sym h2{font-size:14pt}.sym dl{margin:4px 0}.sym dl div{padding:4px 0}.sym .by{display:none}
 }
+
+/* Učení po tématech */
+.rhead{margin:8px 0 18px}.rhead h2{margin:0 0 4px}.rhead p{margin:0;font-size:18px;max-width:65ch}.rhead .by{margin-top:4px;font-size:16px}
+.route{list-style:none;padding:0;margin:0;counter-reset:r}
+.route>li{counter-increment:r;position:relative;display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:8px 24px;border-top:1px solid var(--line);padding:24px 0 24px 64px}
+.route>li::before{content:counter(r);position:absolute;left:0;top:24px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+.route>li.done::before{content:"✓";background:var(--yellow);color:#1b1a17}
+.route h3{font-size:21px;line-height:1.25;margin:0 0 4px}.route h3 a{color:inherit}.route p{margin:0 0 4px}
+.route .next{display:none;color:var(--green);font-weight:700}.route .now .next{display:block}
+.route .check{border:0;padding:0;align-self:start;font-weight:500}
+.after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;border-top:1px solid var(--line);padding-top:28px}
+.after h3{font-size:22px;margin:0 0 6px}.after p{margin:0 0 10px;max-width:60ch}.after .btn{display:inline-block;margin-top:4px}
+.routes{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .route>li{grid-template-columns:112px minmax(0,1fr);gap:8px 14px;padding-left:0}
+  .route>li::before{left:-6px;top:16px;z-index:1;width:34px;height:34px;font-size:17px}
+  .route .media b{font-size:16px;padding:6px 9px}.route h3{font-size:18px}.route .check{grid-column:2}
+  .after{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.routes{grid-template-columns:minmax(0,1fr)}}
