@@ -7,6 +7,14 @@ const page = document.body.dataset.page, params = new URLSearchParams(location.s
 /* Hlavička a patička společné pro všechny stránky */
 const link = (href, key, text) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}>${text}</a>`;
 const FILES = { google: 'google-ads.html', sklik: 'sklik.html', meta: 'meta-ads.html' };
+// Akce, které našel scripts/akce.pl. Když je stejný ročník i v data.js, vezme se odsud jen případný nový termín.
+if (typeof EVENTS_AUTO !== 'undefined') {
+  const mine = EVENTS.slice();
+  for (const a of EVENTS_AUTO) {
+    const m = mine.find(e => (e[6] === a[6] || e[2] === a[2]) && e[0].slice(0, 4) === a[0].slice(0, 4));
+    if (!m) EVENTS.push(a); else if (m[0] !== a[0]) [m[0], m[1]] = a;
+  }
+}
 const LOGO = '<a class="logo" href="index.html" aria-label="PPChub, úvod"><svg viewBox="0 7 310 64" aria-hidden="true"><path d="M6 70V16h18a15 15 0 0 1 0 30h-18M56 70V16h18a15 15 0 0 1 0 30h-18M146.91 54.78A24 24 0 1 1 136.99 17.75" stroke-width="12"/><path d="M176 70V8M176 47a14 14 0 0 1 28 0V70M220 28V49a17 17 0 0 0 34 0V28M270 8V70M271 49a17 17 0 1 0 34 0a17 17 0 1 0-34 0" stroke-width="8.5"/><path class="dil" d="M132 37L147.00 11.02A30 30 0 0 1 157.98 52.00Z"/></svg></a>';
 $('top').innerHTML = `<div class="bar1">${LOGO}
   <form class="find" action="knihovna.html" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="find" type="search" name="q" aria-label="Hledat v PPChubu" placeholder="Hledej videa, články i pojmy" value="${esc(params.get('q') || '')}"></form>
@@ -555,22 +563,23 @@ const evItem = ([a, b, name, city, place, text, url, note], i) => {
   const days = a === b ? `${from.getDate()}.` : from.getMonth() === to.getMonth() ? `${from.getDate()}.–${to.getDate()}.` : `${from.getDate()}.`;
   return `<li><p class="when"><time datetime="${a}"><b>${days}</b> <span>${month(from)} ${from.getFullYear()}</span></time>${from.getMonth() === to.getMonth() ? '' : `<span>až ${full(to)}</span>`}</p>
     <div><h3><a href="${esc(url)}">${esc(name)}</a></h3><p class="place">${esc([city === 'Jinde' ? '' : city, place].filter(Boolean).join(', '))}</p><p>${esc(text)}</p><div class="by">${esc(note)} ${globe(name, `Zdroj termínu: ${srcText(...(EVENT_SOURCE[name] || ['web pořadatele', url]))}`)}</div></div>
-    <button type="button" data-ics="${EVENTS.findIndex(e => e[2] === name)}" aria-label="Uložit do kalendáře: ${esc(name)}">Do kalendáře</button></li>`;
+    <button type="button" data-ics="${EVENTS.findIndex(e => e[2] === name && e[0] === a)}" aria-label="Uložit do kalendáře: ${esc(name)}">Do kalendáře</button></li>`;
 };
 if ($('evlist')) {
   const pad = n => String(n).padStart(2, '0'), now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   const next = EVENTS.filter(e => e[1] >= today).sort((x, y) => x[0].localeCompare(y[0]));
-  let city = ['Brno', 'Praha', 'Jinde'].includes(params.get('mesto')) ? params.get('mesto') : '';
+  let city = ['Brno', 'Praha', 'Online', 'Jinde'].includes(params.get('mesto')) ? params.get('mesto') : '';
   const draw = () => {
-    const list = page === 'home' ? next.slice(0, 3) : next.filter(e => !city || e[3] === city);
+    const list = page === 'home' ? next.filter(e => e[3] !== 'Online').slice(0, 3) : next.filter(e => !city || e[3] === city);
     $('evlist').innerHTML = list.map(evItem).join('');
     if (page === 'home') return;
     $('evempty').hidden = list.length > 0;
-    $('cities').innerHTML = ['', 'Brno', 'Praha', 'Jinde'].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === city}">${c || 'Všechny'} ${next.filter(e => !c || e[3] === c).length}</button>`).join('');
+    $('cities').innerHTML = ['', 'Praha', 'Brno', 'Online', 'Jinde'].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === city}">${c || 'Všechny'} ${next.filter(e => !c || e[3] === c).length}</button>`).join('');
   };
   if (page !== 'home') {
     $('cities').onclick = e => { const b = e.target.closest('button'); if (!b) return; city = b.dataset.c; draw(); $('cities').querySelector(`[data-c="${city}"]`).focus() };
-    $('tba').innerHTML = EVENTS_TBA.map(([n, last, d, u]) => `<li><h3><a href="${esc(u)}">${esc(n)}</a></h3><p>${esc(d)}</p><div class="by">Naposled ${esc(last)} ${globe(n, `Zdroj: web pořadatele, ${srcText('', u)}`)}</div></li>`).join('');
+    if (typeof EVENTS_AT !== 'undefined') $('evat').textContent = `Nové akce se hledají samy každý den, naposled ${csDay(EVENTS_AT)}. Prošlé z kalendáře samy zmizí.`;
+    $('tba').innerHTML = EVENTS_TBA.filter(t => !next.some(e => e[2] === t[0])).map(([n, last, d, u]) => `<li><h3><a href="${esc(u)}">${esc(n)}</a></h3><p>${esc(d)}</p><div class="by">Naposled ${esc(last)} ${globe(n, `Zdroj: web pořadatele, ${srcText('', u)}`)}</div></li>`).join('');
   }
   $('evlist').onclick = e => {
     const b = e.target.closest('[data-ics]'); if (!b) return;

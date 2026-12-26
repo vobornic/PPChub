@@ -259,6 +259,15 @@ const LINKS = [
   ['Kurz', 'Digisemestr', 'https://digisemestr.cz/', 'Digisemestr', 'cs', 'Dvanáct sobot v Praze, přes 50 lektorů z praxe. Celý online marketing, nejen PPC.', 'rust', 'AP$'],
   ['Kurz', 'Google Digital Marketing & E-commerce', 'https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce', 'Google na Courseře', 'en', 'Delší program pro začátek kariéry v online marketingu.', 'start rust', 'AZ$'],
   ['Kurz', 'Kurzy Google Tag Manageru a GA4', 'https://www.analyticsmania.com/courses/', 'Analytics Mania', 'en', 'Pro chvíli, kdy tě začne bavit měření.', 'mereni', 'AP$'],
+  ['Kurz', 'Akademie Analytics: kurzy GA4', 'https://support.google.com/analytics/answer/15068052?hl=cs', 'Google', 'cs', 'Čtyři kurzy GA4 od úplných základů po pokročilé a závěrečná certifikace. Rozcestník je česky.', 'mereni start google', 'AZPD'],
+  ['Kurz', 'Mergado Academy', 'https://www.mergado.cz/skoleni', 'Mergado', 'cs', 'Krátké online kurzy o produktových datech, reklamách na zboží a PPC.', 'shopping google', 'AZPD'],
+  ['Kurz', 'LinkedIn Marketing Academy', 'https://training.marketing.linkedin.com/', 'LinkedIn', 'en', 'Oficiální kurzy reklamy na LinkedInu vlastním tempem. Hodí se hlavně pro firemní klienty.', 'reklamy', 'AZPD'],
+  ['Kurz', 'Amazon Ads Academy', 'https://advertising.amazon.com/academy', 'Amazon', 'en', 'Kurzy a certifikace reklamy na Amazonu, pro e-shopy prodávající do zahraničí.', 'shopping', 'APD'],
+  ['Kurz', 'Základy PPC reklamy v Google Ads a Skliku', 'https://www.seduo.cz/zaklady-ppc-reklamy', 'Petra Větrovská, Seduo', 'cs', 'Devatenáct krátkých lekcí, dohromady přes hodinu. Postavíš jednoduchou kampaň ve vyhledávání.', 'start google sklik', 'AZP$'],
+  ['Kurz', 'Online kurz PPC specialista', 'https://www.primakurzyonline.cz/skoleni-ppc', 'PrimaKurzy', 'cs', 'Čtyřicet hodin studia Google Ads a Skliku s podporou lektora a přístupem na rok.', 'start google sklik', 'AZP$'],
+  ['Kurz', 'Rekvalifikační kurz Online marketing', 'https://orangeacademy.cz/kurzy-marketingu/rekvalifikacni-kurz-online-marketing', 'Orange Academy', 'cs', 'Celý online marketing včetně PPC. Živě online, první běhy 2027 začínají v lednu a únoru.', 'start rust', 'AZP$'],
+  ['Kurz', 'Školení GA4 a výkonnostní marketing', 'https://www.optimalizovany-web.cz/skoleni-google-analytics-a-vykonnostni-marketing/', 'Optimalizovaný web', 'cs', 'Jednodenní prezenční školení. Na jaro 2027 se chystá Praha, Brno, Zlín a Uherské Hradiště.', 'mereni', 'AZP$'],
+  ['Kurz', 'Školení Holek z marketingu', 'https://www.holkyzmarketingu.cz/skoleni/', 'Holky z marketingu', 'cs', 'Krátká večerní školení online: PPC, Meta reklamy, SEO i data z kampaní. Termíny jsou i v Eventech.', 'start meta', 'AZP$'],
   ['Kurz', 'Simmer: technický marketing', 'https://www.teamsimmer.com/all-courses/', 'Simmer', 'en', 'Pokročilá analytika a měření. Kurz stojí stovky eur.', 'mereni', 'AP$'],
 
   ['Nápověda', 'Možnosti shody klíčových slov', G + '7478529?hl=cs', 'Nápověda Google Ads', 'cs', 'Přesná definice volné, frázové a přesné shody.', 'search google', 'AZD'],
@@ -790,6 +799,15 @@ const COURSES = {
 
 // CENÍK KURZŮ: konec adresy: [cena, certifikát]. Ceny ověřeny v prosinci 2026, časem se změní.
 const COURSE_INFO = {
+  'answer/15068052?hl=cs': ['Zdarma', 'Certifikace Google Analytics 4'],
+  'mergado.cz/skoleni': ['Zdarma', 'U vybraných kurzů'],
+  'training.marketing.linkedin.com/': ['Zdarma', 'Certifikace LinkedInu'],
+  'advertising.amazon.com/academy': ['Zdarma', 'Certifikace Amazon Ads'],
+  'zaklady-ppc-reklamy': ['890 Kč', 'Certifikát po závěrečném testu'],
+  'skoleni-ppc': ['8 300 až 12 000 Kč podle akce', 'Certifikát po úkolech a testu'],
+  'rekvalifikacni-kurz-online-marketing': ['19 990 Kč', 'Osvědčení z akreditovaného programu'],
+  'skoleni-google-analytics-a-vykonnostni-marketing/': ['5 900 Kč bez DPH', ''],
+  'holkyzmarketingu.cz/skoleni/': ['PPC pro začátečníky 790 Kč, ostatní různě', ''],
   'skillshop.withgoogle.com/': ['Zdarma', 'Google Ads certifikace, platí rok'],
   'cs/samostudium/': ['Zdarma', ''],
   'cs/skoleni/': ['Zdarma', ''],
@@ -845,13 +863,23 @@ const CHALLENGE = [
 
 // EVENTY: začátek, konec, název, město, místo, popis, odkaz, poznámka. Proběhlé akce ze stránky zmizí samy.
 const EVENTS = [
+  ['2027-01-19', '2027-01-19', 'Copywriting prakticky', 'Online', '', 'Půldenní školení o psaní textů, které zaujmou.', 'https://www.tuesday.cz/akce/copywriting-prakticky/', '2 690 Kč bez DPH.'],
+  ['2027-02-11', '2027-02-11', 'Video jako cesta růstu', 'Online', '', 'Půldenní školení o krátkých videích, YouTube a AI nástrojích.', 'https://www.tuesday.cz/akce/video-jako-cesta-rustu/', '2 690 Kč bez DPH.'],
+  ['2027-02-18', '2027-02-18', 'BRANDstorming', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'Budování značky v době AI.', 'https://www.tuesday.cz/akce/brandstorming-2027-1/', ''],
+  ['2027-04-13', '2027-04-13', 'Tvorba obsahu pro sociální sítě', 'Online', '', 'Půldenní školení o Reels, reklamě na sítích a influencerech.', 'https://www.tuesday.cz/akce/tvorba-obsahu-pro-socialni-site-2/', '2 690 Kč bez DPH.'],
+  ['2027-04-28', '2027-04-28', 'Business Boost Day', 'Praha', 'Kongresové centrum', 'Přednášky lidí z praxe a networking.', 'https://businessboostday.cz/', 'Prodej běží přes čekací listinu.'],
+  ['2027-04-29', '2027-04-29', 'AI transformace', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'AI agenti a automatizace ve firmách.', 'https://www.tuesday.cz/akce/ai-transformace-2027-1/', ''],
+  ['2027-05-25', '2027-05-25', 'Content First', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'Obsahový marketing na příkladech z praxe.', 'https://www.tuesday.cz/akce/content-first-2027-1/', ''],
+  ['2027-06-10', '2027-06-10', 'Jak na B2B marketing', 'Online', '', 'Půldenní školení o získávání firemních zákazníků a LinkedInu.', 'https://www.tuesday.cz/akce/jak-na-b2b-marketing/', '2 690 Kč bez DPH.'],
+  ['2027-09-23', '2027-09-23', 'LinkedIn v hledáčku marketérů', 'Online', '', 'Půldenní školení o obsahu i reklamě na LinkedInu.', 'https://www.tuesday.cz/akce/linkedin-v-hledacku-marketeru/', '2 690 Kč bez DPH.'],
+  ['2027-10-05', '2027-10-06', 'Brand Management', 'Praha', 'Cubex Centrum', 'Velká konference o budování značky.', 'https://www.brandmanagement.cz/', ''],
   ['2027-01-13', '2027-01-13', 'O marketingu bez obleků', 'Brno', 'Dominikánská 2', 'Neformální setkání marketérů. Lednové téma: co se dá v marketingu svěřit AI.', 'https://bezobleku.cz/', ''],
   ['2027-02-03', '2027-02-04', 'Czech On-line Expo', 'Praha', 'PVA Expo, Letňany', 'Veletrh a konference o digitálu a e-commerce.', 'https://www.czechonlineexpo.cz/', 'Workshopy se konají už 2. února, vstupenka je na ně zvlášť.'],
   ['2027-02-26', '2027-02-28', 'PPC Camp', 'Jinde', 'Panství Bzí, Dolní Bukovsko', 'Víkend pro pokročilejší PPC specialisty od uLabu.', 'https://www.ulab.rocks/ppc-camp/', 'Přihlášky už jsou uzavřené.'],
-  ['2027-03-18', '2027-03-18', 'GECOMCON', 'Praha', '', 'Kongres o e-commerce, AI a expanzi do zahraničí.', 'https://gecomcon.com/', 'Termín podle blogu Shoptetu, ověř si ho u pořadatele.'],
+  ['2027-03-18', '2027-03-18', 'GECOMCON', 'Praha', 'Martinický palác, Hradčanské náměstí', 'Kongres o e-commerce, AI a expanzi do zahraničí.', 'https://www.gecomcon.com/', 'Dražší kongres, vstupenka stojí tisíce korun.'],
   ['2027-04-08', '2027-04-08', 'UX Day', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'Jak zlepšovat weby, na které posíláš lidi z reklamy.', 'https://www.tuesday.cz/akce/ux-day-2027/', ''],
   ['2027-04-20', '2027-04-21', 'Marketing Festival', 'Brno', 'Janáčkovo divadlo', 'První den přednášky, druhý den workshopy po celém Brně. Téma: Hold the Line.', 'https://www.marketingfestival.cz/', 'Workshopy se platí zvlášť.'],
-  ['2027-05-19', '2027-05-19', 'MediaTalks', 'Brno', '', 'Setkání osobností z médií, podnikání a značek.', 'https://networkingakce.cz/akce/brno', 'Termín podle kalendáře NetworkingAkce, ověř si ho u pořadatele.'],
+  ['2027-05-19', '2027-05-19', 'MediaTalks', 'Brno', 'Clarion Hotel', 'Setkání osobností z médií, podnikání a značek.', 'https://mediatalks.cz/registrace-na-event', 'Zvýhodněné vstupenky do 31. ledna 2027.'],
   ['2027-05-26', '2027-05-28', 'WebExpo', 'Praha', 'Palác Lucerna', 'Konference o webu, UX, AI a marketingu.', 'https://www.webexpo.net/', ''],
   ['2027-06-01', '2027-06-01', 'Konference Holky z Marketingu', 'Praha', 'OREA Hotel Pyramida', 'Práce v marketingu vedle AI. Pořádá komunita Holky z Marketingu.', 'https://holkyzmarketingu.cz/konference/', 'Zvýhodněné vstupenky do 2. února 2027.'],
   ['2027-06-23', '2027-06-23', 'Forbes Business Fest', 'Praha', 'Výstaviště Praha', 'Byznysový festival, dobrý na rozhled a kontakty.', 'https://businessfest.forbes.cz/', ''],
@@ -861,6 +889,7 @@ const EVENTS = [
 ];
 // Akce, u kterých pořadatel termín na rok 2027 ještě nezveřejnil: název, kdy byly naposled, popis, odkaz
 const EVENTS_TBA = [
+  ['Shopcamp', '17. září 2026, Praha', 'Konference o e-commerce.', 'https://www.shopcamp.cz/'],
   ['PPC Restart', '26. března 2026, Praha', 'Pro PPCčkaře hlavní akce roku. Na webu si nech poslat upozornění na registraci.', 'https://www.ppcrestart.cz/'],
   ['E-mail Restart', '15. ledna 2026, Praha', 'E-mailing a automatizace.', 'https://www.emailrestart.cz/'],
   ['Brand Restart', '21. května 2026, Praha', 'Budování a řízení značky.', 'https://www.brandrestart.cz/'],
@@ -893,7 +922,7 @@ const LEVEL_KEYS = {
 };
 // Odkud je termín akce, když ho nemáme přímo od pořadatele
 const SHOPTET = ['blog Shoptetu', 'https://blog.shoptet.cz/marketingove-akce-na-kterych-byste-nemeli-chybet/'];
-const EVENT_SOURCE = { GECOMCON: SHOPTET, Reshoper: SHOPTET, MediaTalks: ['kalendář NetworkingAkce', 'https://networkingakce.cz/akce/brno'] };
+const EVENT_SOURCE = { Reshoper: SHOPTET };
 
 // CESTY podle úrovně: úvod a kroky [název, proč, klíče zdrojů, úkol]
 const PATHS = {
@@ -1002,6 +1031,7 @@ const ROUTES = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-26', 'Devět nových <a href="kurzy.html">kurzů</a>, návod na <a href="kurzy.html#dotace">příspěvek od Úřadu práce</a> a víc akcí v <a href="eventy.html">Eventech</a>. Nové akce se teď hledají samy.'],
   ['2026-12-26', 'Kratší úvod: úroveň, systém i téma si vybereš na jednom místě. Studie o reklamě na vlastní značku jsou v <a href="tipy.html#studie">Tipech</a>.'],
   ['2026-12-26', '<a href="temata.html">Učení po tématech</a>: vyber si třeba Performance Max nebo GA4 a uvidíš, co si pustit nejdřív a co potom.'],
   ['2026-12-26', 'Web nově měří návštěvnost bez cookies. Jak to funguje a jak to vypnout, najdeš v <a href="o-webu.html#soukromi">O webu a soukromí</a>.'],
