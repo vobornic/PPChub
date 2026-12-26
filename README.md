@@ -64,6 +64,6 @@ Odškrtnuté úkoly se poznají podle textu úkolu, ne podle pořadí. Úkoly ta
 
 ## Měření a vyhledávače
 
-Návštěvnost měří Google Analytics 4 (služba PPChub, `G-MCBM96HJ7E`) přes značku `GTM-P5XMSDP3`, kód je na konci `app.js`. Běží jen na https://ppchub.vercel.app a do prohlížeče nic neukládá. Každé načtení stránky se proto počítá jako nový návštěvník: sleduj zobrazení stránek a kliknutí ven, ne počet lidí. Když změníš, co se měří, uprav i text v `o-webu.html`.
+Návštěvnost měří Google Analytics 4 (služba PPChub, `G-MCBM96HJ7E`) přes značku `GTM-P5XMSDP3`, kód je na konci `app.js`. Běží jen na https://ppchub.vercel.app a do prohlížeče nic neukládá. Každé načtení stránky se proto počítá jako nový návštěvník: sleduj zobrazení stránek a kliknutí ven, ne počet lidí. V nastavení datového streamu musí zůstat zapnuté Redact data s parametrem `q` (hledané výrazy se neposílají) a vypnuté Site search, Form interactions a změny podle historie prohlížeče. Když změníš, co se měří, uprav i text v `o-webu.html`.
 
 Soubor `google36c1d2046b4e9b6f.html` ověřuje web v Google Search Console, nemaž ho.

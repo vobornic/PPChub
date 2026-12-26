@@ -585,9 +585,7 @@ if (page === 'nastroje') {
     const gtag = function () { dataLayer.push(arguments) }; // Google čte přímo arguments, pole by přeskočil
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
-    // Z adresy posíláme jen filtry, ne to, co kdo hledá
-    const clean = u => { try { const x = new URL(u); if (x.origin !== location.origin) return u; x.searchParams.delete('q'); return x.origin + x.pathname + x.search } catch { return '' } };
-    gtag('set', { page_location: clean(location.href), page_referrer: clean(document.referrer) });
+    // Co kdo hledá (?q=), maže z adres nastavení Redact data v Google Analytics, page_location z kódu Google ignoruje
     const s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P5XMSDP3';
     document.head.append(s);
