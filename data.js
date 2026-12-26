@@ -934,6 +934,8 @@ const PATHS = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-26', 'Web nově měří návštěvnost bez cookies. Jak to funguje a jak to vypnout, najdeš v <a href="o-webu.html#soukromi">O webu a soukromí</a>.'],
+  ['2026-12-26', 'Nový úvod: hned nahoře si vybereš video, článek nebo podcast. Zkoušečka shod je teď v <a href="zaklady.html#shody">Základech</a>.'],
   ['2026-12-25', 'Nové checklisty: <a href="checklisty.html?list=feed">Zboží.cz a Heureka</a>, <a href="checklisty.html?list=aimax">AI Max</a> a <a href="checklisty.html?list=ga4">GA4</a>. Starší zdroje poznáš podle štítku.'],
   ['2026-12-25', 'Hledání nahoře najde i pojmy ze slovníčku, akce a checklisty. Na úvodu je jasný <a href="cesta.html?uroven=junior">začátek od nuly</a>.'],
   ['2026-12-25', 'PPChub si můžeš <a href="apka.html">přidat na plochu jako aplikaci</a>. Funguje i bez internetu.'],

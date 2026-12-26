@@ -28,24 +28,12 @@
 <header id="top"></header>
 <nav id="tabs" aria-label="Hlavní"></nav>
 <main id="obsah">
-<section class="band hero">
-  <div class="intro">
-    <h1>Nauč se PPC od nuly</h1>
-    <p>Google Ads, Sklik a Meta Ads zvlášť, krok za krokem. S videi, články a podcasty ohodnocenými pro juniory.</p>
-    <p class="acts"><a class="btn" href="cesta.html?uroven=junior">Začínám od nuly</a> <a href="vyzva.html">Zkusit první výzvu</a></p>
-  </div>
-  <div class="serp">
-    <p class="lead" id="qlabel">Kdy se spustí reklama na slovo <strong>běžecké boty</strong>? Vyber, co člověk hledá:</p>
-    <div class="queries" id="queries" role="group" aria-labelledby="qlabel"></div>
-    <ul class="matches" id="matches"></ul>
-    <label class="check"><input type="checkbox" id="neg"> Přidat vylučující slovo <strong>vyčistit</strong></label>
-    <p class="why" id="why" aria-live="polite"></p>
-    <p class="note">Zjednodušený model. U skutečné kampaně rozhoduje i význam dotazu, historie a kontext.</p>
-  </div>
-</section>
-<section class="band levelband">
-  <h2>Na jaké jsi úrovni?</h2>
-  <ul class="levels" id="levels"></ul>
+<section class="band hero home">
+  <h1>Nauč se PPC z&nbsp;videí, článků a podcastů</h1>
+  <p class="tagline">Vybrané a ohodnocené pro juniory. U každého zdroje vidíš autora a úroveň.</p>
+  <div class="picker"><b id="plabel">Co se chceš učit?</b><div id="hsys" role="group" aria-labelledby="plabel"></div></div>
+  <div class="today" id="today" aria-live="polite"></div>
+  <p class="acts"><a class="btn" href="cesta.html?uroven=junior">Nevím, kde začít</a> <a href="knihovna.html">Vybrat si ze všech zdrojů</a></p>
 </section>
 <section class="band">
   <div class="shelf"><h2>Nejlépe hodnocená česká videa</h2><a href="knihovna.html?typ=Video">Všechna videa</a></div>
@@ -55,26 +43,30 @@
   <div class="shelf"><h2>Články, kterými začít</h2><a href="knihovna.html?typ=%C4%8Cl%C3%A1nek">Všechny články</a></div>
   <ul class="reads" id="reads"></ul>
 </section>
-<section class="band" id="week">
-  <div class="week">
-    <div><h2>Tento týden v PPC</h2><p class="how" id="weekat"></p><a class="btn" href="novinky.html">Všechny novinky</a></div>
-    <ol id="weekly"></ol>
-  </div>
-</section>
 <section class="band yellow">
   <div class="shelf"><h2>Podcasty na cestu do práce</h2><a href="knihovna.html?typ=Podcast">Všechny podcasty</a></div>
   <ul class="vids pods" id="pods"></ul>
+</section>
+<section class="band">
+  <h2>Na jaké jsi úrovni?</h2>
+  <ul class="levels" id="levels"></ul>
 </section>
 <section class="band blue">
   <h2>Co se chceš doučit?</h2>
   <ul class="systems" id="systems"></ul>
   <p class="common"><b>Společné pro všechny tři:</b> <span id="common"></span></p>
 </section>
-<section class="band">
+<section class="band" id="week">
+  <div class="week">
+    <div><h2>Tento týden v PPC</h2><p class="how" id="weekat"></p><a class="btn" href="novinky.html">Všechny novinky</a></div>
+    <ol id="weekly"></ol>
+  </div>
+</section>
+<section class="band grey">
   <div class="shelf"><h2>Nejbližší eventy</h2><a href="eventy.html">Všechny eventy</a></div>
   <ol class="evlist" id="evlist"></ol>
 </section>
-<section class="band grey">
+<section class="band">
   <div class="shelf"><h2>Vyplatí se platit za vlastní značku?</h2><a href="knihovna.html?typ=Studie">Všechny studie</a></div>
   <p class="wide">Tři velké experimenty, tři různé odpovědi. Přesně proto se vyplatí číst i výzkum, a ne jen blogy.</p>
   <ul class="science">

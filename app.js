@@ -42,7 +42,7 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('.drop'); 
 document.addEventListener('click', e => { if (!$('tabs').contains(e.target)) closeMenus() });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const b = $('tabs').querySelector('.drop[aria-expanded=true]'); if (b) { const back = $('tabs').contains(document.activeElement); closeMenus(); if (back) b.focus() } });
 $('tabs').addEventListener('focusout', e => { if (e.relatedTarget && !$('tabs').contains(e.relatedTarget)) closeMenus() });
-$('foot').innerHTML = LOGO + '<p>Nezávislý rozcestník. Odkazy vedou na weby a kanály jejich autorů, zdroje ověřeny v prosinci 2026.</p><nav aria-label="Patička"><a href="apka.html">Stáhnout aplikaci</a><a href="o-webu.html">O webu a soukromí</a></nav>';
+$('foot').innerHTML = LOGO + '<p>Nezávislý rozcestník. Odkazy vedou na weby a kanály jejich autorů, zdroje ověřeny v prosinci 2026.</p><nav aria-label="Patička"><a href="apka.html">Stáhnout aplikaci</a><a href="o-webu.html">O webu a soukromí</a><button type="button" class="nomeas"></button></nav>';
 
 /* Instalace jako aplikace, offline režim řeší sw.js */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -125,8 +125,8 @@ const bindList = (ul, after = () => {}) => ul.onclick = e => {
 const card = x => `<li><a href="${esc(x.url)}"><span class="thumb ${x.type === 'Podcast' ? 'square' : ''}">${media(x)}</span>${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`;
 const best = (a, b) => b.stars - a.stars || b.year - a.year || a.t.localeCompare(b.t, 'cs');
 
-/* Úvodní stránka */
-if (page === 'home') {
+/* Zkoušečka shod na stránce Základy */
+if ($('queries')) {
   const QUERIES = [
     ['běžecké boty', 1, 1, 1, 'Dotaz je stejný jako klíčové slovo, takže zabere každá shoda.'],
     ['boty na běhání', 1, 1, 1, 'Jiná slova, stejný význam. I přesná shoda dnes bere dotazy se stejným záměrem.'],
@@ -145,15 +145,38 @@ if (page === 'home') {
   $('queries').onclick = e => { const b = e.target.closest('button'); if (!b) return; q = +b.dataset.i; draw(); $('queries').children[q].focus() };
   $('neg').onchange = draw;
   draw();
+}
+
+/* Úvodní stránka */
+if (page === 'home') {
+  // Čím začít: video, dva články a podcast, vybrané ručně pro každý systém
+  const START = {
+    '': ['HqJ_-tLrnek', 'marketing/ppc-reklama', 'vylucujici-slova-a-seznamy/', '7vDXJc6t7AxHNyq1ROsigb'],
+    google: ['QUepdmBaKnk', 'blog/skore-kvality/', 'sklik-vs-google-ads/', '3B06xOr2uMds88a2QhtYDM'],
+    sklik: ['BX7YBXJ2ih4', 'jak-na-seznam-propagaci-v-roce-2026/', 'sklik-kampane-struktura-rozpocet-optimalizace', '7vDXJc6t7AxHNyq1ROsigb'],
+    meta: ['7ZToaOSb6A8', 'blog/meta-zacatky/', 'dotazu-o-meta-ads/', '0RIHyy8HgZ3R91W4aGbyGi'],
+  };
+  const byKey = k => ITEMS.find(x => x.id.endsWith(k)), ofType = t => ITEMS.filter(x => x.type === t).length;
+  const used = new Set(Object.values(START).flat().map(k => byKey(k).id));
+  let sys = '';
+  const drawStart = () => {
+    const [v, ...rest] = START[sys].map(byKey), all = [['Video', 'videí'], ['Článek', 'článků'], ['Podcast', 'podcastů']];
+    $('hsys').innerHTML = [['', 'Všechno'], ...Object.entries(SYSTEMS)].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === sys}">${t}</button>`).join('');
+    $('today').innerHTML = `<div class="feat"><a href="${esc(v.url)}"><span class="thumb"><img src="${v.img.replace('mqdefault', 'maxresdefault')}" alt="" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><i>${v.len}</i></span><span class="kind">Video</span><b>${esc(v.t)}</b></a><div class="by">${facts(v)} ${source(v)}</div>${level(v)}</div>
+      <div class="next"><ul>${rest.map(x => `<li><a href="${esc(x.url)}">${x.img ? `<img src="${x.img}" alt="" referrerpolicy="no-referrer">` : ''}<span class="kind">${x.type}</span><b>${esc(x.t)}</b></a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)}</li>`).join('')}</ul>
+      <p class="counts">${all.map(([t, n]) => `<a href="knihovna.html?typ=${encodeURIComponent(t)}"><b>${ofType(t)}</b> ${n}</a>`).join('')}</p></div>`;
+  };
+  $('hsys').onclick = e => { const b = e.target.closest('button'); if (!b) return; sys = b.dataset.k; drawStart(); $('hsys').querySelector(`[data-k="${sys}"]`).focus() };
+  drawStart();
   $('systems').innerHTML = Object.entries(COURSES).map(([k, c]) => `<li><h3><a href="${FILES[k]}">${SYSTEMS[k]}</a></h3><p>${c.intro}</p><ol>${c.steps.map(s => `<li>${s[0]}</li>`).join('')}</ol></li>`).join('');
   $('common').innerHTML = ['start', 'mereni', 'praxe', 'rust'].map(k => `<a href="knihovna.html?tema=${k}">${TOPICS[k]}</a>`).join('');
-  $('bestv').innerHTML = ITEMS.filter(x => x.type === 'Video' && x.l === 'cs').sort(best).slice(0, 4).map(card).join('');
-  $('pods').innerHTML = ITEMS.filter(x => x.type === 'Podcast').sort(best).slice(0, 8).map(card).join('');
+  $('bestv').innerHTML = ITEMS.filter(x => x.type === 'Video' && x.l === 'cs' && !x.old && x.level !== 'pokrocily' && !used.has(x.id)).sort(best).slice(0, 8).map(card).join('');
+  $('pods').innerHTML = ITEMS.filter(x => x.type === 'Podcast' && !used.has(x.id)).sort((a, b) => (b.l === 'cs') - (a.l === 'cs') || best(a, b)).slice(0, 4).map(card).join('');
   const count = k => ITEMS.filter(x => x.level === k).length;
   $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ pevné základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš experimenty, skripty, marži a měření přínosu.' }).map(([k, d]) => `<li><a class="title" href="cesta.html?uroven=${k}">${LEVELS[k]}</a><p>${d}</p><p class="by">Cesta o ${PATHS[k].steps.length} krocích, <a href="knihovna.html?uroven=${k}">všech ${count(k)} zdrojů</a></p></li>`).join('');
   for (const a of document.querySelectorAll('.science a')) a.insertAdjacentHTML('afterend', ' ' + source(ITEMS.find(x => x.url === a.href)));
   // Články do začátku, vybrané ručně v tomhle pořadí
-  const FIRST = ['marketing/ppc-reklama', 'jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'aedu.cz/sklik-vs-google-ads/', 'vylucujici-slova-a-seznamy/', 'jak-na-seznam-propagaci-v-roce-2026/', 'blog/meta-zacatky/'];
+  const FIRST = ['jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'jak-nastavit-ppc-kampane-s-mensim-rozpoctem/', 'analyza-recenzi-konkurence/', 'podklady-pouzivame-pro-psani-reklam/', 'nizky-konverzni-pomer/', 'jak-se-o-tom-s-firmou-bavit/'];
   $("reads").innerHTML = FIRST.map(k => ITEMS.find(x => x.id.endsWith(k))).filter(Boolean).map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join("");
 }
 
@@ -537,4 +560,37 @@ if (page === 'nastroje') {
   const draw = () => { $('tools').innerHTML = TOOL_GROUPS.map(([name, text, keys]) => [name, text, keys.map(k => all.find(x => x.url.includes(k))).filter(x => !free || x.codes.has('V'))]).filter(g => g[2].length).map(([name, text, list]) => `<section class="tgroup"><div><h2>${name}</h2><p>${text}</p></div><ul>${list.map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a>${x.codes.has('V') ? '' : '<b class="paid">Placené</b>'}<p>${esc(x.d)}</p><div class="by">${[x.by, ...x.systems.map(k => SYSTEMS[k]), x.l === 'en' ? 'anglicky' : '', LEVELS[x.level].toLowerCase()].filter(Boolean).map(esc).join(', ')} ${source(x)}</div></li>`).join('')}</ul></section>`).join('') };
   $('onlyfree').onchange = e => { free = e.target.checked; draw() };
   draw();
+}
+
+/* Návštěvnost přes Google Analytics. Nic neukládá do prohlížeče: místo cookies dostane Google jen paměť otevřené stránky.
+   Každá stránka se proto počítá jako nový návštěvník. Měří se jen veřejný web a jde to vypnout v patičce. */
+{
+  const off = !!store.get('pc-nemerit');
+  document.querySelectorAll('.nomeas').forEach(b => {
+    b.textContent = off ? 'Zapnout měření návštěvnosti' : 'Vypnout měření návštěvnosti';
+    b.onclick = () => { store.set('pc-nemerit', !off); location.reload() };
+  });
+  if (!off && location.origin === 'https://ppchub.vercel.app') {
+    const jar = new Map();
+    Object.defineProperty(document, 'cookie', {
+      configurable: true,
+      get: () => [...jar].map(([k, v]) => `${k}=${v}`).join('; '),
+      set: s => {
+        const [pair, ...attrs] = String(s).split(';'), i = pair.indexOf('='), k = pair.slice(0, i).trim();
+        const exp = attrs.find(a => /^\s*expires=/i.test(a));
+        if (exp && Date.parse(exp.split('=')[1]) < Date.now()) jar.delete(k); else jar.set(k, pair.slice(i + 1));
+      },
+    });
+    window.dataLayer = window.dataLayer || [];
+    const gtag = function () { dataLayer.push(arguments) }; // Google čte přímo arguments, pole by přeskočil
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    // Z adresy posíláme jen filtry, ne to, co kdo hledá
+    const clean = u => { try { const x = new URL(u); if (x.origin !== location.origin) return u; x.searchParams.delete('q'); return x.origin + x.pathname + x.search } catch { return '' } };
+    gtag('set', { page_location: clean(location.href), page_referrer: clean(document.referrer) });
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P5XMSDP3';
+    document.head.append(s);
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  }
 }
