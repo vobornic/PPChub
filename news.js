@@ -1,6 +1,8 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2026-12-25';
+const NEWS_AT = '2026-12-26';
 const NEWS = [
+  {"d":"2026-12-26","l":"en","s":"google","t":"Gemini Connects With Google Ads for Campaign Insights","u":"https://ppcnewsfeed.com/ppc-news/2026-12/gemini-connects-with-google-ads-for-campaign-insights/","w":"PPC News Feed"},
+  {"d":"2026-12-26","l":"en","s":"google","t":"Google Bans Online Gambling Ads in Argentina","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-bans-online-gambling-ads-in-argentina/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"GMC Expands Advanced Cost Table Size","u":"https://ppcnewsfeed.com/ppc-news/2026-12/gmc-expands-advanced-cost-table-size/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"Google AI Overviews Now Show Ads With Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ai-overviews-now-show-ads-with-descriptions/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"Google Revises Ad Customizer Limitations in Experiments","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-revises-ad-customizer-limitations-experiments/","w":"PPC News Feed"},
