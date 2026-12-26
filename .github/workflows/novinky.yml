@@ -1,7 +1,13 @@
 name: Novinky
 on:
   schedule:
+    # Třikrát denně, GitHub občas spuštění vynechá nebo zpozdí
     - cron: '17 4 * * *'
+    - cron: '41 10 * * *'
+    - cron: '23 16 * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/novinky.yml, scripts/novinky.pl]
   workflow_dispatch:
 permissions:
   contents: write
