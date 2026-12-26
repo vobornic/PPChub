@@ -1,341 +1,803 @@
 WEBVTT
 
-00:00:00.250 --> 00:00:02.679
+00:00:00.250 --> 00:00:02.743
 Vítej v průvodci Google Ads.
 
-00:00:02.729 --> 00:00:09.851
-Projdeme spolu celé menu, založíme první kampaň a ukážeme si, na co si dát pozor.
+00:00:02.793 --> 00:00:10.461
+Projdeme celé menu, měření, vyhledávání, e-shop, bannery, video i pokročilé nástroje.
 
-00:00:10.850 --> 00:00:14.648
+00:00:10.511 --> 00:00:16.181
+Je to dlouhé, takže klidně přeskakuj podle kapitol a vracej se.
+
+00:00:17.250 --> 00:00:21.048
 Rozhraní je tu překreslené a zjednodušené.
 
-00:00:14.698 --> 00:00:19.137
+00:00:21.098 --> 00:00:25.537
 Názvy odpovídají nápovědě Googlu z prosince 2026.
 
-00:00:19.187 --> 00:00:23.901
+00:00:25.587 --> 00:00:30.301
 Ve tvém účtu můžou být některé položky trochu jinde.
 
-00:00:25.050 --> 00:00:26.723
+00:00:31.450 --> 00:00:33.123
 Nejdřív stavba účtu.
 
-00:00:26.773 --> 00:00:33.703
+00:00:33.173 --> 00:00:40.103
 V účtu jsou kampaně, v kampani reklamní sestavy a v nich klíčová slova a reklamy.
 
-00:00:33.753 --> 00:00:36.978
+00:00:40.153 --> 00:00:43.378
 Rozpočet a místa nastavuješ u kampaně.
 
-00:00:37.028 --> 00:00:39.476
+00:00:43.428 --> 00:00:45.876
 Sestavu drž u jednoho tématu.
 
-00:00:40.450 --> 00:00:42.617
+00:00:46.850 --> 00:00:49.017
 Vlevo je šest položek.
 
-00:00:42.667 --> 00:00:48.765
+00:00:49.067 --> 00:00:55.165
 Vytvořit, Kampaně, Cíle, Nástroje, Fakturace a Administrátor.
 
-00:00:48.815 --> 00:00:51.990
+00:00:55.215 --> 00:00:58.390
 Nejvíc času strávíš v Kampaních.
 
-00:00:52.040 --> 00:00:57.936
+00:00:58.440 --> 00:01:04.336
 Když se ztratíš, stiskni G a potom T a stránku si vyhledej.
 
-00:00:59.050 --> 00:01:01.236
+00:01:05.450 --> 00:01:07.636
 Začni v Administrátorovi.
 
-00:01:01.286 --> 00:01:04.724
+00:01:07.686 --> 00:01:11.124
 V Přístupu a zabezpečení přidáváš lidi.
 
-00:01:04.774 --> 00:01:12.148
+00:01:11.174 --> 00:01:18.548
 Standardní přístup stačí na úpravu kampaní, administrátor navíc spravuje uživatele.
 
-00:01:12.198 --> 00:01:14.026
+00:01:18.598 --> 00:01:20.426
 Heslo nikdy nesdílej.
 
-00:01:15.050 --> 00:01:19.575
+00:01:21.450 --> 00:01:25.975
 V Nastavení účtu zkontroluj automatické značkování.
 
-00:01:19.625 --> 00:01:24.687
+00:01:26.025 --> 00:01:31.087
 Díky němu Analytics pozná, z které reklamy člověk přišel.
 
-00:01:24.737 --> 00:01:27.468
+00:01:31.137 --> 00:01:33.868
 A pozor na měnu a časové pásmo.
 
-00:01:27.518 --> 00:01:30.876
+00:01:33.918 --> 00:01:37.276
 Po založení účtu je už běžně nezměníš.
 
-00:01:31.850 --> 00:01:34.708
+00:01:38.250 --> 00:01:41.108
 Ve Fakturaci jsou platby a doklady.
 
-00:01:34.758 --> 00:01:38.198
+00:01:41.158 --> 00:01:44.598
 U klienta doporučuju, aby platil přímo on.
 
-00:01:38.248 --> 00:01:43.266
+00:01:44.648 --> 00:01:49.666
 Účet i jeho historie pak zůstanou jemu, i když změní správce.
 
-00:01:44.250 --> 00:01:47.310
+00:01:50.650 --> 00:01:53.710
 Teď to nejdůležitější, konverze.
 
-00:01:47.360 --> 00:01:50.906
+00:01:53.760 --> 00:01:57.306
 Najdeš je v Cílech, Konverze, Souhrn.
 
-00:01:50.956 --> 00:01:57.612
+00:01:57.356 --> 00:02:04.012
 Konverze je akce, která má pro firmu cenu, třeba nákup nebo poptávka.
 
-00:01:57.662 --> 00:02:00.916
+00:02:04.062 --> 00:02:07.316
 Nastav je dřív, než pustíš kampaň.
 
-00:02:02.050 --> 00:02:07.693
+00:02:08.450 --> 00:02:10.174
+Jak konverzi založit?
+
+00:02:10.224 --> 00:02:15.159
+V Cílech otevři Souhrn a klikni na Vytvořit konverzní akci.
+
+00:02:15.209 --> 00:02:19.383
+Zadej svoji doménu a vyber kategorii, třeba nákup.
+
+00:02:19.433 --> 00:02:25.466
+Když má web děkovací stránku, stačí měřit její načtení bez dalšího kódu.
+
+00:02:26.450 --> 00:02:30.244
+V nastavení konverze jsou důležité tři věci.
+
+00:02:30.294 --> 00:02:35.048
+Počet, u nákupů počítej všechny a u poptávek jen jednu.
+
+00:02:35.098 --> 00:02:38.979
+Hodnota, kde má být skutečná cena objednávky.
+
+00:02:39.029 --> 00:02:43.871
+A doba sledování, která je po prokliku běžně třicet dní.
+
+00:02:44.850 --> 00:02:49.543
+Kód na web dostaneš nejčastěji přes Správce značek Google.
+
+00:02:49.593 --> 00:02:58.048
+Z Google Ads zkopíruj ID konverze a štítek, vlož je do nové značky a přidej pravidlo, kdy se má spustit.
+
+00:02:58.098 --> 00:03:01.401
+Vyzkoušej náhled a teprve potom publikuj.
+
+00:03:02.450 --> 00:03:04.550
+Měření vždycky vyzkoušej.
+
+00:03:04.600 --> 00:03:11.001
+Spusť Tag Assistant, projdi web a udělej zkušební objednávku nebo poptávku.
+
+00:03:11.051 --> 00:03:16.333
+Za pár dní porovnej počet konverzí se skutečnými objednávkami.
+
+00:03:16.383 --> 00:03:20.891
+Úplně stejné nebudou, ale velký rozdíl znamená chybu.
+
+00:03:21.850 --> 00:03:27.493
 Primární konverze řídí nabídky a počítá se do hlavního sloupce.
 
-00:02:07.743 --> 00:02:09.862
+00:03:27.543 --> 00:03:29.662
 Sekundární jen sleduješ.
 
-00:02:09.912 --> 00:02:13.748
+00:03:29.712 --> 00:03:33.548
 Častá chyba je stejný nákup měřený dvakrát.
 
-00:02:13.798 --> 00:02:17.001
+00:03:33.598 --> 00:03:36.801
 Výsledky pak vypadají líp, než jsou.
 
-00:02:18.050 --> 00:02:21.198
-V Evropě potřebuješ i režim souhlasu.
+00:03:37.850 --> 00:03:40.756
+V Evropě potřebuješ režim souhlasu.
 
-00:02:21.248 --> 00:02:25.520
-Ten předá Googlu, co člověk zvolil v cookie liště.
+00:03:40.806 --> 00:03:44.809
+Předává Googlu, co člověk zvolil v cookie liště.
 
-00:02:25.570 --> 00:02:28.459
+00:03:44.859 --> 00:03:48.693
+V základní verzi se bez souhlasu neodešle nic.
+
+00:03:48.743 --> 00:03:52.578
+V rozšířené se pošlou jen signály bez cookies.
+
+00:03:52.628 --> 00:03:56.546
+Nech si ověřit, že lišta volbu opravdu předává.
+
+00:03:57.650 --> 00:04:00.559
 Rozšířené konverze měření zpřesní.
 
-00:02:28.509 --> 00:02:34.336
-Použijí údaje od zákazníků, které se před odesláním převedou na kód.
+00:04:00.609 --> 00:04:06.999
+Použijí třeba e-mail z objednávky, který se před odesláním převede na kód.
 
-00:02:35.450 --> 00:02:41.025
+00:04:07.049 --> 00:04:09.871
+Zapínají se v Cílech v Nastavení.
+
+00:04:09.921 --> 00:04:14.831
+Protože jde o osobní údaje, domluv se nejdřív s klientem.
+
+00:04:15.850 --> 00:04:20.368
+Google Analytics připojíš v Nástrojích přes Data Manager.
+
+00:04:20.418 --> 00:04:26.300
+Získáš publika pro remarketing a uvidíš, co lidé z reklamy na webu dělali.
+
+00:04:26.350 --> 00:04:32.711
+Klíčové události můžeš použít jako konverze, ale stejnou akci nepočítej dvakrát.
+
+00:04:33.850 --> 00:04:39.425
 Slova hledej v Nástrojích, Plánování, Plánovač klíčových slov.
 
-00:02:41.075 --> 00:02:43.746
+00:04:39.475 --> 00:04:42.146
 Uvidíš hledanost i odhad ceny.
 
-00:02:43.796 --> 00:02:46.105
+00:04:42.196 --> 00:04:44.505
 Nejde ale jen o hledanost.
 
-00:02:46.155 --> 00:02:51.366
+00:04:44.555 --> 00:04:49.766
 Ptej se, jestli člověk chce nakoupit, nebo jen hledá radu.
 
-00:02:52.450 --> 00:02:55.442
+00:04:50.850 --> 00:04:52.742
+Plánovač má dvě cesty.
+
+00:04:52.792 --> 00:04:56.890
+V první zadáš slovo nebo web a dostaneš nápady.
+
+00:04:56.940 --> 00:05:02.363
+Ve druhé vložíš vlastní seznam a zjistíš hledanost a prognózu.
+
+00:05:02.413 --> 00:05:05.628
+Vždycky nejdřív nastav místo a jazyk.
+
+00:05:05.678 --> 00:05:08.011
+Prognóza je odhad, ne slib.
+
+00:05:09.050 --> 00:05:12.042
 Klíčové slovo má tři typy shody.
 
-00:02:55.492 --> 00:02:59.910
+00:05:12.092 --> 00:05:16.510
 Bez znaků je volná a zachytí i příbuzné dotazy.
 
-00:02:59.960 --> 00:03:02.192
+00:05:16.560 --> 00:05:18.792
 V uvozovkách je frázová.
 
-00:03:02.242 --> 00:03:04.949
+00:05:18.842 --> 00:05:21.549
 V hranatých závorkách přesná.
 
-00:03:04.999 --> 00:03:09.036
+00:05:21.599 --> 00:05:25.636
 Na začátek je bezpečnější frázová a přesná.
 
-00:03:10.050 --> 00:03:11.433
+00:05:26.650 --> 00:05:29.347
+Při každém hledání proběhne aukce.
+
+00:05:29.397 --> 00:05:31.286
+Nerozhoduje jen nabídka.
+
+00:05:31.336 --> 00:05:38.234
+Google hodnotí i kvalitu reklamy a stránky, podklady a situaci, ve které člověk hledá.
+
+00:05:38.284 --> 00:05:45.666
+Dobrá reklama proto může porazit dražší a často zaplatíš míň, než je tvoje nejvyšší nabídka.
+
+00:05:46.650 --> 00:05:51.544
+Skóre kvality je známka od jedné do deseti u klíčového slova.
+
+00:05:51.594 --> 00:05:57.541
+Skládá se z očekávané míry prokliku, relevance reklamy a dojmu ze stránky.
+
+00:05:57.591 --> 00:05:59.486
+Ber ho jako diagnostiku.
+
+00:05:59.536 --> 00:06:03.376
+Přímo do aukce nevstupuje a není to cíl kampaně.
+
+00:06:04.450 --> 00:06:05.833
 Jdeme zakládat.
 
-00:03:11.483 --> 00:03:14.107
+00:06:05.883 --> 00:06:08.507
 Klikni na Vytvořit a Kampaň.
 
-00:03:14.157 --> 00:03:20.124
+00:06:08.557 --> 00:06:14.524
 Vyber cíl, pro e-shop Prodej, pro služby Potenciální zákazníci.
 
-00:03:20.174 --> 00:03:25.376
+00:06:14.574 --> 00:06:19.776
 Rozepsaná kampaň se sama ukládá, takže nemusíš spěchat.
 
-00:03:26.450 --> 00:03:27.355
+00:06:20.850 --> 00:06:21.755
 Potom typ.
 
-00:03:27.405 --> 00:03:29.168
+00:06:21.805 --> 00:06:23.568
 Začni Vyhledáváním.
 
-00:03:29.218 --> 00:03:34.132
+00:06:23.618 --> 00:06:28.532
 Uvidíš, co lidé opravdu hledají, a nejvíc se naučíš.
 
-00:03:34.182 --> 00:03:41.196
+00:06:28.582 --> 00:06:35.596
 Performance Max zvládne víc míst najednou, ale máš nad ním menší kontrolu.
 
-00:03:42.250 --> 00:03:46.230
+00:06:36.650 --> 00:06:40.620
 U nabídek vybíráš, na co se má kampaň zaměřit.
 
-00:03:46.280 --> 00:03:49.208
+00:06:40.670 --> 00:06:43.591
 Když měření funguje, vol konverze.
 
-00:03:49.258 --> 00:03:54.114
+00:06:43.641 --> 00:06:48.485
 E-shop s hodnotou nákupů může cílit na hodnotu konverze.
 
-00:03:54.164 --> 00:03:58.406
+00:06:48.535 --> 00:06:52.766
 Cílovou cenu přidej až podle skutečných výsledků.
 
-00:03:59.450 --> 00:04:00.886
+00:06:53.850 --> 00:06:56.962
+Strategie nabídek má několik verzí.
+
+00:06:57.012 --> 00:06:59.221
+Bez dat začni kliknutími.
+
+00:06:59.271 --> 00:07:01.842
+S měřením přejdi na konverze.
+
+00:07:01.892 --> 00:07:07.986
+Cílová CPA drží průměrnou cenu za konverzi a cílová ROAS návratnost.
+
+00:07:08.036 --> 00:07:14.581
+První cíl nastav blízko současných výsledků, jinak kampaň přestane běžet.
+
+00:07:15.650 --> 00:07:18.365
+Pozor na změnu ze srpna 2026.
+
+00:07:18.415 --> 00:07:23.608
+Kampaň omezená rozpočtem teď míří přesně na zadaný cíl.
+
+00:07:23.658 --> 00:07:30.568
+Když máš cíl dvě stě korun a skutečná cena je sto, může postupně zdražit.
+
+00:07:30.618 --> 00:07:34.381
+Cíl proto drž tam, kde ho opravdu chceš.
+
+00:07:35.450 --> 00:07:36.886
 Teď pozor na sítě.
 
-00:04:00.936 --> 00:04:03.694
+00:07:36.936 --> 00:07:39.694
 Partnerské weby jsou zapnuté samy.
 
-00:04:03.744 --> 00:04:08.649
+00:07:39.744 --> 00:07:44.649
 Zkontroluj i obsahovou síť a u vyhledávací kampaně ji vypni.
 
-00:04:08.699 --> 00:04:13.686
+00:07:44.699 --> 00:07:49.686
 Jinak ti část peněz odejde na bannery a výsledky se smíchají.
 
-00:04:14.650 --> 00:04:17.205
+00:07:50.650 --> 00:07:53.205
 U lokalit rozbal Možnosti míst.
 
-00:04:17.255 --> 00:04:22.162
+00:07:53.255 --> 00:07:58.162
 Výchozí volba osloví i lidi, kteří se o místo jen zajímají.
 
-00:04:22.212 --> 00:04:28.296
+00:07:58.212 --> 00:08:04.296
 Místní firma většinou chce Přítomnost, tedy lidi, kteří tam opravdu jsou.
 
-00:04:29.250 --> 00:04:33.925
+00:08:05.250 --> 00:08:09.925
 Google se zeptá i na politickou reklamu v Evropské unii.
 
-00:04:33.975 --> 00:04:35.697
+00:08:09.975 --> 00:08:11.697
 Odpověz podle pravdy.
 
-00:04:35.747 --> 00:04:37.806
+00:08:11.747 --> 00:08:13.806
 A všimni si volby AI Max.
 
-00:04:37.856 --> 00:04:43.881
+00:08:13.856 --> 00:08:19.881
 U nových kampaní je zapnutá předem a může měnit texty i cílovou stránku.
 
-00:04:44.850 --> 00:04:51.473
+00:08:20.850 --> 00:08:27.473
 Reklama má až patnáct nadpisů po třiceti znacích a čtyři popisy po devadesáti.
 
-00:04:51.523 --> 00:04:56.691
+00:08:27.523 --> 00:08:32.691
 Google je skládá dohromady, takže každý musí dávat smysl sám.
 
-00:04:56.741 --> 00:05:00.626
+00:08:32.741 --> 00:08:36.626
 Přidej i podklady, třeba odkazy na podstránky.
 
-00:05:01.650 --> 00:05:02.905
+00:08:37.650 --> 00:08:41.971
+Podklady reklamu zvětší a přidají důvody kliknout.
+
+00:08:42.021 --> 00:08:47.303
+Začni odkazy na podstránky, popisky a strukturovanými úryvky.
+
+00:08:47.353 --> 00:08:52.635
+Obrázky přidej taky, úplně nový účet je ale ještě mít nemůže.
+
+00:08:52.685 --> 00:08:56.131
+Přidání nic nestojí, platíš až kliknutí.
+
+00:08:57.250 --> 00:09:02.170
+Pak jsou tu volání, formulář pro zájemce, cena a promoakce.
+
+00:09:02.220 --> 00:09:06.383
+Volání zapni jen v době, kdy telefon někdo zvedne.
+
+00:09:06.433 --> 00:09:14.301
+U formuláře potřebuješ odkaz na zásady ochrany soukromí a někoho, kdo se zájemcům rychle ozve.
+
+00:09:15.450 --> 00:09:16.705
 Zbývá rozpočet.
 
-00:05:02.955 --> 00:05:07.079
+00:09:16.755 --> 00:09:20.879
 Google může za jeden den utratit až dvojnásobek.
 
-00:05:07.129 --> 00:05:12.732
+00:09:20.929 --> 00:09:26.532
 Za měsíc ale nejvýš třicet celých čtyři násobek denního rozpočtu.
 
-00:05:12.782 --> 00:05:17.341
+00:09:26.582 --> 00:09:31.141
 Měsíční částku tedy vyděl číslem třicet celých čtyři.
 
-00:05:18.450 --> 00:05:21.823
+00:09:32.250 --> 00:09:35.623
 Před publikováním si projdi pět věcí.
 
-00:05:21.873 --> 00:05:26.356
+00:09:35.673 --> 00:09:40.156
 Konverze, sítě, místo a jazyk, AI Max a rozpočet.
 
-00:05:26.406 --> 00:05:29.686
+00:09:40.206 --> 00:09:43.486
 Zvlášť jestli v něm není nula navíc.
 
-00:05:29.736 --> 00:05:35.051
+00:09:43.536 --> 00:09:48.851
 Schválení reklamy trvá většinou do jednoho pracovního dne.
 
-00:05:36.050 --> 00:05:38.552
+00:09:49.850 --> 00:09:52.526
+Reklamu může Google zamítnout.
+
+00:09:52.576 --> 00:09:56.071
+Najeď na stav Zamítnuto a uvidíš důvod.
+
+00:09:56.121 --> 00:10:02.069
+Oprav text nebo stránku a ulož, reklama se pošle ke kontrole sama.
+
+00:10:02.119 --> 00:10:04.977
+Když jde o omyl, podej odvolání.
+
+00:10:05.027 --> 00:10:09.521
+Pravidla nikdy neobcházej, hrozí pozastavení účtu.
+
+00:10:10.650 --> 00:10:14.046
+Google může chtít ověřit, kdo inzeruje.
+
+00:10:14.096 --> 00:10:17.933
+Hlídej termín, jinak účet dočasně pozastaví.
+
+00:10:17.983 --> 00:10:22.262
+Na e-maily neklikej naslepo, často jsou podvodné.
+
+00:10:22.312 --> 00:10:26.591
+Přihlas se přímo do Google Ads a výzvu najdi tam.
+
+00:10:27.650 --> 00:10:28.588
+Teď e-shop.
+
+00:10:28.638 --> 00:10:33.260
+Produkty nežijí v Google Ads, ale v Merchant Center.
+
+00:10:33.310 --> 00:10:38.919
+Založ účet, ověř web, přidej produkty a propoj ho s Google Ads.
+
+00:10:38.969 --> 00:10:43.321
+Propojení najdeš v Nastavení u aplikací a služeb.
+
+00:10:44.450 --> 00:10:52.358
+Každý produkt potřebuje název, popis, odkaz, obrázek, cenu, dostupnost a dopravu.
+
+00:10:52.408 --> 00:10:56.190
+U značkového zboží i značku a kód GTIN.
+
+00:10:56.240 --> 00:10:58.744
+Největší páku máš v názvu.
+
+00:10:58.794 --> 00:11:03.951
+Napiš do něj, co to je, značku a důležitou vlastnost.
+
+00:11:05.050 --> 00:11:08.645
+Pod Produkty je záložka Vyžaduje pozornost.
+
+00:11:08.695 --> 00:11:15.003
+Nejčastěji nesedí cena s webem, na obrázku je text nebo chybí správný GTIN.
+
+00:11:15.053 --> 00:11:17.122
+Kontroluj ji každý týden.
+
+00:11:17.172 --> 00:11:21.191
+Zamítnuté produkty se prostě přestanou ukazovat.
+
+00:11:22.250 --> 00:11:26.863
+Klasická kampaň Nákupy ukazuje produkt s fotkou a cenou.
+
+00:11:26.913 --> 00:11:32.525
+Produkty rozděl do skupin, třeba podle kategorie, značky nebo marže.
+
+00:11:32.575 --> 00:11:38.686
+Klíčová slova tu nejsou, směr určuješ názvy produktů a vylučujícími slovy.
+
+00:11:39.650 --> 00:11:45.846
+Performance Max běží na všech místech Googlu najednou, od vyhledávání po Mapy.
+
+00:11:45.896 --> 00:11:50.490
+Funguje dobře, když máš spolehlivé měření a dost konverzí.
+
+00:11:50.540 --> 00:11:56.656
+Do nového účtu bez dat ho jako první kampaň nedávej, nemá se podle čeho učit.
+
+00:11:57.650 --> 00:12:00.591
+Místo sestav má skupiny podkladů.
+
+00:12:00.641 --> 00:12:04.669
+Každou udělej pro jedno téma nebo druh zboží.
+
+00:12:04.719 --> 00:12:10.197
+Přidej nadpisy, popisy, obrázky, logo a hlavně vlastní video.
+
+00:12:10.247 --> 00:12:14.366
+Když ho nedodáš, může ho Google poskládat sám.
+
+00:12:15.450 --> 00:12:21.574
+Signály publika a témata vyhledávání jsou jen nápověda, ne přesné cílení.
+
+00:12:21.624 --> 00:12:26.480
+Skutečnou brzdou jsou vylučující slova a vyloučení značek.
+
+00:12:26.530 --> 00:12:34.261
+Zkontroluj i rozšíření cílové URL, ať lidé nekončí třeba na stránce s obchodními podmínkami.
+
+00:12:35.250 --> 00:12:40.991
+V přehledu Výkon kanálu uvidíš, kam peníze šly a co který kanál přinesl.
+
+00:12:41.041 --> 00:12:43.243
+Projdi i vyhledávací dotazy.
+
+00:12:43.293 --> 00:12:51.526
+Přesné klíčové slovo ve vyhledávací kampani má před Performance Max přednost, u zbytku rozhoduje aukce.
+
+00:12:52.650 --> 00:12:56.387
+Publika najdeš v Nástrojích ve Správci publik.
+
+00:12:56.437 --> 00:13:02.231
+Nejcennější jsou lidé, kteří už na webu byli, tomu se říká remarketing.
+
+00:13:02.281 --> 00:13:07.253
+Pak jsou tu lidé se zájmem o koupi, zájmy a vlastní segmenty.
+
+00:13:07.303 --> 00:13:10.216
+Všechno potřebuje souhlas uživatelů.
+
+00:13:11.250 --> 00:13:15.284
+Velká past je volba mezi Cílením a Pozorováním.
+
+00:13:15.334 --> 00:13:18.846
+Cílení reklamu omezí jen na vybrané lidi.
+
+00:13:18.896 --> 00:13:23.973
+Pozorování nikoho neomezí a jen ukáže, jak si skupina vede.
+
+00:13:24.023 --> 00:13:27.361
+Ve vyhledávání proto začni Pozorováním.
+
+00:13:28.450 --> 00:13:30.876
+Bannery běží v obsahové síti.
+
+00:13:30.926 --> 00:13:36.084
+Dodáš obrázky, logo a texty a Google z nich reklamu poskládá.
+
+00:13:36.134 --> 00:13:43.000
+Zkontroluj optimalizované cílení, je zapnuté samo a může jít mimo tvoje publikum.
+
+00:13:43.050 --> 00:13:47.951
+A pravidelně vylučuj weby a aplikace, které nic nepřináší.
+
+00:13:49.050 --> 00:13:51.791
+Na YouTube máš několik formátů.
+
+00:13:51.841 --> 00:13:58.633
+Přeskočitelnou reklamu jde po pěti sekundách přeskočit, nepřeskočitelnou ne.
+
+00:13:58.683 --> 00:14:01.244
+Mikrospot má do šesti sekund.
+
+00:14:01.294 --> 00:14:04.305
+Video musí být nahrané na YouTube.
+
+00:14:04.355 --> 00:14:07.186
+To hlavní řekni hned na začátku.
+
+00:14:08.250 --> 00:14:16.149
+Demand Gen, česky Generování poptávky, ukazuje obrázky a videa lidem, kteří tě ještě nehledají.
+
+00:14:16.199 --> 00:14:20.668
+Vybereš si kanály a můžeš oslovit i podobné uživatele.
+
+00:14:20.718 --> 00:14:24.182
+Čekej spíš nový zájem než okamžité nákupy.
+
+00:14:24.232 --> 00:14:28.031
+Postupně se sem přesouvají i klasické bannery.
+
+00:14:29.050 --> 00:14:31.552
 Kampaň běží a ty čteš výsledky.
 
-00:05:38.602 --> 00:05:46.536
+00:14:31.602 --> 00:14:39.536
 V přehledu kampaní si přidej sloupce cena, konverze, cena za konverzi a hodnota konverzí na cenu.
 
-00:05:46.586 --> 00:05:50.816
+00:14:39.586 --> 00:14:43.816
 Samotné kliky ještě neznamenají, že kampaň vydělává.
 
-00:05:51.850 --> 00:05:58.157
+00:14:44.850 --> 00:14:51.157
 Nejužitečnější stránka jsou Vyhledávací dotazy, pod Statistikami a přehledy.
 
-00:05:58.207 --> 00:06:01.001
+00:14:51.207 --> 00:14:54.001
 Vidíš tu, co lidé opravdu napsali.
 
-00:06:01.051 --> 00:06:05.601
+00:14:54.051 --> 00:14:58.601
 Dobré dotazy přidej jako klíčová slova, nevhodné vyluč.
 
-00:06:06.650 --> 00:06:09.886
+00:14:59.650 --> 00:15:02.886
 U vylučujících slov platí jiná pravidla.
 
-00:06:09.936 --> 00:06:14.815
+00:15:02.936 --> 00:15:07.815
 Google si sám nedoplní jednotné a množné číslo ani synonyma.
 
-00:06:14.865 --> 00:06:20.401
+00:15:07.865 --> 00:15:13.401
 V češtině proto přidej víc tvarů, a to s háčky a čárkami i bez nich.
 
-00:06:21.450 --> 00:06:26.182
+00:15:14.450 --> 00:15:19.182
 Slova, která nechceš nikde, dej do společného seznamu.
 
-00:06:26.232 --> 00:06:29.812
+00:15:19.232 --> 00:15:22.812
 Najdeš ho v Nástrojích, Sdílená knihovna.
 
-00:06:29.862 --> 00:06:34.771
+00:15:22.862 --> 00:15:27.771
 Nezapomeň ho přiřadit ke kampaním, jinak nic nevylučuje.
 
-00:06:35.850 --> 00:06:39.599
+00:15:28.850 --> 00:15:38.591
+V přehledu Kdy a kde se reklamy zobrazily zjistíš, na jakých zařízeních, v jakých městech a v kolik hodin reklama funguje.
+
+00:15:38.641 --> 00:15:41.480
+Neber ale rozhodnutí z pár kliknutí.
+
+00:15:41.530 --> 00:15:43.486
+Počkej, až bude dat dost.
+
+00:15:44.450 --> 00:15:48.884
+Nabídky můžeš upravit podle zařízení, místa a času.
+
+00:15:48.934 --> 00:15:55.742
+Automatické strategie ale většinu úprav ignorují, protože si to počítají samy.
+
+00:15:55.792 --> 00:16:00.842
+Mínus sto procent u zařízení funguje a časový rozvrh taky.
+
+00:16:00.892 --> 00:16:04.886
+U cílové CPA úprava zařízení mění samotný cíl.
+
+00:16:05.850 --> 00:16:10.582
+V Editoru přehledů si poskládáš vlastní tabulku nebo graf.
+
+00:16:10.632 --> 00:16:17.754
+Segmenty čísla rozdělí třeba podle zařízení a vlastní sloupce spočítají, co potřebuješ.
+
+00:16:17.804 --> 00:16:21.052
+Hotový přehled si nech posílat e-mailem.
+
+00:16:21.102 --> 00:16:25.256
+Důležitější než tabulka je ale věta, co z ní plyne.
+
+00:16:26.250 --> 00:16:32.414
+Statistiky aukcí ukážou, kdo soutěží o stejné lidi a jak často jsi vidět.
+
+00:16:32.464 --> 00:16:36.329
+Hodí se hlavně ve chvíli, kdy kliknutí zdraží.
+
+00:16:36.379 --> 00:16:41.181
+Kolik konkurence platí nebo vydělává, se tu ale nedozvíš.
+
+00:16:42.250 --> 00:16:46.325
+Člověk často klikne na víc reklam, než nakoupí.
+
+00:16:46.375 --> 00:16:49.748
+Atribuce určuje, která dostane zásluhu.
+
+00:16:49.798 --> 00:16:54.838
+Dnes zbyly dva modely, na základě dat a poslední kliknutí.
+
+00:16:54.888 --> 00:17:00.806
+V Konverzních trasách uvidíš, kolik kroků lidé před nákupem udělají.
+
+00:17:01.850 --> 00:17:05.599
 Doporučení ber jako nápady, ne jako příkazy.
 
-00:06:39.649 --> 00:06:43.830
+00:17:05.649 --> 00:17:09.830
 Skóre optimalizace neříká, kolik kampaň vydělala.
 
-00:06:43.880 --> 00:06:50.046
+00:17:09.880 --> 00:17:16.046
 A zkontroluj automatické používání, aby se v účtu nic neměnilo bez tebe.
 
-00:06:51.050 --> 00:06:55.730
+00:17:17.050 --> 00:17:21.730
 Když se výsledky náhle změní, otevři Historii změn.
 
-00:06:55.780 --> 00:06:59.717
+00:17:21.780 --> 00:17:25.717
 Uvidíš, kdo co upravil, až dva roky zpátky.
 
-00:06:59.767 --> 00:07:03.241
+00:17:25.767 --> 00:17:29.241
 Často tak najdeš příčinu během minuty.
 
-00:07:04.250 --> 00:07:05.146
+00:17:30.250 --> 00:17:32.772
+Nevíš, jestli změna pomůže?
+
+00:17:32.822 --> 00:17:34.391
+Založ experiment.
+
+00:17:34.441 --> 00:17:38.486
+Část lidí uvidí původní verzi a část novou.
+
+00:17:38.536 --> 00:17:44.582
+Zkoušej jednu věc, metriku vyber předem a během testu nic neměň.
+
+00:17:44.632 --> 00:17:50.106
+Když výsledek není jasný, nech test běžet ještě pár týdnů.
+
+00:17:51.250 --> 00:17:59.104
+Automatická pravidla zvládnou jednoduché úkoly, třeba poslat e-mail, když kampaň hodně utratí.
+
+00:17:59.154 --> 00:18:02.299
+Skripty umí víc, ale jsou to programy.
+
+00:18:02.349 --> 00:18:08.436
+U skriptu vždycky nejdřív spusť náhled, změny se nedají jednoduše vrátit.
+
+00:18:09.450 --> 00:18:13.486
+Google Ads Editor je program zdarma do počítače.
+
+00:18:13.536 --> 00:18:18.848
+Stáhneš si účet, uděláš stovky úprav najednou a pak je odešleš.
+
+00:18:18.898 --> 00:18:25.231
+Vždycky nejdřív stáhni nejnovější změny, ať nepřepíšeš práci někomu jinému.
+
+00:18:26.250 --> 00:18:30.415
+Když spravuješ víc klientů, založ si účet správce.
+
+00:18:30.465 --> 00:18:35.726
+Klienta připojíš přes jeho číslo zákazníka a on žádost potvrdí.
+
+00:18:35.776 --> 00:18:42.806
+Účet má dál patřit klientovi a klient v něm má mít vlastní administrátorský přístup.
+
+00:18:43.850 --> 00:18:44.746
 První trik.
 
-00:07:05.196 --> 00:07:11.248
+00:18:44.796 --> 00:18:50.848
 Nehledej svoji reklamu přímo na Googlu, přidáváš si zbytečná zobrazení.
 
-00:07:11.298 --> 00:07:15.460
+00:18:50.898 --> 00:18:55.060
 Použij Náhled a diagnostiku reklamy v Nástrojích.
 
-00:07:15.510 --> 00:07:19.156
+00:18:55.110 --> 00:18:58.756
 Ukáže i důvod, proč se reklama nezobrazuje.
 
-00:07:20.250 --> 00:07:21.185
+00:18:59.850 --> 00:19:00.785
 Druhý trik.
 
-00:07:21.235 --> 00:07:29.515
+00:19:00.835 --> 00:19:09.115
 Stav Učení spustí hlavně nová strategie nabídek nebo velká změna cílů, ne každá úprava textu.
 
-00:07:29.565 --> 00:07:35.336
+00:19:09.165 --> 00:19:14.936
 I tak měň vždy jen jednu věc a dej jí čas, ať poznáš, co pomohlo.
 
-00:07:36.450 --> 00:07:38.637
+00:19:16.050 --> 00:19:16.968
+Třetí trik.
+
+00:19:17.018 --> 00:19:21.016
+Reklamu na jméno firmy měj ve vlastní kampani.
+
+00:19:21.066 --> 00:19:27.879
+Lidé, kteří hledají značku, nakupují snáz a výsledky by vylepšili celému účtu.
+
+00:19:27.929 --> 00:19:32.366
+Odděleně uvidíš, kolik opravdu stojí nový zákazník.
+
+00:19:33.450 --> 00:19:34.426
+Čtvrtý trik.
+
+00:19:34.476 --> 00:19:40.584
+Pojmenuj kampaně podle jednoho vzoru, třeba země, typ, zboží a zaměření.
+
+00:19:40.634 --> 00:19:48.196
+V účtu s padesáti kampaněmi ti to ušetří spoustu času a přehledy půjdou snadno filtrovat.
+
+00:19:49.250 --> 00:19:50.043
+Pátý trik.
+
+00:19:50.093 --> 00:19:52.910
+Neškrtej slovo po pěti kliknutích.
+
+00:19:52.960 --> 00:20:01.004
+Jako hrubé vodítko začni řešit slovo, které utratilo aspoň dvojnásobek cílové ceny bez konverze.
+
+00:20:01.054 --> 00:20:05.641
+A poslední dny nehodnoť, konverze často dorazí později.
+
+00:20:06.650 --> 00:20:08.837
 A pět nejčastějších chyb.
 
-00:07:38.687 --> 00:07:48.926
+00:20:08.887 --> 00:20:19.126
 Chybějící měření, zapnutá obsahová síť, volná shoda bez kontroly dotazů, všechno v jedné sestavě a změny každý den.
 
-00:07:50.050 --> 00:07:52.556
+00:20:20.250 --> 00:20:22.756
 Každý týden udělej čtyři věci.
 
-00:07:52.606 --> 00:08:01.247
+00:20:22.806 --> 00:20:31.447
 Zkontroluj útratu a konverze, projdi dotazy, oprav zamítnuté reklamy a udělej jednu promyšlenou změnu.
 
-00:08:01.297 --> 00:08:03.291
+00:20:31.497 --> 00:20:33.491
 Zapiš si, proč ji děláš.
 
-00:08:04.250 --> 00:08:06.978
+00:20:34.450 --> 00:20:37.178
 To je celé Google Ads v kostce.
 
-00:08:07.028 --> 00:08:13.880
+00:20:37.228 --> 00:20:44.080
 Teď si zkus založit koncept kampaně, nic tě to nestojí, dokud ho nezveřejníš.
 
-00:08:13.930 --> 00:08:18.541
+00:20:44.130 --> 00:20:48.741
 Další lekce najdeš na stránce Google Ads na PPChubu.
 
-00:08:18.591 --> 00:08:19.526
+00:20:48.791 --> 00:20:49.726
 Ať se daří.
 

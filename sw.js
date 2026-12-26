@@ -1,6 +1,6 @@
 // Aplikace PPChub: s internetem čerstvá verze ze sítě, bez internetu nebo na slabém signálu poslední uložená.
 // Při každé změně stránek, stylů nebo skriptů zvyš číslo verze, ať se všechny soubory uloží znovu a najednou.
-const CACHE = 'ppchub-13', WAIT = 3000;
+const CACHE = 'ppchub-14', WAIT = 3000;
 let slow = 0; // kdy síť naposled neodpověděla včas
 const PAGES = ['index', 'knihovna', 'google-ads', 'sklik', 'meta-ads', 'kurzy', 'vyzva', 'moje', 'plan', 'zaklady', 'tipy', 'eventy', 'nastroje', 'o-webu', 'cesta', 'temata', 'novinky', 'checklisty', 'slovnicek', 'apka'].map(p => `/${p}.html`);
 const FILES = ['/style.css', '/theme.js', '/app.js', '/data.js', '/news.js', '/akce.js', '/kurzy.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/fonts/schibsted-latin.woff2', '/fonts/schibsted-latin-ext.woff2'];
