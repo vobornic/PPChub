@@ -1,6 +1,6 @@
 // Aplikace PPChub: s internetem čerstvá verze ze sítě, bez internetu nebo na slabém signálu poslední uložená.
 // Při každé změně stránek, stylů nebo skriptů zvyš číslo verze, ať se všechny soubory uloží znovu a najednou.
-const CACHE = 'ppchub-12', WAIT = 3000;
+const CACHE = 'ppchub-13', WAIT = 3000;
 let slow = 0; // kdy síť naposled neodpověděla včas
 const PAGES = ['index', 'knihovna', 'google-ads', 'sklik', 'meta-ads', 'kurzy', 'vyzva', 'moje', 'plan', 'zaklady', 'tipy', 'eventy', 'nastroje', 'o-webu', 'cesta', 'temata', 'novinky', 'checklisty', 'slovnicek', 'apka'].map(p => `/${p}.html`);
 const FILES = ['/style.css', '/theme.js', '/app.js', '/data.js', '/news.js', '/akce.js', '/kurzy.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/fonts/schibsted-latin.woff2', '/fonts/schibsted-latin-ext.woff2'];
@@ -8,7 +8,7 @@ addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addA
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ppchub-') && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/video/')) return; // video se neukládá, je velké
   const key = url.pathname === '/' ? '/index.html' : url.pathname;
   const cache = caches.open(CACHE).catch(() => null);
   const net = fetch(e.request);

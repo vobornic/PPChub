@@ -75,3 +75,5 @@ Soubor `google36c1d2046b4e9b6f.html` ověřuje web v Google Search Console, nema
 ## Učení po tématech
 
 Pořadí zdrojů pro `temata.html` je v `ROUTES` v `data.js`. Klíč kroku je konec adresy zdroje (nebo id videa), zdroj musí být v seznamu nahoře. „Hotovo“ je stejná značka jako v knihovně. Podcast na konci odkazuje na celý pořad, ne na díl.
+
+Video na stránce Google Ads je v `video/` i s titulky. Aplikace ho kvůli velikosti neukládá. Když Google změní rozhraní, je potřeba ho vyrobit znovu.

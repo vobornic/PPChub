@@ -632,3 +632,6 @@ if (page === 'nastroje') {
     dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   }
 }
+
+// Kapitoly videa na stránce Google Ads
+if ($('pruvodce')) document.querySelectorAll('.kap a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const v = $('pruvodce'), t = +a.dataset.t; const go = () => { v.currentTime = t; v.play().catch(() => {}) }; if (v.readyState) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'auto'; v.load() } v.scrollIntoView({ block: 'nearest' }) }));

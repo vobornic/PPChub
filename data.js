@@ -1032,6 +1032,7 @@ const ROUTES = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-26', 'Nové <a href="google-ads.html#video">video o Google Ads od A do Z</a>: celé menu, založení kampaně a tipy, s kapitolami a titulky.'],
   ['2026-12-26', 'Devět nových <a href="kurzy.html">kurzů</a>, návod na <a href="kurzy.html#dotace">příspěvek od Úřadu práce</a> a víc akcí v <a href="eventy.html">Eventech</a>. Nové akce se teď hledají samy.'],
   ['2026-12-26', 'Kratší úvod: úroveň, systém i téma si vybereš na jednom místě. Studie o reklamě na vlastní značku jsou v <a href="tipy.html#studie">Tipech</a>.'],
   ['2026-12-26', '<a href="temata.html">Učení po tématech</a>: vyber si třeba Performance Max nebo GA4 a uvidíš, co si pustit nejdřív a co potom.'],
