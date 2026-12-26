@@ -38,6 +38,8 @@ Junior, lehce pokročilý a pokročilý. Zdroj s kódem `Z` je pro juniora, stud
 
 Stejný workflow spouští i `scripts/akce.pl`. Ten hledá nové akce v kalendářích Tuesday.cz a Holek z Marketingu, hlídá nové termíny každoročních konferencí a píše `akce.js`. Akce vedené ručně v `data.js` mají přednost, prošlé se nezobrazují.
 
+`scripts/kurzy.pl` načítá ceny placených kurzů do `kurzy.js`. Kurz, jehož stránka třikrát po sobě chybí, se přestane zobrazovat.
+
 Souhrn na úvodu vybírá `app.js` z `news.js` podle seznamu `THEMES` (výraz v názvu, téma, vysvětlení, váha). Barvy obou režimů jsou v `style.css` jako proměnné, volbu drží `theme.js`.
 
 ## Kontrola odkazů

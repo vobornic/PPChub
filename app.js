@@ -309,7 +309,9 @@ if ($('news')) {
 
 /* Kurzy a certifikáty */
 if (page === 'kurzy') {
-  const all = ITEMS.filter(x => x.type === 'Kurz' && !/Sklik Akademie: (?!samo|škol)/.test(x.t)).map(x => { const k = Object.keys(COURSE_INFO).find(k => x.id.endsWith(k)); const [price, cert] = COURSE_INFO[k] || ['Placené, cena na webu', '']; return { ...x, price, cert } });
+  const auto = typeof COURSE_PRICES !== 'undefined'; // píše scripts/kurzy.pl
+  const all = ITEMS.filter(x => x.type === 'Kurz' && !/Sklik Akademie: (?!samo|škol)/.test(x.t)).map(x => { const k = Object.keys(COURSE_INFO).find(k => x.id.endsWith(k)); const [price, cert] = COURSE_INFO[k] || ['Placené, cena na webu', '']; return { ...x, price: (auto && COURSE_PRICES[k]) || price, cert, gone: auto && COURSE_MISSING[k] >= 3 } }).filter(x => !x.gone);
+  if (auto) $('pat').textContent = `U ${Object.keys(COURSE_PRICES).length} placených kurzů se cena načítá sama, naposled ${csDay(PRICES_AT)}. Ostatní ceny jsou z prosince 2026.`;
   const line = x => `<li><div><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${esc(x.by)}${x.l === 'en' ? ', anglicky' : ''} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)}</div><p class="price">${x.price}</p><p class="cert">${x.cert ? `<b>Certifikát</b>${x.cert}` : ''}</p></li>`;
   const draw = () => {
     const list = all.filter(x => !$('onlycert').checked || x.cert).sort((a, b) => !!b.cert - !!a.cert || best(a, b));

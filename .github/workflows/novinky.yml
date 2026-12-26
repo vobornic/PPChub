@@ -7,7 +7,7 @@ on:
     - cron: '23 16 * * *'
   push:
     branches: [main]
-    paths: [.github/workflows/novinky.yml, scripts/novinky.pl, scripts/akce.pl]
+    paths: [.github/workflows/novinky.yml, scripts/novinky.pl, scripts/akce.pl, scripts/kurzy.pl]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,15 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: perl scripts/novinky.pl
-      # Když hledání akcí selže, novinky se uloží i tak
+      # Když hledání akcí nebo cen selže, novinky se uloží i tak
       - run: perl scripts/akce.pl
+        continue-on-error: true
+      - run: perl scripts/kurzy.pl
         continue-on-error: true
       - name: Uložit změny
         run: |
-          git add news.js akce.js
+          git add news.js akce.js kurzy.js
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Aktualizovat novinky a akce'
+          git commit -m 'Aktualizovat novinky, akce a ceny'
           git pull --rebase
           git push

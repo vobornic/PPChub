@@ -799,6 +799,7 @@ const COURSES = {
 
 // CENÍK KURZŮ: konec adresy: [cena, certifikát]. Ceny ověřeny v prosinci 2026, časem se změní.
 const COURSE_INFO = {
+  'digisemestr.cz/': ['24 990 Kč bez DPH, 30 238 Kč s DPH', ''],
   'answer/15068052?hl=cs': ['Zdarma', 'Certifikace Google Analytics 4'],
   'mergado.cz/skoleni': ['Zdarma', 'U vybraných kurzů'],
   'training.marketing.linkedin.com/': ['Zdarma', 'Certifikace LinkedInu'],
@@ -818,7 +819,7 @@ const COURSE_INFO = {
   'en/academy': ['Zdarma', ''],
   'learn/certification': ['Asi 99 až 150 dolarů za zkoušku', 'Certifikace společnosti Meta'],
   'ppc-bootcamp/': ['2 900 Kč bez DPH za modul', ''],
-  'ppc-pro-zacatecniky': ['Kolem 1 250 Kč, ceny se mění', 'Osvědčení o absolvování'],
+  'ppc-pro-zacatecniky': ['2 490 Kč', 'Osvědčení o absolvování'],
   'online-reklama-ppc': ['3 557 až 46 827 Kč s DPH', ''],
   'vykonnostni-akademie/': ['20 900 Kč, s dotací 4 864 Kč', ''],
   'komplexni-kurz-ppc-reklamy/': ['24 000 Kč, s dotací 5 585 Kč', 'Certifikovaný kurz'],
