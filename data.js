@@ -1002,6 +1002,7 @@ const ROUTES = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-26', 'Kratší úvod: úroveň, systém i téma si vybereš na jednom místě. Studie o reklamě na vlastní značku jsou v <a href="tipy.html#studie">Tipech</a>.'],
   ['2026-12-26', '<a href="temata.html">Učení po tématech</a>: vyber si třeba Performance Max nebo GA4 a uvidíš, co si pustit nejdřív a co potom.'],
   ['2026-12-26', 'Web nově měří návštěvnost bez cookies. Jak to funguje a jak to vypnout, najdeš v <a href="o-webu.html#soukromi">O webu a soukromí</a>.'],
   ['2026-12-26', 'Nový úvod: hned nahoře si vybereš video, článek nebo podcast. Zkoušečka shod je teď v <a href="zaklady.html#shody">Základech</a>.'],

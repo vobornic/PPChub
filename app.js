@@ -28,8 +28,8 @@ const group = (id, name, items) => `<div class="group"><button type="button" cla
 $('tabs').innerHTML = `<div class="main">${MAIN.map(([t, n]) => `<a href="knihovna.html?typ=${encodeURIComponent(t)}" data-typ="${t}">${n}</a>`).join('')}</div>
   <button type="button" class="drop menu" aria-expanded="false" aria-controls="rest">Menu</button>
   <div class="rest" id="rest">${group('g-sys', 'Google, Sklik, Meta', Object.entries(SYSTEMS).map(([k, v]) => link(FILES[k], k, v)))}
-  ${group('g-tema', 'Témata', Object.entries(TOPICS).map(([k, v]) => `<a href="knihovna.html?tema=${k}" data-tema="${k}">${v}</a>`))}
-  ${group('g-start', 'Začínám', [...[['cesta', 'Cesta podle úrovně'], ['temata', 'Učení po tématech'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['checklisty', 'Checklisty'], ['slovnicek', 'Slovníček'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)), '<a href="knihovna.html?typ=Komunita" data-typ="Komunita">Kde se zeptat</a>'])}
+  ${group('g-tema', 'Témata', [link('temata.html', 'temata', 'Učení po tématech, krok za krokem'), '<p class="subh">Všechny zdroje k tématu</p>', ...Object.entries(TOPICS).map(([k, v]) => `<a href="knihovna.html?tema=${k}" data-tema="${k}">${v}</a>`)])}
+  ${group('g-start', 'Začínám', [...[['cesta', 'Cesta podle úrovně'], ['vyzva', 'První výzva'], ['plan', 'Plán na 90 dní'], ['checklisty', 'Checklisty'], ['slovnicek', 'Slovníček'], ['zaklady', 'Základy a kalkulačka'], ['tipy', 'Tipy z praxe']].map(([k, v]) => link(k + '.html', k, v)), '<a href="knihovna.html?typ=Komunita" data-typ="Komunita">Kde se zeptat</a>'])}
   <div class="solo">${link('novinky.html', 'novinky', 'Novinky')}${link('nastroje.html', 'nastroje', 'Nástroje')}${link('kurzy.html', 'kurzy', 'Kurzy')}${link('eventy.html', 'eventy', 'Eventy')}<a href="knihovna.html" data-all>Všechny zdroje</a></div></div>`;
 const markTabs = (typ = '', tema = '', any = false) => {
   for (const a of $('tabs').querySelectorAll('[data-typ],[data-tema],[data-all]')) a.toggleAttribute('data-on', a.dataset.typ ? a.dataset.typ === typ : a.dataset.tema ? a.dataset.tema === tema : any);
@@ -168,13 +168,10 @@ if (page === 'home') {
   };
   $('hsys').onclick = e => { const b = e.target.closest('button'); if (!b) return; sys = b.dataset.k; drawStart(); $('hsys').querySelector(`[data-k="${sys}"]`).focus() };
   drawStart();
-  $('systems').innerHTML = Object.entries(COURSES).map(([k, c]) => `<li><h3><a href="${FILES[k]}">${SYSTEMS[k]}</a></h3><p>${c.intro}</p><ol>${c.steps.map(s => `<li>${s[0]}</li>`).join('')}</ol></li>`).join('');
-  $('common').innerHTML = ['start', 'mereni', 'praxe', 'rust'].map(k => `<a href="knihovna.html?tema=${k}">${TOPICS[k]}</a>`).join('');
+  $('systems').innerHTML = Object.entries(COURSES).map(([k, c]) => `<li><a href="${FILES[k]}">${SYSTEMS[k]}</a><span>${c.steps.length} kroků od založení účtu</span></li>`).join('');
   $('bestv').innerHTML = ITEMS.filter(x => x.type === 'Video' && x.l === 'cs' && !x.old && x.level !== 'pokrocily' && !used.has(x.id)).sort(best).slice(0, 8).map(card).join('');
   $('pods').innerHTML = ITEMS.filter(x => x.type === 'Podcast' && !used.has(x.id)).sort((a, b) => (b.l === 'cs') - (a.l === 'cs') || best(a, b)).slice(0, 4).map(card).join('');
-  const count = k => ITEMS.filter(x => x.level === k).length;
-  $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ pevné základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš experimenty, skripty, marži a měření přínosu.' }).map(([k, d]) => `<li><a class="title" href="cesta.html?uroven=${k}">${LEVELS[k]}</a><p>${d}</p><p class="by">Cesta o ${PATHS[k].steps.length} krocích, <a href="knihovna.html?uroven=${k}">všech ${count(k)} zdrojů</a></p></li>`).join('');
-  for (const a of document.querySelectorAll('.science a')) a.insertAdjacentHTML('afterend', ' ' + source(ITEMS.find(x => x.url === a.href)));
+  $('levels').innerHTML = Object.entries({ junior: 'Teprve začínáš a potřebuješ základy.', lehce: 'Kampaně už spravuješ a chceš z nich dostat víc.', pokrocily: 'Řešíš marži, skripty a přínos reklamy.' }).map(([k, d]) => `<li><a href="cesta.html?uroven=${k}">${LEVELS[k]}</a><span>${d}</span></li>`).join('');
   // Články do začátku, vybrané ručně v tomhle pořadí
   const FIRST = ['jak-zaucujeme-novacky-v-ulabu-proficiu-kofeinu-6clickz-a-tastu/', 'jak-nastavit-ppc-kampane-s-mensim-rozpoctem/', 'analyza-recenzi-konkurence/', 'podklady-pouzivame-pro-psani-reklam/', 'nizky-konverzni-pomer/', 'jak-se-o-tom-s-firmou-bavit/'];
   $("reads").innerHTML = FIRST.map(k => ITEMS.find(x => x.id.endsWith(k))).filter(Boolean).map(x => `<li><a class="title" href="${esc(x.url)}">${esc(x.t)}</a><div class="by">${facts(x)} ${source(x)}</div><p>${esc(x.d)}</p>${level(x)} ${starRow(x.stars)}<span class="sr">${x.stars} z 5 hvězd</span></li>`).join("");
@@ -224,7 +221,7 @@ const routeItems = k => ROUTES[k][2].map(s => src(s[0]));
 const routeDone = k => routeItems(k).filter(x => marks.seen.has(x.id)).length;
 const plural = (n, a, b, c) => `${n} ${n === 1 ? a : n < 5 ? b : c}`;
 const routeSum = k => { const v = routeItems(k).filter(x => x.min), r = ROUTES[k][2].length - v.length; return [v.length ? `${plural(v.length, 'video', 'videa', 'videí')} (${v.reduce((n, x) => n + x.min, 0)} min)` : '', r ? `${r}× ke čtení` : ''].filter(Boolean).join(', ') };
-if ($('routes')) $('routes').innerHTML = Object.keys(ROUTES).map(k => `<li><a class="title" href="temata.html?tema=${k}">${ROUTES[k][0]}</a><p>${ROUTES[k][1]}</p><p class="by">${routeSum(k)}${routeDone(k) ? `, hotovo ${routeDone(k)} z ${ROUTES[k][2].length}` : ''}</p></li>`).join('');
+if ($('routes')) $('routes').innerHTML = Object.keys(ROUTES).map(k => `<li><a href="temata.html?tema=${k}">${ROUTES[k][0]}</a>${routeDone(k) ? `<span>Hotovo ${routeDone(k)} z ${ROUTES[k][2].length}</span>` : ''}</li>`).join('');
 if (page === 'temata') {
   let cur = Object.hasOwn(ROUTES, params.get('tema')) ? params.get('tema') : 'shody';
   const count = () => {
@@ -544,6 +541,7 @@ if (page === 'slovnicek') {
 
 /* Tipy a růst */
 if (page === 'tipy') {
+  for (const a of document.querySelectorAll('.science a')) a.insertAdjacentHTML('afterend', ' ' + source(ITEMS.find(x => x.url === a.href)));
   $('tips').innerHTML = TIPS.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
   $('routine').innerHTML = ROUTINE.map(([a, b]) => `<div><h3>${a}</h3><ul>${b.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
   own('tips', 'Zdroj: vlastní texty PPChubu, ne citace. Podložené rady s autorem najdeš v <a href="knihovna.html?tema=praxe">knihovně</a>.');

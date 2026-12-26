@@ -196,7 +196,7 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
   #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding-bottom:16px}
   .item{grid-template-columns:140px minmax(0,1fr)}
   .side{grid-column:2;display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
-  .systems,.science{grid-template-columns:minmax(0,1fr)}
+  .science{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
   .bar1{grid-template-columns:minmax(0,1fr) auto;gap:10px}
@@ -213,16 +213,6 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .logo,.logo:hover{color:inherit;text-decoration:none}
 
 /* Doučení podle systému */
-.systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:32px}
-.systems>li{position:relative;border-top:4px solid var(--yellow);padding-top:18px}
-.systems h3{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
-.systems h3 a{color:var(--yellow);text-decoration:none}
-.systems h3 a::after{content:"";position:absolute;inset:0}
-.systems>li:hover h3 a{text-decoration:underline}
-.systems ol{list-style:decimal;padding-left:1.3em;margin:14px 0 0}
-.systems ol li{padding:3px 0}
-.common{margin-top:40px}
-.common a{color:#fff;font-weight:700;display:inline-block;padding:8px 0;margin-right:22px}
 .course{padding-top:36px}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
 .steps>li{counter-increment:s;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 56px;border-top:1px solid var(--line);padding:32px 0}
@@ -234,7 +224,7 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .picks a{font-weight:700;font-size:18px}
 .picks .by{grid-row:2}.picks .stars{grid-column:2;grid-row:1}
 .task{background:var(--grey);border-radius:10px;padding:14px 18px;margin:4px 0 6px}
-@media(max-width:900px){.systems{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.steps>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.what{padding-left:56px}.what h2{font-size:24px}}
 .strategy{list-style:none;padding:0;margin:0}
 .strategy li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 56px;border-top:1px solid #ffffff59;padding:26px 0}
@@ -306,6 +296,7 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
   .menu[aria-expanded=true]~.rest{display:grid}
   .rest .drop{display:none}
   .gname{display:block;font-weight:800;font-size:18px;padding:0 0 4px}
+  #tabs .rest .subh{padding-left:0;padding-right:0}
   .rest .sub{display:block;position:static;min-width:0;border:0;padding:0}
   .solo{flex-direction:column;order:-1}
   #tabs .rest a{display:block;color:var(--ink);white-space:normal;border:0;border-radius:8px;padding:10px 12px;margin-left:-12px}
@@ -359,11 +350,7 @@ fieldset input[type=radio]:not([type=checkbox]){display:block;width:20px;height:
 .src p{margin:4px 0 8px;overflow-wrap:anywhere}
 .picks .src a{font-weight:400;font-size:15px}
 .own{margin-top:20px;color:var(--soft)}
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;list-style:none;padding:0;margin:0}
-.levels .title{font-weight:700;font-size:22px}.levels p{margin:4px 0}
-@media(max-width:700px){.levels{grid-template-columns:minmax(0,1fr)}}
 .src summary{margin:-9px 0 -9px -5px}.src[open] summary{margin:0 0 0 -5px}.evlist .src,.own .src{margin-left:-4px}
-.levels{margin-top:24px}.band.levelband{padding-bottom:0}
 .vids.pods{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.vids.pods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .news,.changes{list-style:none;padding:0;margin:0}
@@ -517,12 +504,17 @@ a.mode{text-decoration:none}
 .route .check{border:0;padding:0;align-self:start;font-weight:500}
 .after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;border-top:1px solid var(--line);padding-top:28px}
 .after h3{font-size:22px;margin:0 0 6px}.after p{margin:0 0 10px;max-width:60ch}.after .btn{display:inline-block;margin-top:4px}
-.routes{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1000px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
   .route>li{grid-template-columns:112px minmax(0,1fr);gap:8px 14px;padding-left:0}
   .route>li::before{left:-6px;top:16px;z-index:1;width:34px;height:34px;font-size:17px}
   .route .media b{font-size:16px;padding:6px 9px}.route h3{font-size:18px}.route .check{grid-column:2}
   .after{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){.routes{grid-template-columns:minmax(0,1fr)}}
+
+/* Úvod: Kde chceš začít? */
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 56px;margin-top:28px}
+.starts h3{color:var(--yellow);font-size:24px;border-top:4px solid var(--yellow);padding-top:14px;margin:0 0 6px}
+.starts ul{list-style:none;padding:0;margin:0}.starts li{padding:4px 0}
+.starts a{display:inline-block;padding:5px 0;color:#fff;font-weight:700;font-size:19px}.starts span{display:block;font-size:16px;margin-bottom:6px}
+@media(max-width:800px){.starts{grid-template-columns:minmax(0,1fr)}}
+#tabs .subh{margin:6px 0 0;padding:10px 12px 2px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
