@@ -1,6 +1,8 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2026-12-26';
+const NEWS_AT = '2026-12-27';
 const NEWS = [
+  {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Campaign Translation Expands to 32 Languages","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-campaign-translation-expands-32-languages/","w":"PPC News Feed"},
+  {"d":"2026-12-27","l":"en","s":"google","t":"Google Tests \u201cIntentional Discovery\u201d AI Ad Format","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-intentional-discovery-ai-ad-format/","w":"PPC News Feed"},
   {"d":"2026-12-26","l":"en","s":"google","t":"Eligibility Rules for Google Ads Lead Form Creative Format","u":"https://ppcnewsfeed.com/ppc-news/2026-12/eligibility-rules-published-for-google-ads-lead-form-creative-format/","w":"PPC News Feed"},
   {"d":"2026-12-26","l":"en","s":"google","t":"Gemini Connects With Google Ads for Campaign Insights","u":"https://ppcnewsfeed.com/ppc-news/2026-12/gemini-connects-with-google-ads-for-campaign-insights/","w":"PPC News Feed"},
   {"d":"2026-12-26","l":"en","s":"google","t":"Google Ads Requires Purchase Events for Cart Abandonment Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-requires-purchase-events-cart-abandonment/","w":"PPC News Feed"},
