@@ -1,6 +1,10 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2026-12-27';
+const NEWS_AT = '2026-12-28';
 const NEWS = [
+  {"d":"2026-12-28","l":"en","s":"google","t":"Asset Filters Spotted in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/asset-filters-spotted-in-google-ads-interface/","w":"PPC News Feed"},
+  {"d":"2026-12-28","l":"en","s":"google","t":"Microsoft Advertising Adds Two New Taxes in Brazil From January 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/microsoft-advertising-adds-two-new-taxes-in-brazil/","w":"PPC News Feed"},
+  {"d":"2026-12-28","l":"en","s":"google","t":"\u201cNot a Government Website\u201d Label Spotted in Search Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/not-government-website-label-spotted-search-ads/","w":"PPC News Feed"},
+  {"d":"2026-12-28","l":"en","s":"google","t":"Shopping Campaigns Now Support Campaign-Level Business Logos","u":"https://ppcnewsfeed.com/ppc-news/2026-12/shopping-campaigns-now-support-campaign-level-business-logos/","w":"PPC News Feed"},
   {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Adds an Alert for Misformatted IP Addresses","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-alert-misformatted-ip-addresses/","w":"PPC News Feed"},
   {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Campaign Translation Expands to 32 Languages","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-campaign-translation-expands-32-languages/","w":"PPC News Feed"},
   {"d":"2026-12-27","l":"en","s":"google","t":"Google Tests \u201cIntentional Discovery\u201d AI Ad Format","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-intentional-discovery-ai-ad-format/","w":"PPC News Feed"},

@@ -1,5 +1,5 @@
 // Soubor píše scripts/akce.pl, ručně ho neupravuj.
-const EVENTS_AT = '2026-12-27';
+const EVENTS_AT = '2026-12-28';
 const EVENTS_AUTO = [
   ["2027-01-12","2027-01-12","Copywriting pro za\u010d\u00e1te\u010dn\u00edky \u2013 jak p\u0159em\u011bnit \u010dten\u00e1\u0159e v z\u00e1kazn\u00edky","Online","","Online \u0161kolen\u00ed, 18:00 \u2013 20:00. Po\u0159\u00e1daj\u00ed Holky z Marketingu.","https://www.holkyzmarketingu.cz/skoleni/copywriting-pro-zacatecniky-jak-premenit-ctenare-v-zakazniky/","","holky"],
   ["2027-01-19","2027-01-19","Copywriting prakticky","Online","","Online \u0161kolen\u00ed, po\u0159\u00e1d\u00e1 Tuesday.cz.","https://www.tuesday.cz/akce/copywriting-prakticky/","","tuesday"],
