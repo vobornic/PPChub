@@ -1,10 +1,14 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
 const NEWS_AT = '2026-12-28';
 const NEWS = [
+  {"d":"2026-12-28","l":"en","s":"google","t":"6 ways to stick to your 2027 resolutions with Search","u":"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/","w":"Google Ads blog"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Asset Filters Spotted in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/asset-filters-spotted-in-google-ads-interface/","w":"PPC News Feed"},
+  {"d":"2026-12-28","l":"en","s":"google","t":"Google Clarifies Performance Max Budget Allocation","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-clarifies-performance-max-budget-allocation/","w":"PPC News Feed"},
+  {"d":"2026-12-28","l":"en","s":"google","t":"Google Publishes Merchant Criteria for the YouTube Shopping Affiliate Program","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-publishes-merchant-criteria-for-youtube-shopping-affiliate/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Microsoft Advertising Adds Two New Taxes in Brazil From January 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/microsoft-advertising-adds-two-new-taxes-in-brazil/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"google","t":"\u201cNot a Government Website\u201d Label Spotted in Search Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/not-government-website-label-spotted-search-ads/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Shopping Campaigns Now Support Campaign-Level Business Logos","u":"https://ppcnewsfeed.com/ppc-news/2026-12/shopping-campaigns-now-support-campaign-level-business-logos/","w":"PPC News Feed"},
+  {"d":"2026-12-28","l":"en","s":"meta","t":"Call Transcriptions for Call Ads","u":"https://www.jonloomer.com/qvt/call-transcriptions-call-ads/","w":"Jon Loomer"},
   {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Adds an Alert for Misformatted IP Addresses","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-alert-misformatted-ip-addresses/","w":"PPC News Feed"},
   {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Campaign Translation Expands to 32 Languages","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-campaign-translation-expands-32-languages/","w":"PPC News Feed"},
   {"d":"2026-12-27","l":"en","s":"google","t":"Google Tests \u201cIntentional Discovery\u201d AI Ad Format","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-intentional-discovery-ai-ad-format/","w":"PPC News Feed"},
@@ -24,7 +28,6 @@ const NEWS = [
   {"d":"2026-12-24","l":"en","s":"google","t":"\u201cPole Position\u201d Carousel Spotted in EU Google Shopping","u":"https://ppcnewsfeed.com/ppc-news/2026-12/pole-position-carousel-spotted-in-eu-google-shopping/","w":"PPC News Feed"},
   {"d":"2026-12-24","l":"en","s":"google","t":"Smart Bidding Learning Can Now Last 7 Days for Display","u":"https://ppcnewsfeed.com/ppc-news/2026-12/smart-bidding-learning-can-now-last-7-days-2/","w":"PPC News Feed"},
   {"d":"2026-12-23","l":"en","s":"google","t":"Merchant Center for Agencies Gets an AI Insights Page","u":"https://ppcnewsfeed.com/ppc-news/2026-12/merchant-center-for-agencies-gets-an-ai-insights-page/","w":"PPC News Feed"},
-  {"d":"2026-12-23","l":"en","s":"google","t":"Shoppers May Download Original Product Images With Metadata","u":"https://ppcnewsfeed.com/ppc-news/2026-12/shoppers-download-original-product-images/","w":"PPC News Feed"},
   {"d":"2026-12-22","l":"en","s":"meta","t":"Match More Events to Your Customers: How Meta\u2019s New Feature Works","u":"https://www.jonloomer.com/match-more-events-to-your-customers/","w":"Jon Loomer"},
   {"d":"2026-12-21","l":"en","s":"meta","t":"Facebook Reel Overlay Placement","u":"https://www.jonloomer.com/qvt/facebook-reel-overlay-placement/","w":"Jon Loomer"},
   {"d":"2026-12-17","l":"cs","s":"","t":"AI agent v Mergadu: Jak jsme nechali Clauda uklidit produktov\u00fd feed","u":"https://digichef.cz/ai-agent-v-mergadu","w":"Digichef"},
@@ -95,7 +98,6 @@ const NEWS = [
   {"d":"2026-10-14","l":"en","s":"google","t":"Guide your campaign spending with new priority and allocation features","u":"https://blog.google/products/ads-commerce/channel-prioritization-budget-allocation/","w":"Google Ads blog"},
   {"d":"2026-10-13","l":"en","s":"google","t":"Build your data strength with October\u2019s Demand Gen drop.","u":"https://blog.google/products/ads-commerce/demand-gen-drop-october-2026/","w":"Google Ads blog"},
   {"d":"2026-10-13","l":"en","s":"meta","t":"Meta Adds Automatic Customer Exclusions","u":"https://www.jonloomer.com/meta-automatic-customer-exclusions/","w":"Jon Loomer"},
-  {"d":"2026-10-12","l":"en","s":"meta","t":"Which CTA Button Should You Use?","u":"https://www.jonloomer.com/qvt/cta-button/","w":"Jon Loomer"},
   {"d":"2026-10-01","l":"cs","s":"","t":"PPC Novinky \u2013 Z\u00e1\u0159\u00ed 2026","u":"https://hanakobzova.cz/ppc-novinky-zari-2026/","w":"Hana Kobzov\u00e1"},
   {"d":"2026-09-23","l":"cs","s":"meta","t":"FURIOSA\u00ae: Z 0 na lovebrand za 1 rok nejen d\u00edky Meta Ads","u":"https://www.petrhandlir.cz/blog/furiosa-z-0-na-lovebrand-za-1-rok-nejen-diky-meta-ads/","w":"Petr Handl\u00ed\u0159"},
   {"d":"2026-08-31","l":"cs","s":"","t":"PPC Novinky \u2013 Srpen 2026","u":"https://hanakobzova.cz/ppc-novinky-srpen-2026/","w":"Hana Kobzov\u00e1"}
