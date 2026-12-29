@@ -1,6 +1,10 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
 const NEWS_AT = '2026-12-29';
 const NEWS = [
+  {"d":"2026-12-29","l":"en","s":"google","t":"Google Tests Sponsored Results Without Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-sponsored-results-without-descriptions/","w":"PPC News Feed"},
+  {"d":"2026-12-29","l":"en","s":"google","t":"Merchant Center Turns On Automatic Image Upscaling From January 14, 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/merchant-center-turns-on-automatic-image-upscaling/","w":"PPC News Feed"},
+  {"d":"2026-12-29","l":"en","s":"google","t":"Merchant Center YouTube Video Preview Issue Resolved","u":"https://ppcnewsfeed.com/ppc-news/2026-12/merchant-center-youtube-video-preview-issue-resolved/","w":"PPC News Feed"},
+  {"d":"2026-12-29","l":"en","s":"meta","t":"The 8 Biggest Meta Ads Changes of 2026","u":"https://www.jonloomer.com/meta-ads-changes-2026/","w":"Jon Loomer"},
   {"d":"2026-12-28","l":"en","s":"google","t":"6 ways to stick to your 2027 resolutions with Search","u":"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/","w":"Google Ads blog"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Asset Filters Spotted in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/asset-filters-spotted-in-google-ads-interface/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Google Clarifies Performance Max Budget Allocation","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-clarifies-performance-max-budget-allocation/","w":"PPC News Feed"},
@@ -25,9 +29,6 @@ const NEWS = [
   {"d":"2026-12-24","l":"en","s":"google","t":"AI Labels Now Apply to Ads in T\u00fcrkiye and Pennsylvania","u":"https://ppcnewsfeed.com/ppc-news/2026-12/ai-labels-now-apply-ads-turkiye-pennsylvania/","w":"PPC News Feed"},
   {"d":"2026-12-24","l":"en","s":"google","t":"Creative Drop #3: Multi-Format Ads for 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/creative-drop-3-multi-format-ads-for-2027/","w":"PPC News Feed"},
   {"d":"2026-12-24","l":"en","s":"google","t":"Dark Mode Now Available in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/dark-mode-now-available-in-google-ads-interface/","w":"PPC News Feed"},
-  {"d":"2026-12-24","l":"en","s":"google","t":"\u201cPole Position\u201d Carousel Spotted in EU Google Shopping","u":"https://ppcnewsfeed.com/ppc-news/2026-12/pole-position-carousel-spotted-in-eu-google-shopping/","w":"PPC News Feed"},
-  {"d":"2026-12-24","l":"en","s":"google","t":"Smart Bidding Learning Can Now Last 7 Days for Display","u":"https://ppcnewsfeed.com/ppc-news/2026-12/smart-bidding-learning-can-now-last-7-days-2/","w":"PPC News Feed"},
-  {"d":"2026-12-23","l":"en","s":"google","t":"Merchant Center for Agencies Gets an AI Insights Page","u":"https://ppcnewsfeed.com/ppc-news/2026-12/merchant-center-for-agencies-gets-an-ai-insights-page/","w":"PPC News Feed"},
   {"d":"2026-12-22","l":"en","s":"meta","t":"Match More Events to Your Customers: How Meta\u2019s New Feature Works","u":"https://www.jonloomer.com/match-more-events-to-your-customers/","w":"Jon Loomer"},
   {"d":"2026-12-21","l":"en","s":"meta","t":"Facebook Reel Overlay Placement","u":"https://www.jonloomer.com/qvt/facebook-reel-overlay-placement/","w":"Jon Loomer"},
   {"d":"2026-12-17","l":"cs","s":"","t":"AI agent v Mergadu: Jak jsme nechali Clauda uklidit produktov\u00fd feed","u":"https://digichef.cz/ai-agent-v-mergadu","w":"Digichef"},
@@ -97,7 +98,6 @@ const NEWS = [
   {"d":"2026-10-15","l":"en","s":"google","t":"An intelligent new shopping cart","u":"https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/","w":"Google Ads blog"},
   {"d":"2026-10-14","l":"en","s":"google","t":"Guide your campaign spending with new priority and allocation features","u":"https://blog.google/products/ads-commerce/channel-prioritization-budget-allocation/","w":"Google Ads blog"},
   {"d":"2026-10-13","l":"en","s":"google","t":"Build your data strength with October\u2019s Demand Gen drop.","u":"https://blog.google/products/ads-commerce/demand-gen-drop-october-2026/","w":"Google Ads blog"},
-  {"d":"2026-10-13","l":"en","s":"meta","t":"Meta Adds Automatic Customer Exclusions","u":"https://www.jonloomer.com/meta-automatic-customer-exclusions/","w":"Jon Loomer"},
   {"d":"2026-10-01","l":"cs","s":"","t":"PPC Novinky \u2013 Z\u00e1\u0159\u00ed 2026","u":"https://hanakobzova.cz/ppc-novinky-zari-2026/","w":"Hana Kobzov\u00e1"},
   {"d":"2026-09-23","l":"cs","s":"meta","t":"FURIOSA\u00ae: Z 0 na lovebrand za 1 rok nejen d\u00edky Meta Ads","u":"https://www.petrhandlir.cz/blog/furiosa-z-0-na-lovebrand-za-1-rok-nejen-diky-meta-ads/","w":"Petr Handl\u00ed\u0159"},
   {"d":"2026-08-31","l":"cs","s":"","t":"PPC Novinky \u2013 Srpen 2026","u":"https://hanakobzova.cz/ppc-novinky-srpen-2026/","w":"Hana Kobzov\u00e1"}
