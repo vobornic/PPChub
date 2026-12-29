@@ -1,5 +1,5 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2026-12-28';
+const NEWS_AT = '2026-12-29';
 const NEWS = [
   {"d":"2026-12-28","l":"en","s":"google","t":"6 ways to stick to your 2027 resolutions with Search","u":"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/","w":"Google Ads blog"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Asset Filters Spotted in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/asset-filters-spotted-in-google-ads-interface/","w":"PPC News Feed"},
