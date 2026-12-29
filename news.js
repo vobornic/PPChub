@@ -1,9 +1,12 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
 const NEWS_AT = '2026-12-29';
 const NEWS = [
+  {"d":"2026-12-29","l":"en","s":"google","t":"Google Pilots \u2018Lead Intent Scores\u2019 for Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-pilots-lead-intent-scores-for-ads/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"google","t":"Google Tests Sponsored Results Without Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-sponsored-results-without-descriptions/","w":"PPC News Feed"},
+  {"d":"2026-12-29","l":"en","s":"google","t":"Loading Animation Tested for Google Shopping Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/loading-animation-tested-google-shopping-ads/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"google","t":"Merchant Center Turns On Automatic Image Upscaling From January 14, 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/merchant-center-turns-on-automatic-image-upscaling/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"google","t":"Merchant Center YouTube Video Preview Issue Resolved","u":"https://ppcnewsfeed.com/ppc-news/2026-12/merchant-center-youtube-video-preview-issue-resolved/","w":"PPC News Feed"},
+  {"d":"2026-12-29","l":"en","s":"google","t":"Search Insights Unveils Google AI Performance Metrics","u":"https://ppcnewsfeed.com/ppc-news/2026-12/search-insights-unveils-google-ai-performance-metrics/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"meta","t":"The 8 Biggest Meta Ads Changes of 2026","u":"https://www.jonloomer.com/meta-ads-changes-2026/","w":"Jon Loomer"},
   {"d":"2026-12-28","l":"en","s":"google","t":"6 ways to stick to your 2027 resolutions with Search","u":"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/","w":"Google Ads blog"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Asset Filters Spotted in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/asset-filters-spotted-in-google-ads-interface/","w":"PPC News Feed"},
@@ -26,9 +29,6 @@ const NEWS = [
   {"d":"2026-12-25","l":"en","s":"google","t":"Google AI Overviews Now Show Ads With Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ai-overviews-now-show-ads-with-descriptions/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"Google Revises Ad Customizer Limitations in Experiments","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-revises-ad-customizer-limitations-experiments/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"Location of Interest Added to VRC and Video View Campaigns","u":"https://ppcnewsfeed.com/ppc-news/2026-12/location-of-interest-added-to-vrc-and-video-view-campaigns/","w":"PPC News Feed"},
-  {"d":"2026-12-24","l":"en","s":"google","t":"AI Labels Now Apply to Ads in T\u00fcrkiye and Pennsylvania","u":"https://ppcnewsfeed.com/ppc-news/2026-12/ai-labels-now-apply-ads-turkiye-pennsylvania/","w":"PPC News Feed"},
-  {"d":"2026-12-24","l":"en","s":"google","t":"Creative Drop #3: Multi-Format Ads for 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/creative-drop-3-multi-format-ads-for-2027/","w":"PPC News Feed"},
-  {"d":"2026-12-24","l":"en","s":"google","t":"Dark Mode Now Available in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/dark-mode-now-available-in-google-ads-interface/","w":"PPC News Feed"},
   {"d":"2026-12-22","l":"en","s":"meta","t":"Match More Events to Your Customers: How Meta\u2019s New Feature Works","u":"https://www.jonloomer.com/match-more-events-to-your-customers/","w":"Jon Loomer"},
   {"d":"2026-12-21","l":"en","s":"meta","t":"Facebook Reel Overlay Placement","u":"https://www.jonloomer.com/qvt/facebook-reel-overlay-placement/","w":"Jon Loomer"},
   {"d":"2026-12-17","l":"cs","s":"","t":"AI agent v Mergadu: Jak jsme nechali Clauda uklidit produktov\u00fd feed","u":"https://digichef.cz/ai-agent-v-mergadu","w":"Digichef"},
