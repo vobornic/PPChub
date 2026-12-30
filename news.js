@@ -1,6 +1,9 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2026-12-29';
+const NEWS_AT = '2026-12-30';
 const NEWS = [
+  {"d":"2026-12-30","l":"en","s":"google","t":"\u201cAI-Qualified Call Leads\u201d Spotted in Google Ads Conversion Actions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/ai-qualified-call-leads-spotted-in-google-ads-conversion-actions/","w":"PPC News Feed"},
+  {"d":"2026-12-30","l":"en","s":"google","t":"New Store Ad Format With Product Carousels in AI Mode","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-new-store-ad-format-product-carousels-ai-mode/","w":"PPC News Feed"},
+  {"d":"2026-12-30","l":"en","s":"google","t":"More Impressions Required for AI Text Assets in Google Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/more-impressions-required-ai-text-assets-google-ads/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"google","t":"Google Pilots \u2018Lead Intent Scores\u2019 for Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-pilots-lead-intent-scores-for-ads/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"google","t":"Google Tests Sponsored Results Without Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-sponsored-results-without-descriptions/","w":"PPC News Feed"},
   {"d":"2026-12-29","l":"en","s":"google","t":"Loading Animation Tested for Google Shopping Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/loading-animation-tested-google-shopping-ads/","w":"PPC News Feed"},
@@ -26,9 +29,6 @@ const NEWS = [
   {"d":"2026-12-26","l":"en","s":"google","t":"AI Mode Gets \u201cPrice at Checkout\u201d and \u201cTrending Brand\u201d Labels","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ai-mode-add-price-at-checkout-trending/","w":"PPC News Feed"},
   {"d":"2026-12-26","l":"en","s":"google","t":"Google Bans Online Gambling Ads in Argentina","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-bans-online-gambling-ads-in-argentina/","w":"PPC News Feed"},
   {"d":"2026-12-25","l":"en","s":"google","t":"GMC Expands Advanced Cost Table Size","u":"https://ppcnewsfeed.com/ppc-news/2026-12/gmc-expands-advanced-cost-table-size/","w":"PPC News Feed"},
-  {"d":"2026-12-25","l":"en","s":"google","t":"Google AI Overviews Now Show Ads With Descriptions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ai-overviews-now-show-ads-with-descriptions/","w":"PPC News Feed"},
-  {"d":"2026-12-25","l":"en","s":"google","t":"Google Revises Ad Customizer Limitations in Experiments","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-revises-ad-customizer-limitations-experiments/","w":"PPC News Feed"},
-  {"d":"2026-12-25","l":"en","s":"google","t":"Location of Interest Added to VRC and Video View Campaigns","u":"https://ppcnewsfeed.com/ppc-news/2026-12/location-of-interest-added-to-vrc-and-video-view-campaigns/","w":"PPC News Feed"},
   {"d":"2026-12-22","l":"en","s":"meta","t":"Match More Events to Your Customers: How Meta\u2019s New Feature Works","u":"https://www.jonloomer.com/match-more-events-to-your-customers/","w":"Jon Loomer"},
   {"d":"2026-12-21","l":"en","s":"meta","t":"Facebook Reel Overlay Placement","u":"https://www.jonloomer.com/qvt/facebook-reel-overlay-placement/","w":"Jon Loomer"},
   {"d":"2026-12-17","l":"cs","s":"","t":"AI agent v Mergadu: Jak jsme nechali Clauda uklidit produktov\u00fd feed","u":"https://digichef.cz/ai-agent-v-mergadu","w":"Digichef"},
@@ -99,6 +99,5 @@ const NEWS = [
   {"d":"2026-10-14","l":"en","s":"google","t":"Guide your campaign spending with new priority and allocation features","u":"https://blog.google/products/ads-commerce/channel-prioritization-budget-allocation/","w":"Google Ads blog"},
   {"d":"2026-10-13","l":"en","s":"google","t":"Build your data strength with October\u2019s Demand Gen drop.","u":"https://blog.google/products/ads-commerce/demand-gen-drop-october-2026/","w":"Google Ads blog"},
   {"d":"2026-10-01","l":"cs","s":"","t":"PPC Novinky \u2013 Z\u00e1\u0159\u00ed 2026","u":"https://hanakobzova.cz/ppc-novinky-zari-2026/","w":"Hana Kobzov\u00e1"},
-  {"d":"2026-09-23","l":"cs","s":"meta","t":"FURIOSA\u00ae: Z 0 na lovebrand za 1 rok nejen d\u00edky Meta Ads","u":"https://www.petrhandlir.cz/blog/furiosa-z-0-na-lovebrand-za-1-rok-nejen-diky-meta-ads/","w":"Petr Handl\u00ed\u0159"},
-  {"d":"2026-08-31","l":"cs","s":"","t":"PPC Novinky \u2013 Srpen 2026","u":"https://hanakobzova.cz/ppc-novinky-srpen-2026/","w":"Hana Kobzov\u00e1"}
+  {"d":"2026-09-23","l":"cs","s":"meta","t":"FURIOSA\u00ae: Z 0 na lovebrand za 1 rok nejen d\u00edky Meta Ads","u":"https://www.petrhandlir.cz/blog/furiosa-z-0-na-lovebrand-za-1-rok-nejen-diky-meta-ads/","w":"Petr Handl\u00ed\u0159"}
 ];
