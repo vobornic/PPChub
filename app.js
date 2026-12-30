@@ -99,7 +99,7 @@ const ITEMS = [
   ...PODCASTS.map(([id, t, by, l, d, tp, last, img, c]) => mk('Podcast', 'p:' + id, t, 'https://open.spotify.com/show/' + id, by, l, d, tp, c, 0, { last, img: 'https://i.scdn.co/image/' + img })),
   ...STUDIES.map(([t, u, by, y, d, tp, c]) => mk('Studie', 's:' + u, t, u, by, 'en', d, tp, c, y)),
 ];
-const TYPES = ['Video', 'Článek', 'Podcast', 'Studie', 'Kurz', 'Nápověda', 'Nástroj', 'Blog', 'Komunita'];
+const TYPES = ['Video', 'Článek', 'Podcast', 'Studie', 'Kurz', 'Nápověda', 'Nástroj', 'Blog', 'YouTube kanál', 'Komunita'];
 
 /* Hvězdičky */
 const mine = store.get('ppchub-stars') || {};

@@ -387,6 +387,18 @@ const LINKS = [
   ['Nápověda', 'GA4: odkud lidé přišli', 'https://support.google.com/analytics/answer/12923437?hl=cs', 'Google', 'cs', 'Přehled Akvizice návštěvnosti, který budeš v PPC otevírat nejčastěji.', 'mereni', 'AZPD'],
   ['Nápověda', 'GA4: klíčové události', 'https://support.google.com/analytics/answer/9267568?hl=cs', 'Google', 'cs', 'Jak označit nákup nebo poptávku, aby byly vidět v přehledech.', 'mereni', 'AZPD'],
   ['Nápověda', 'GA4: propojení s Google Ads', 'https://support.google.com/analytics/answer/9379420?hl=cs', 'Google', 'cs', 'Jaká práva potřebuješ a co se po propojení předává.', 'mereni google', 'APD'],
+  // Zdroje na samostudium, přidáno 30. 12. 2026
+  ['Nápověda', 'Nápověda Google Ads', 'https://support.google.com/google-ads/?hl=cs', 'Google', 'cs', 'Oficiální rozcestník. Když nevíš, kde co v Google Ads nastavit, hledej nejdřív tady.', 'start google', 'AZPD'],
+  ['Článek', 'Co jsou Google Analytics 4', 'https://nazakladedat.cz/co-jsou-google-analytics-4/', 'nazakladedat.cz, 2025', 'cs', 'Co v GA4 zjistíš a jak měření funguje. Na webu jsou i další návody pro PPC.', 'start mereni', 'AZ'],
+  ['Článek', 'Seriál PPC prakticky', 'https://vetrovka.cz/serial-ppc-prakticky', 'Větrovka.cz, 2008', 'cs', 'Celá kampaň v Skliku od nápadu po vyhodnocení. Ber si z něj postup, nastavení už je jiné.', 'start sklik', 'Z'],
+  ['Blog', 'PPC blog Hany Kobzové', 'https://hanakobzova.cz/blog/', 'Hana Kobzová', 'cs', 'Každý měsíc souhrn novinek z Google Ads a Skliku na jednom místě.', 'rust google sklik', 'AP'],
+  ['Blog', 'Blog Mergado', 'https://www.mergado.cz/blog', 'Mergado', 'cs', 'Produktové feedy, srovnávače a reklama pro e-shopy. Píše ho výrobce nástroje.', 'shopping', 'AP'],
+  ['Blog', 'Blog Marketing PPC', 'https://www.marketingppc.cz/blog/', 'MarketingPPC', 'cs', 'Podrobné návody na Google Ads, Metu, GA4 i Tag Manager.', 'praxe mereni', 'AZP'],
+  ['Blog', 'Blog Advisio', 'https://www.advisio.cz/blog/', 'Advisio', 'cs', 'Agentura o PPC, e-shopech a Metě. Najdeš tu i případové studie a data z účtů.', 'praxe shopping', 'AD'],
+  ['Blog', 'Blog Acomware', 'https://blog.acomware.cz/', 'Acomware', 'cs', 'E-commerce, PPC a příklady kampaní v Skliku od agentury.', 'praxe', 'A'],
+  ['Blog', 'Newsletter uLab: PPC Digest', 'https://www.ulab.rocks/newsletter/', 'uLab', 'cs', 'Výběr PPC novinek a článků z českých i zahraničních zdrojů do e-mailu.', 'rust', 'AP'],
+  ['YouTube kanál', 'Taste', 'https://www.youtube.com/@tastecz/videos', 'Taste', 'cs', 'Přednášky a videa o PPC a marketingu od agentury, která pořádá PPC Restart.', 'praxe rust', 'AP'],
+  ['YouTube kanál', 'uLab: PPC Brainfood', 'https://www.youtube.com/@ulabppcbrainfood2095', 'uLab', 'cs', 'Rozhovory a praktické otázky z PPC. Podcast uLabu jako video.', 'praxe rust', 'AP'],
 ];
 
 const yt = id => 'https://www.youtube.com/watch?v=' + id;
@@ -1032,6 +1044,7 @@ const ROUTES = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2026-12-30', 'Jedenáct nových zdrojů na <a href="knihovna.html?typ=Blog">samostudium</a>: české blogy, nápověda Google Ads a <a href="knihovna.html?typ=YouTube%20kan%C3%A1l">YouTube kanály</a>.'],
   ['2026-12-26', 'Nové <a href="google-ads.html#video">video o Google Ads od A do Z</a>: měření, vyhledávání, e-shop, Performance Max, YouTube i triky, s kapitolami a titulky.'],
   ['2026-12-26', 'Devět nových <a href="kurzy.html">kurzů</a>, návod na <a href="kurzy.html#dotace">příspěvek od Úřadu práce</a> a víc akcí v <a href="eventy.html">Eventech</a>. Nové akce se teď hledají samy.'],
   ['2026-12-26', 'Kratší úvod: úroveň, systém i téma si vybereš na jednom místě. Studie o reklamě na vlastní značku jsou v <a href="tipy.html#studie">Tipech</a>.'],
