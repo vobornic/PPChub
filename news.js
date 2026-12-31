@@ -1,10 +1,13 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
 const NEWS_AT = '2026-12-31';
 const NEWS = [
+  {"d":"2026-12-31","l":"en","s":"google","t":"Brazil\u2019s 2.9% Google Ads Fee Postponed to March 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/brazil-s-2-9-google-ads-fee-postponed/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Demand Gen Updates Contextual Targeting Rules","u":"https://ppcnewsfeed.com/ppc-news/2026-12/demand-gen-updates-contextual-targeting-rules/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Google Adds Location Labels in AI Mode Shopping Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-adds-location-labels-ai-mode-shopping-ads/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Google Tests Single Line Sponsored Ad Headers Again","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-single-line-sponsored-ad-headers-again/","w":"PPC News Feed"},
+  {"d":"2026-12-31","l":"en","s":"google","t":"\u201cLGBTQ+ Friendly\u201d Label Appears in Bing Search Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/lgbtq-friendly-label-appears-bing-search-ads/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"\u201cPeople Also Search For\u201d Box Spotted Below Bing Search Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/people-also-search-box-spotted-below-bing-search/","w":"PPC News Feed"},
+  {"d":"2026-12-31","l":"en","s":"google","t":"Unicode Character Slips Into Google Ads Headline","u":"https://ppcnewsfeed.com/ppc-news/2026-12/unicode-character-slips-into-google-ads-headline/","w":"PPC News Feed"},
   {"d":"2026-12-30","l":"en","s":"google","t":"\u201cAI-Qualified Call Leads\u201d Spotted in Google Ads Conversion Actions","u":"https://ppcnewsfeed.com/ppc-news/2026-12/ai-qualified-call-leads-spotted-in-google-ads-conversion-actions/","w":"PPC News Feed"},
   {"d":"2026-12-30","l":"en","s":"google","t":"Automated Bid Option Added at Ad Group Level in Google Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/automated-bid-option-added-ad-group-level/","w":"PPC News Feed"},
   {"d":"2026-12-30","l":"en","s":"google","t":"\u201cDisplayed in Store\u201d Label for Shopping Ads in AI Mode","u":"https://ppcnewsfeed.com/ppc-news/2026-12/displayed-store-label-shopping-ads-ai-mode/","w":"PPC News Feed"},
@@ -26,9 +29,6 @@ const NEWS = [
   {"d":"2026-12-28","l":"en","s":"google","t":"\u201cNot a Government Website\u201d Label Spotted in Search Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/not-government-website-label-spotted-search-ads/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Shopping Campaigns Now Support Campaign-Level Business Logos","u":"https://ppcnewsfeed.com/ppc-news/2026-12/shopping-campaigns-now-support-campaign-level-business-logos/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"meta","t":"Call Transcriptions for Call Ads","u":"https://www.jonloomer.com/qvt/call-transcriptions-call-ads/","w":"Jon Loomer"},
-  {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Adds an Alert for Misformatted IP Addresses","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-alert-misformatted-ip-addresses/","w":"PPC News Feed"},
-  {"d":"2026-12-27","l":"en","s":"google","t":"Google Ads Campaign Translation Expands to 32 Languages","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-campaign-translation-expands-32-languages/","w":"PPC News Feed"},
-  {"d":"2026-12-27","l":"en","s":"google","t":"Google Tests \u201cIntentional Discovery\u201d AI Ad Format","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-intentional-discovery-ai-ad-format/","w":"PPC News Feed"},
   {"d":"2026-12-22","l":"en","s":"meta","t":"Match More Events to Your Customers: How Meta\u2019s New Feature Works","u":"https://www.jonloomer.com/match-more-events-to-your-customers/","w":"Jon Loomer"},
   {"d":"2026-12-21","l":"en","s":"meta","t":"Facebook Reel Overlay Placement","u":"https://www.jonloomer.com/qvt/facebook-reel-overlay-placement/","w":"Jon Loomer"},
   {"d":"2026-12-17","l":"cs","s":"","t":"AI agent v Mergadu: Jak jsme nechali Clauda uklidit produktov\u00fd feed","u":"https://digichef.cz/ai-agent-v-mergadu","w":"Digichef"},
