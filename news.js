@@ -1,6 +1,7 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2026-12-31';
+const NEWS_AT = '2027-01-01';
 const NEWS = [
+  {"d":"2027-01-01","l":"cs","s":"","t":"PPC Novinky \u2013 Prosinec 2026","u":"https://hanakobzova.cz/ppc-novinky-prosinec-2026/","w":"Hana Kobzov\u00e1"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Brazil\u2019s 2.9% Google Ads Fee Postponed to March 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/brazil-s-2-9-google-ads-fee-postponed/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Demand Gen Updates Contextual Targeting Rules","u":"https://ppcnewsfeed.com/ppc-news/2026-12/demand-gen-updates-contextual-targeting-rules/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Google Adds Location Labels in AI Mode Shopping Ads","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-adds-location-labels-ai-mode-shopping-ads/","w":"PPC News Feed"},
