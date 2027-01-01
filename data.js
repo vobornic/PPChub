@@ -124,6 +124,10 @@ const VIDEOS = [
   ['ajaR78bFvSs', 'Facebook Ads Targeting Just Changed Forever!', 'Ben Heath', 'en', '11 min', 2026, 'praxe meta', 'P'],
   ['QF5QI3llQzY', 'The BEST Meta Ads Conversion Event', 'Ben Heath', 'en', '8 min', 2026, 'mereni bidding meta', 'ZP'],
   ['HVNGcGEbQnc', "Why Your Facebook Ads Don't Convert: Landing Pages and Message Match", 'Motion', 'en', '29 min', 2026, 'reklamy praxe meta', 'P'],
+  ['7TTAP_Eiaus', 'How to Optimize your Google Ads Campaigns', 'Aaron Young', 'en', '43 min', 2026, 'praxe google', 'P'],
+  ['3fn-N9l34T8', 'How to Set Up Google Ads Conversion Tracking with Google Tag Manager', 'Loves Data', 'en', '12 min', 2026, 'mereni google', 'ZP'],
+  ['S8asQC4PE5E', '5 most common Google Consent Mode mistakes', 'Analytics Mania', 'en', '11 min', 2026, 'mereni google', 'P'],
+  ['97IEfdP2Pns', 'Co dělat v e-shopu od Vánoc do Valentýna: 7 kroků', 'Štěpán Míček', 'cs', '21 min', 2026, 'praxe', 'P'],
 ];
 
 // OSTATNÍ ZDROJE: skupina, název, adresa, autor, jazyk, popis, témata
@@ -399,6 +403,13 @@ const LINKS = [
   ['Blog', 'Newsletter uLab: PPC Digest', 'https://www.ulab.rocks/newsletter/', 'uLab', 'cs', 'Výběr PPC novinek a článků z českých i zahraničních zdrojů do e-mailu.', 'rust', 'AP'],
   ['YouTube kanál', 'Taste', 'https://www.youtube.com/@tastecz/videos', 'Taste', 'cs', 'Přednášky a videa o PPC a marketingu od agentury, která pořádá PPC Restart.', 'praxe rust', 'AP'],
   ['YouTube kanál', 'uLab: PPC Brainfood', 'https://www.youtube.com/@ulabppcbrainfood2095', 'uLab', 'cs', 'Rozhovory a praktické otázky z PPC. Podcast uLabu jako video.', 'praxe rust', 'AP'],
+  // Přidáno 1. 1. 2027
+  ['Článek', 'Klíčová slova Google Ads: výběr, shoda a návrhy od Google', 'https://www.marketingppc.cz/google-ads/klicova-slova-google-ads/', 'MarketingPPC, 2026', 'cs', 'Čím se liší klíčové slovo od hledaného dotazu a jak slova vybírat, aby zbytečně neutrácela.', 'start search google', 'ZP'],
+  ['Článek', 'Jak zkontrolovat Meta Pixel na webu: postup a 8 častých chyb', 'https://www.marketingppc.cz/socialni-site/kontrola-meta-pixelu/', 'MarketingPPC, 2026', 'cs', 'Které události mají na webu běžet a jak si to ověříš bez programátora.', 'mereni meta', 'ZP'],
+  ['Článek', 'Jak SEO ovlivňuje PPC? Data z 16 účtů Google Ads', 'https://www.advisio.cz/blog/jak-seo-ovlivnuje-ppc-co-ukazala-data-z-16-klientskych-google-ads-uctu/', 'Advisio, 2026', 'cs', 'Dobrá stránka pomáhá hodnocení v Google Ads, levnější prokliky se ale nepotvrdily.', 'search mereni google', 'D'],
+  ['Článek', 'The Most Common Google Ads Mistakes in Ecommerce', 'https://www.storegrowers.com/google-ads-mistakes/', 'Store Growers, 2026', 'en', 'Deset chyb ze 122 auditů e-shopů, seřazených podle toho, co opravit první.', 'praxe shopping google', 'PD'],
+  ['Kurz', 'The Google Ads Success Formula', 'https://www.ppcmastery.com/free-google-ads-course/', 'PPC Mastery', 'en', 'Deset videolekcí, dohromady asi pět hodin. Za přístup dáš e-mail a začne ti chodit newsletter.', 'praxe google', 'AP'],
+  ['Kurz', 'Seznam studentská kampaň', 'https://www.sklikakademie.cz/cs/studentska-kampan/', 'Seznam.cz', 'cs', 'Soutěž pro studenty vybraných vysokých a vyšších odborných škol: skutečná kampaň v Skliku a osm workshopů. Běží od 15. února do 10. května 2027.', 'start praxe sklik', 'AZPD'],
 ];
 
 const yt = id => 'https://www.youtube.com/watch?v=' + id;
@@ -824,6 +835,8 @@ const COURSE_INFO = {
   'skillshop.withgoogle.com/': ['Zdarma', 'Google Ads certifikace, platí rok'],
   'cs/samostudium/': ['Zdarma', ''],
   'cs/skoleni/': ['Zdarma', ''],
+  'cs/studentska-kampan/': ['Zdarma', ''],
+  'free-google-ads-course/': ['Zdarma', 'Certifikát PPC Mastery po závěrečném testu'],
   'business/learn': ['Zdarma', ''],
   'learninglab.about.ads.microsoft.com/': ['Zdarma', 'Microsoft Advertising, 3 zaměření'],
   'courses/digital-advertising': ['Zdarma', 'HubSpot Academy'],
@@ -880,7 +893,7 @@ const EVENTS = [
   ['2027-02-11', '2027-02-11', 'Video jako cesta růstu', 'Online', '', 'Půldenní školení o krátkých videích, YouTube a AI nástrojích.', 'https://www.tuesday.cz/akce/video-jako-cesta-rustu/', '2 690 Kč bez DPH.'],
   ['2027-02-18', '2027-02-18', 'BRANDstorming', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'Budování značky v době AI.', 'https://www.tuesday.cz/akce/brandstorming-2027-1/', ''],
   ['2027-04-13', '2027-04-13', 'Tvorba obsahu pro sociální sítě', 'Online', '', 'Půldenní školení o Reels, reklamě na sítích a influencerech.', 'https://www.tuesday.cz/akce/tvorba-obsahu-pro-socialni-site-2/', '2 690 Kč bez DPH.'],
-  ['2027-04-28', '2027-04-28', 'Business Boost Day', 'Praha', 'Kongresové centrum', 'Přednášky lidí z praxe a networking.', 'https://businessboostday.cz/', 'Prodej běží přes čekací listinu.'],
+  ['2027-04-28', '2027-04-28', 'Business Boost Day', 'Praha', 'Kongresové centrum', 'Přednášky lidí z praxe a networking.', 'https://businessboostday.cz/', 'Vstupenky od 3 999 Kč bez DPH, cena postupně roste.'],
   ['2027-04-29', '2027-04-29', 'AI transformace', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'AI agenti a automatizace ve firmách.', 'https://www.tuesday.cz/akce/ai-transformace-2027-1/', ''],
   ['2027-05-25', '2027-05-25', 'Content First', 'Praha', 'Jalta Boutique Hotel, Václavské náměstí', 'Obsahový marketing na příkladech z praxe.', 'https://www.tuesday.cz/akce/content-first-2027-1/', ''],
   ['2027-06-10', '2027-06-10', 'Jak na B2B marketing', 'Online', '', 'Půldenní školení o získávání firemních zákazníků a LinkedInu.', 'https://www.tuesday.cz/akce/jak-na-b2b-marketing/', '2 690 Kč bez DPH.'],
@@ -899,6 +912,21 @@ const EVENTS = [
   ['2027-09-16', '2027-09-16', 'Reshoper', 'Praha', '', 'Velká akce pro e-shopy: přednášky, vystavovatelé a konzultace.', 'https://www.reshoper.cz/', 'Termín podle blogu Shoptetu, ověř si ho u pořadatele.'],
   ['2027-11-02', '2027-11-02', 'Czech Internet Forum', 'Praha', 'Hotel Duo, Praha 9', 'Trendy v médiích, digitálním marketingu a tvorbě obsahu.', 'https://www.tuesday.cz/akce/czech-internet-forum-2027/', ''],
   ['2027-11-16', '2027-11-16', 'WebTop100', 'Praha', 'Hotel Duo, Praha 9', 'Konference o digitálním marketingu a vyhlášení nejlepších projektů.', 'https://www.tuesday.cz/akce/webtop100-2027/', ''],
+  ['2027-01-19', '2027-01-19', 'Školení Sklik pro začátečníky', 'Praha', '', 'Dopolední školení od Seznamu: jak Sklik funguje, typy kampaní, cílení a rozpočet.', 'https://www.sklikakademie.cz/cs/skoleni/pro-zacatecniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-01-21', '2027-01-21', 'Školení Sklik pro začátečníky', 'Brno', '', 'Dopolední školení od Seznamu: jak Sklik funguje, typy kampaní, cílení a rozpočet.', 'https://www.sklikakademie.cz/cs/skoleni/pro-zacatecniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-01-26', '2027-01-26', 'Školení Sklik pro začátečníky', 'Online', '', 'Dopolední školení od Seznamu: jak Sklik funguje, typy kampaní, cílení a rozpočet.', 'https://www.sklikakademie.cz/cs/skoleni/pro-zacatecniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-03-09', '2027-03-09', 'Školení Sklik pro začátečníky', 'Online', '', 'Dopolední školení od Seznamu: jak Sklik funguje, typy kampaní, cílení a rozpočet.', 'https://www.sklikakademie.cz/cs/skoleni/pro-zacatecniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-02', '2027-02-02', 'Školení Sklik pro pokročilé', 'Praha', '', 'Dopolední školení od Seznamu o vyhodnocení, optimalizaci a retargetingu.', 'https://www.sklikakademie.cz/cs/skoleni/pro-pokrocile/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-03', '2027-02-03', 'Školení Sklik pro pokročilé', 'Brno', '', 'Dopolední školení od Seznamu o vyhodnocení, optimalizaci a retargetingu.', 'https://www.sklikakademie.cz/cs/skoleni/pro-pokrocile/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-09', '2027-02-09', 'Školení Sklik pro pokročilé', 'Online', '', 'Dopolední školení od Seznamu o vyhodnocení, optimalizaci a retargetingu.', 'https://www.sklikakademie.cz/cs/skoleni/pro-pokrocile/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-10', '2027-02-10', 'Školení Seznam Nákupy od A do Z', 'Online', '', 'Dopolední školení od Seznamu o produktové reklamě, od feedu po nastavení kampaně.', 'https://www.sklikakademie.cz/cs/skoleni/seznam-nakupy/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-03-24', '2027-03-24', 'Školení Seznam Nákupy od A do Z', 'Online', '', 'Dopolední školení od Seznamu o produktové reklamě, od feedu po nastavení kampaně.', 'https://www.sklikakademie.cz/cs/skoleni/seznam-nakupy/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-16', '2027-02-16', 'Školení Pokročilé techniky v Skliku', 'Praha', '', 'Dopolední školení od Seznamu: Chytrá kampaň, seznamy zákazníků a maximalizace konverzí.', 'https://www.sklikakademie.cz/cs/skoleni/sklik-pokrocile-techniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-18', '2027-02-18', 'Školení Pokročilé techniky v Skliku', 'Brno', '', 'Dopolední školení od Seznamu: Chytrá kampaň, seznamy zákazníků a maximalizace konverzí.', 'https://www.sklikakademie.cz/cs/skoleni/sklik-pokrocile-techniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-02-23', '2027-02-23', 'Školení Pokročilé techniky v Skliku', 'Online', '', 'Dopolední školení od Seznamu: Chytrá kampaň, seznamy zákazníků a maximalizace konverzí.', 'https://www.sklikakademie.cz/cs/skoleni/sklik-pokrocile-techniky/', 'Zdarma. Koná se od deseti přihlášených.'],
+  ['2027-01-27', '2027-01-27', 'Webinář: Jak na obsah reklamy na sociálních sítích', 'Online', '', 'Krátký webinář o obsahu, algoritmech a metrikách v roce 2027.', 'https://www.ppcprofits.cz/online-webinar-jak-na-obsah-reklamy-na-socialnich-sitich', 'Zdarma, bez záznamu. Pořádá agentura, počítej i s nabídkou služeb.'],
+  ['2027-03-24', '2027-03-24', 'Webinář: 22 nejčastějších chyb v PPC reklamě', 'Online', '', 'Půlhodina o klíčových slovech, reklamách a cílení.', 'https://www.ppcprofits.cz/online-webinar-22-nejcastejsich-chyb-v-ppc-reklame', 'Zdarma, bez záznamu. Pořádá agentura, počítej i s nabídkou služeb.'],
+  ['2027-04-29', '2027-04-29', 'Webinář: Jak získávat leady přes Facebook a Instagram', 'Online', '', 'Od reklamy přes cílovou stránku po vyhodnocení poptávek.', 'https://www.ppcprofits.cz/online-webinar-meta-ads-lead-generation', 'Zdarma, bez záznamu. Pořádá agentura, počítej i s nabídkou služeb.'],
 ];
 // Akce, u kterých pořadatel termín na rok 2027 ještě nezveřejnil: název, kdy byly naposled, popis, odkaz
 const EVENTS_TBA = [
@@ -1044,6 +1072,7 @@ const ROUTES = {
 };
 // CO PŘIBYLO na webu: datum, text (může obsahovat odkaz)
 const CHANGES = [
+  ['2027-01-01', 'Osm nových videí a článků, dva <a href="kurzy.html">kurzy zdarma</a> a v <a href="eventy.html">Eventech</a> bezplatná školení Skliku. U <a href="kurzy.html#dotace">rekvalifikací</a> je opravená lhůta pro žádost.'],
   ['2026-12-30', 'Jedenáct nových zdrojů na <a href="knihovna.html?typ=Blog">samostudium</a>: české blogy, nápověda Google Ads a <a href="knihovna.html?typ=YouTube%20kan%C3%A1l">YouTube kanály</a>.'],
   ['2026-12-26', 'Nové <a href="google-ads.html#video">video o Google Ads od A do Z</a>: měření, vyhledávání, e-shop, Performance Max, YouTube i triky, s kapitolami a titulky.'],
   ['2026-12-26', 'Devět nových <a href="kurzy.html">kurzů</a>, návod na <a href="kurzy.html#dotace">příspěvek od Úřadu práce</a> a víc akcí v <a href="eventy.html">Eventech</a>. Nové akce se teď hledají samy.'],
