@@ -1,6 +1,8 @@
 // Soubor píše scripts/novinky.pl, ručně ho neupravuj.
-const NEWS_AT = '2027-01-01';
+const NEWS_AT = '2027-01-02';
 const NEWS = [
+  {"d":"2027-01-02","l":"en","s":"google","t":"Bing Tests Another Variation of Sitelink Headings in Ads","u":"https://ppcnewsfeed.com/ppc-news/2027-01/bing-tests-another-variation-sitelink-headings-ads/","w":"PPC News Feed"},
+  {"d":"2027-01-02","l":"en","s":"google","t":"Google AI Mode Shopping Ads Show Pickup Options","u":"https://ppcnewsfeed.com/ppc-news/2027-01/google-ai-mode-shopping-ads-show-pickup-options/","w":"PPC News Feed"},
   {"d":"2027-01-01","l":"cs","s":"","t":"PPC Novinky \u2013 Prosinec 2026","u":"https://hanakobzova.cz/ppc-novinky-prosinec-2026/","w":"Hana Kobzov\u00e1"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Brazil\u2019s 2.9% Google Ads Fee Postponed to March 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/brazil-s-2-9-google-ads-fee-postponed/","w":"PPC News Feed"},
   {"d":"2026-12-31","l":"en","s":"google","t":"Demand Gen Updates Contextual Targeting Rules","u":"https://ppcnewsfeed.com/ppc-news/2026-12/demand-gen-updates-contextual-targeting-rules/","w":"PPC News Feed"},
@@ -27,8 +29,6 @@ const NEWS = [
   {"d":"2026-12-28","l":"en","s":"google","t":"6 ways to stick to your 2027 resolutions with Search","u":"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/","w":"Google Ads blog"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Asset Filters Spotted in Google Ads Interface","u":"https://ppcnewsfeed.com/ppc-news/2026-12/asset-filters-spotted-in-google-ads-interface/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"google","t":"Google Clarifies Performance Max Budget Allocation","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-clarifies-performance-max-budget-allocation/","w":"PPC News Feed"},
-  {"d":"2026-12-28","l":"en","s":"google","t":"Google Publishes Merchant Criteria for the YouTube Shopping Affiliate Program","u":"https://ppcnewsfeed.com/ppc-news/2026-12/google-publishes-merchant-criteria-for-youtube-shopping-affiliate/","w":"PPC News Feed"},
-  {"d":"2026-12-28","l":"en","s":"google","t":"Microsoft Advertising Adds Two New Taxes in Brazil From January 2027","u":"https://ppcnewsfeed.com/ppc-news/2026-12/microsoft-advertising-adds-two-new-taxes-in-brazil/","w":"PPC News Feed"},
   {"d":"2026-12-28","l":"en","s":"meta","t":"Call Transcriptions for Call Ads","u":"https://www.jonloomer.com/qvt/call-transcriptions-call-ads/","w":"Jon Loomer"},
   {"d":"2026-12-22","l":"en","s":"meta","t":"Match More Events to Your Customers: How Meta\u2019s New Feature Works","u":"https://www.jonloomer.com/match-more-events-to-your-customers/","w":"Jon Loomer"},
   {"d":"2026-12-21","l":"en","s":"meta","t":"Facebook Reel Overlay Placement","u":"https://www.jonloomer.com/qvt/facebook-reel-overlay-placement/","w":"Jon Loomer"},
